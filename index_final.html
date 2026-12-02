@@ -78,31 +78,96 @@ a { color: inherit; }
 .hero .lede { margin-top: 22px; max-width: 34rem; font-size: 1.15rem; color: var(--night-muted); }
 .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* sections: every section = heading block on the left column width, content below */
-.band { padding-block: clamp(72px, 10vw, 128px); }
+/* sections: kicker, a headline with the full width to itself, then the intro with any action beside it */
+.band { padding-block: clamp(72px, 10vw, 128px); position: relative; }
 .band + .band { border-top: 1px solid var(--rule); }
-.sec-head { max-width: 40rem; display: grid; gap: 14px; }
+.band.dark, .band.pink, .band.dark + .band, .band.pink + .band { border-top: 0; }
+.band.dark { background: var(--night); color: var(--night-ink); }
+.band.pink { background: var(--seed); }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 48px; align-items: end; }
+.sec-head > * { grid-column: 1 / -1; }
+.sec-head .intro { grid-column: 1; max-width: 38rem; }
+.sec-head .head-action { grid-column: 2; grid-row: 3; justify-self: end; }
 .kicker { font-family: var(--display); font-size: 1.15rem; color: var(--pomegranate); font-style: italic; }
-.band h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.08; }
-.intro { color: var(--stone); font-size: 1.1rem; }
+.dark .kicker { color: #ec8a9b; }
+.band h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.05; }
+.intro { color: var(--stone); font-size: 1.12rem; }
+.dark .intro { color: var(--night-muted); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
 
-.three { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 48px); }
-.three div { display: grid; gap: 8px; align-content: start; border-top: 1px solid var(--ink); padding-top: 18px; }
-.three h3 { font-size: 1.55rem; }
-.three p { color: var(--stone); font-size: 0.98rem; }
+/* the movement: Plato's phrase written out large, then three panels */
+.sec-head.center { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.sec-head.center .logos-intro { grid-column: 1; max-width: 62rem; font-size: clamp(1.1rem, 1.4vw, 1.22rem); line-height: 1.6; color: color-mix(in srgb, var(--ink) 78%, transparent); }
+.logos { margin: clamp(56px, 7vw, 88px) 0 0; padding-block: clamp(32px, 4vw, 48px); border-block: 1px solid var(--rule); display: grid; justify-items: center; gap: 14px; text-align: center; }
+.logos p { font-family: var(--display); font-size: clamp(2.6rem, 7.4vw, 5.4rem); line-height: 1.15; color: var(--pomegranate); white-space: nowrap; letter-spacing: -0.01em; }
+.logos figcaption { text-wrap: balance; font-family: var(--display); font-style: italic; font-size: clamp(1.2rem, 2vw, 1.45rem); color: var(--ink); }
+.logos figcaption cite { display: block; margin-top: 8px; font-style: normal; font-family: var(--body); font-size: 0.88rem; color: var(--stone); }
+.js .logos p { clip-path: inset(-25% 100% -25% 0); transition: clip-path 1.8s cubic-bezier(.6,0,.2,1); }
+.js .logos.in p { clip-path: inset(-25% -5% -25% 0); }
+.pillars { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pillar { border-radius: 28px; padding: clamp(24px, 3vw, 32px); min-height: 360px; display: grid; align-content: space-between; gap: 32px; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.pillar:hover { transform: translateY(-4px); }
+.pillar svg { width: 104px; height: 104px; overflow: visible; }
+.pillar svg * { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.pillar svg .acc { fill: var(--acc); stroke: none; }
+.pillar svg .acc-line { stroke: var(--acc); }
+.pillar h3 { font-size: clamp(1.7rem, 2.6vw, 2.1rem); line-height: 1.1; }
+.pillar p { font-size: 1rem; margin-top: 10px; opacity: 0.82; }
+.p1 { background: var(--paper); border: 1px solid var(--rule); --acc: var(--pomegranate); }
+.p2 { background: var(--ink); color: var(--marble); --acc: var(--seed); }
+.p3 { background: var(--seed); --acc: var(--pomegranate); }
+.js .pillar { opacity: 0; transform: translateY(28px); transition: opacity .9s, transform .9s cubic-bezier(.2,.7,.2,1); }
+.js .pillars.in .pillar { opacity: 1; transform: none; }
+.js .pillars.in .pillar:nth-child(2) { transition-delay: .12s; }
+.js .pillars.in .pillar:nth-child(3) { transition-delay: .24s; }
+.js .pillars.in .pillar:hover { transform: translateY(-4px); transition-delay: 0s; }
+@keyframes ring { from { transform: scale(.55); opacity: 1; } to { transform: scale(1.12); opacity: 0; } }
+.rings circle.grow { transform-origin: 60px 60px; animation: ring 4.8s ease-out infinite; }
+.rings circle.grow:nth-of-type(2) { animation-delay: 1.6s; }
+.rings circle.grow:nth-of-type(3) { animation-delay: 3.2s; }
+@keyframes glow { 50% { opacity: .35; } }
+.seeds .acc { animation: glow 3.6s ease-in-out infinite; }
+.seeds .acc:nth-of-type(3n) { animation-delay: 1.2s; } .seeds .acc:nth-of-type(3n+1) { animation-delay: 2.4s; }
+@keyframes flow { to { stroke-dashoffset: -16; } }
+.links-ico .acc-line { stroke-dasharray: 4 4; animation: flow 1.6s linear infinite; }
 
-/* journey: five steps along one line that fills as you scroll */
-.journey { list-style: none; margin: clamp(40px, 6vw, 64px) 0 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
-.journey::before, .journey::after { content: ""; position: absolute; top: 20px; left: 20px; height: 1px; }
-.journey::before { right: 20px; background: var(--rule); }
-.journey::after { width: calc((100% - 40px) * var(--p, 1)); background: var(--pomegranate); transition: width .15s linear; }
-.journey li { position: relative; z-index: 1; display: grid; gap: 8px; align-content: start; }
-.journey .num { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--marble); border: 1px solid var(--pomegranate); color: var(--pomegranate); font-family: var(--display); font-size: 1.15rem; margin-bottom: 8px; }
-.journey h3 { font-size: 1.45rem; }
-.journey p { color: var(--stone); font-size: 0.95rem; }
+/* care: on the night ground, a thread of light runs through five numbered steps and lights each one */
+.journey { list-style: none; margin: clamp(48px, 7vw, 80px) 0 0; padding: 40px 0 0; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
+.journey::before, .journey::after { content: ""; position: absolute; top: 0; left: 0; height: 2px; border-radius: 2px; }
+.journey::before { right: 0; background: rgba(236,201,197,0.14); }
+.journey::after { width: calc(100% * var(--p, 1)); background: linear-gradient(90deg, #a3233b, #ecc9c5); box-shadow: 0 0 14px rgba(236,201,197,0.55); }
+.journey li { position: relative; display: grid; gap: 8px; align-content: start; opacity: 0.5; transition: opacity .6s; }
+.journey li::before { content: ""; position: absolute; top: -46px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--night); border: 1px solid rgba(236,201,197,0.4); transition: background .5s, box-shadow .5s; }
+.journey .num { font-family: var(--display); font-size: clamp(3.4rem, 6vw, 5.4rem); line-height: 0.9; color: transparent; -webkit-text-stroke: 1px rgba(236,201,197,0.55); transition: color .7s; margin-bottom: 10px; }
+.journey h3 { font-size: 1.5rem; }
+.journey p { color: var(--night-muted); font-size: 0.96rem; }
+.journey li.lit { opacity: 1; }
+.journey li.lit::before { background: #ecc9c5; box-shadow: 0 0 0 6px rgba(236,201,197,0.14), 0 0 18px rgba(236,201,197,0.7); }
+.journey li.lit .num { color: #ecc9c5; }
 
-/* network */
+/* network: a map of one practice with the network around it */
+.net { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 72px); align-items: center; }
+.net-copy { display: grid; gap: 16px; justify-items: start; }
+.net-copy .intro { max-width: 30rem; }
+.net-copy .btn { margin-top: 12px; }
+.net-map { width: 100%; max-width: 560px; height: auto; display: block; overflow: visible; justify-self: center; }
+.net-map .ring { fill: none; stroke: var(--rule); stroke-width: 1.2; }
+.net-map .ring.dash { stroke-dasharray: 2 6; stroke: var(--stone); opacity: .5; }
+.net-map .core { fill: var(--ink); }
+.net-map .doc { fill: #ecc9c5; }
+.net-map .nurse { fill: none; stroke: #ecc9c5; stroke-width: 2; }
+.net-map .node { fill: var(--pomegranate); }
+.net-map .halo { fill: none; stroke: var(--pomegranate); stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: ring 3.2s ease-out infinite; }
+.net-map .wire { fill: none; stroke: var(--pomegranate); stroke-width: 1.5; }
+.net-map .spark { fill: var(--pomegranate); }
+.net-map text { font-family: var(--body); font-size: 15px; fill: var(--ink); font-weight: 500; }
+.net-map .cap { font-size: 13px; font-weight: 400; fill: var(--stone); }
+.net-map .core-label { fill: var(--marble); font-size: 13px; font-weight: 400; opacity: .8; }
+.js .net-map .wire { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1); }
+.js .net-map .wire:nth-of-type(2) { transition-delay: .25s; } .js .net-map .wire:nth-of-type(3) { transition-delay: .5s; }
+.js .net.in .net-map .wire { stroke-dashoffset: 0; }
+.js .net-map .spark { opacity: 0; transition: opacity .6s 1.8s; }
+.js .net.in .net-map .spark { opacity: 1; }
 .unit-card { margin-top: clamp(40px, 6vw, 56px); display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: center; max-width: 720px; padding: 18px; padding-right: 32px; border-radius: 24px; background: var(--ink); color: var(--marble); text-decoration: none; transition: transform .3s; }
 .unit-card:hover { transform: translateY(-3px); }
 .unit-card img { width: 100%; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 120px 120px 12px 12px; }
@@ -111,18 +176,24 @@ a { color: inherit; }
 .unit-card h3 { font-size: 1.9rem; line-height: 1.1; }
 .unit-card p { opacity: 0.8; font-size: 0.98rem; }
 .unit-card .go { margin-top: 6px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
-.deal-cta { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
 .sub-kicker { margin-top: clamp(56px, 8vw, 88px); font-family: var(--display); font-style: italic; font-size: 1.15rem; color: var(--stone); }
 .sub-kicker + .unit-card { margin-top: 16px; }
 
-/* writing */
-.shelf { margin-top: clamp(40px, 6vw, 56px); display: grid; grid-template-columns: repeat(2, minmax(0, 13rem)); gap: 18px; align-items: end; }
-.book { display: grid; gap: 12px; }
-.spine { aspect-ratio: 2 / 3; max-width: 100%; border-radius: 3px 8px 8px 3px; padding: 16px 14px; display: flex; flex-direction: column; justify-content: space-between; font-family: var(--display); font-size: 1.05rem; line-height: 1.15; box-shadow: inset 6px 0 0 rgba(0,0,0,0.12); }
+/* writing: on the seed-pink ground, the two books stand open toward you */
+.shelf { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 64px); }
+.book { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: clamp(20px, 3vw, 32px); align-items: center; perspective: 1000px; }
+.spine { aspect-ratio: 2 / 3; max-width: 100%; border-radius: 3px 8px 8px 3px; padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between; font-family: var(--display); font-size: 1.12rem; line-height: 1.15; transform: rotateY(22deg); transform-origin: left center; box-shadow: inset 7px 0 0 rgba(0,0,0,0.16), 22px 26px 40px -14px rgba(21,33,58,0.5); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.book:hover .spine { transform: rotateY(4deg) translateY(-6px); }
 .spine small { font-family: var(--body); font-size: 0.72rem; opacity: 0.8; }
 .b1 { background: #15213a; color: #eef0ea; }
 .b2 { background: #5c6a45; color: #f3f2ea; }
-.book p { font-size: 0.85rem; color: var(--stone); }
+.book h3 { font-size: 1.4rem; line-height: 1.15; }
+.book p { font-size: 0.96rem; color: var(--stone); margin-top: 8px; }
+.book .by { font-size: 0.86rem; }
+.js .spine { opacity: 0; transform: rotateY(70deg); transition: transform 1.2s cubic-bezier(.2,.7,.2,1), opacity .6s; }
+.js .shelf.in .spine { opacity: 1; transform: rotateY(22deg); }
+.js .shelf.in .book:nth-child(2) .spine { transition-delay: .18s; }
+.js .shelf.in .book:hover .spine { transform: rotateY(4deg) translateY(-6px); transition-delay: 0s; }
 
 /* unit 1 page */
 .u-hero { background: var(--night); color: var(--night-ink); }
@@ -154,21 +225,20 @@ a { color: inherit; }
 .email button { font: inherit; font-size: 0.9rem; padding: 10px 16px; border-radius: 999px; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; }
 .note { margin-top: 18px; font-size: 0.9rem; color: var(--stone); max-width: 40rem; }
 
-/* join */
-.join { background: var(--night); color: var(--night-ink); border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
-.join-head { display: grid; gap: 16px; }
-.join-head h2 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.05; }
-.join-head p { color: var(--night-muted); max-width: 30rem; }
-.join-head .email { margin-top: 8px; }
-.join-ways { list-style: none; margin: 0; padding: 0; display: grid; }
-.join-ways li { display: grid; gap: 4px; padding-block: 18px; border-top: 1px solid rgba(255,255,255,0.14); }
-.join-ways li:first-child { border-top: 0; padding-top: 0; }
-.join-ways h3 { font-size: 1.45rem; color: #ecc9c5; }
-.join-ways p { color: var(--night-muted); font-size: 0.96rem; }
-@media (max-width: 860px) { .join { grid-template-columns: minmax(0, 1fr); } }
+/* join: the whole width of night sky, one big invitation */
+.join-band { background: radial-gradient(ellipse 60% 70% at 82% 30%, rgba(163,35,59,0.32), transparent 70%), radial-gradient(ellipse 50% 60% at 0% 100%, rgba(236,201,197,0.10), transparent 70%), var(--night); color: var(--night-ink); padding-block: clamp(88px, 13vw, 168px); position: relative; overflow: hidden; }
+.join-gull { position: absolute; right: -6%; bottom: -4%; width: min(78vw, 760px); aspect-ratio: 1.6; pointer-events: none; }
+.join-band .inner { position: relative; }
+.join-title { font-size: clamp(3rem, 9.4vw, 7.6rem); line-height: 0.95; letter-spacing: -0.02em; }
+.join-row { margin-top: clamp(28px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 32px; align-items: center; padding: clamp(24px, 4vw, 36px) clamp(24px, 4vw, 40px); border-radius: 24px; background: #1b2740; border: 1px solid rgba(236,201,197,0.12); }
+.join-row p { color: var(--night-muted); font-size: 1.1rem; max-width: 34rem; }
+.join-ways { list-style: none; margin: clamp(48px, 7vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.way { height: 100%; display: grid; align-content: start; gap: 10px; padding: 28px; border-radius: 24px; text-decoration: none; color: inherit; background: rgba(255,255,255,0.035); border: 1px solid rgba(236,201,197,0.16); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.way h3 { font-size: 1.6rem; line-height: 1.15; color: #ecc9c5; }
+.way p { color: var(--night-muted); font-size: 0.98rem; }
 
 /* footer */
-footer { background: var(--night); color: var(--night-muted); font-size: 0.86rem; }
+footer { border-top: 1px solid rgba(255,255,255,0.08); background: var(--night); color: var(--night-muted); font-size: 0.86rem; }
 footer .inner { padding-block: 56px 72px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; }
 footer .brand { color: var(--night-ink); }
 footer p + p { margin-top: 10px; }
@@ -180,6 +250,7 @@ footer p + p { margin-top: 10px; }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
 @supports not (view-transition-name: a) { [data-view].on { animation: vt-in 520ms cubic-bezier(.2,.7,.2,1) both; } }
+@media (prefers-reduced-motion: reduce) { .rings circle.grow, .seeds .acc, .links-ico .acc-line, .net-map .halo { animation: none; } .rings circle.grow { opacity: .35; } .net-map .halo, .net-map .spark { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root), [data-view].on { animation: none; } }
 /* views */
 [data-view] { display: none; }
@@ -194,23 +265,35 @@ footer p + p { margin-top: 10px; }
   .links.open .btn { margin-top: 20px; width: 100%; padding: 14px 22px; font-size: 1rem; }
   body:has(.links.open) { overflow: hidden; }
   .menu-btn { display: inline-flex; }
-  .three, .how, .focus, .split, footer .inner, .u-hero .inner, .contact { grid-template-columns: minmax(0, 1fr); }
-  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .journey { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .journey li { grid-template-columns: 40px minmax(0, 1fr); column-gap: 18px; row-gap: 2px; }
-  .journey h3 { align-self: center; }
-  .journey .num { grid-row: span 2; margin: 0; }
-  .journey::before, .journey::after { top: 20px; bottom: 20px; left: 20px; right: auto; width: 1px; height: auto; }
-  .journey::after { height: calc((100% - 40px) * var(--p, 1)); bottom: auto; }
+  .three, .how, .focus, .split, footer .inner, .u-hero .inner, .contact, .pillars, .net, .shelf, .logos, .join-row, .join-ways { grid-template-columns: minmax(0, 1fr); }
+  .sec-head .head-action { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
+  .pillar { min-height: 0; grid-template-columns: 72px minmax(0, 1fr); align-items: start; gap: 20px; }
+  .pillar svg { width: 72px; height: 72px; }
+  .net-map { max-width: 440px; margin-top: 8px; }
+  .net-map text { font-size: 19px; } .net-map .cap { font-size: 15px; } .net-map .core-label { font-size: 15px; }
+  .net-copy .btn { width: 100%; }
+  .book { grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); }
+  .spine { font-size: 0.92rem; padding: 12px 11px; }
+  .journey { grid-template-columns: minmax(0, 1fr); padding: 0 0 0 40px; gap: 32px; }
+  .journey::before, .journey::after { top: 0; bottom: 0; left: 6px; right: auto; width: 2px; height: auto; }
+  .journey::after { height: calc(100% * var(--p, 1)); bottom: auto; background: linear-gradient(180deg, #a3233b, #ecc9c5); }
+  .journey li { grid-template-columns: 3.2rem minmax(0, 1fr); column-gap: 14px; row-gap: 4px; }
+  .journey li::before { top: 12px; left: -40px; }
+  .journey .num { grid-row: span 2; font-size: 3rem; margin: 0; }
+  .journey h3 { align-self: end; }
   .unit-card { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding-right: 20px; }
   .unit-card h3 { font-size: 1.5rem; }
-  .portrait { max-width: 320px; }
+  .portrait { max-width: 320px; width: 100%; justify-self: center; margin-inline: auto; }
   .u-hero .actions { padding-bottom: 8px; }
   .creds div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .unit { min-height: 0; }
 }
 @media (max-width: 560px) {
-  .hero-actions .btn, .u-hero .actions .btn, .deal-cta .btn { flex: 1 1 100%; }
+  .hero-actions .btn, .u-hero .actions .btn { flex: 1 1 100%; }
+  .sec-head .head-action { justify-self: stretch; }
+
+  .pillar { grid-template-columns: minmax(0, 1fr); }
+  .email code { font-size: 0.98rem; }
   .hero .inner { padding-top: 104px; }
   .hero .lede, .u-hero .lede { font-size: 1.02rem; }
 }
@@ -252,20 +335,33 @@ footer p + p { margin-top: 10px; }
 
   <section class="band gutter" id="idea" aria-labelledby="h-idea">
     <div class="inner">
-      <div class="sec-head">
+      <div class="sec-head center">
         <p class="kicker">The Movement</p>
         <h2 id="h-idea">Fertility is more than having children</h2>
-        <p class="intro">The name comes from Plato's Symposium, where fertility means the ability to turn whatever situation you are in into something better. Medicine has narrowed the word. We want to widen it again.</p>
+        <p class="intro logos-intro">To Plato, fertility meant bringing something new and better into the world, in body or in mind. Medicine has narrowed it to having children. We want to widen it again, and change how people live and how medicine is practised.</p>
       </div>
-      <div class="three">
-        <div><h3>At every age</h3><p>Fertility changes through life. Understanding your own timeline early gives you choices later.</p></div>
-        <div><h3>The whole person</h3><p>How you live, think and relate matters as much as any test result. Treatment is one part of the story.</p></div>
-        <div><h3>Better medicine</h3><p>Care organised around patients and the doctors who look after them, not around institutions.</p></div>
+      <figure class="logos reveal">
+        <p lang="grc" aria-describedby="logos-cap">τόκος ἐν καλῷ</p>
+        <figcaption id="logos-cap">“Birth in beauty, whether of body or soul.”<cite>Plato, Symposium</cite></figcaption>
+      </figure>
+      <div class="pillars reveal">
+        <div class="pillar p1">
+          <svg class="seeds" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="acc" cx="60" cy="60" r="5"/><circle class="acc" cx="72" cy="52" r="5"/><circle class="acc" cx="52" cy="74" r="5"/><circle class="acc" cx="44" cy="46" r="5"/><circle class="acc" cx="80" cy="74" r="5"/><circle class="acc" cx="62" cy="32" r="5"/><circle class="acc" cx="32" cy="64" r="5"/><circle class="acc" cx="66" cy="88" r="5"/><circle class="acc" cx="90" cy="50" r="5"/><circle class="acc" cx="40" cy="88" r="4"/><circle class="acc" cx="86" cy="94" r="4"/><circle class="acc" cx="28" cy="40" r="4"/></svg>
+          <div><h3>In any situation</h3><p>Fertility is the ability to turn whatever situation you are in into something better. It is an attitude to life.</p></div>
+        </div>
+        <div class="pillar p2">
+          <svg class="rings" viewBox="0 0 120 120" aria-hidden="true"><circle class="grow acc-line" cx="60" cy="60" r="54"/><circle class="grow acc-line" cx="60" cy="60" r="54"/><circle class="grow acc-line" cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="20"/><circle class="acc" cx="60" cy="60" r="6"/></svg>
+          <div><h3>At every level</h3><p>It starts with your own life and reaches out to the people around you, your work and the common good.</p></div>
+        </div>
+        <div class="pillar p3">
+          <svg class="seeds" viewBox="0 0 120 120" aria-hidden="true"><path d="M4 100 C 40 100, 52 34, 116 20"/><circle class="acc" cx="14" cy="98" r="3"/><circle class="acc" cx="32" cy="85" r="4"/><circle class="acc" cx="49.5" cy="65" r="5"/><circle class="acc" cx="70.4" cy="43.5" r="6"/><circle class="acc" cx="101.6" cy="24.3" r="7"/></svg>
+          <div><h3>At every age</h3><p>You can be fertile at any age. Having children is one way of bringing something new into the world, not the only one.</p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="band gutter" id="care" aria-labelledby="h-care">
+  <section class="band dark gutter" id="care" aria-labelledby="h-care">
     <div class="inner">
       <div class="sec-head">
         <p class="kicker">How we care</p>
@@ -273,29 +369,48 @@ footer p + p { margin-top: 10px; }
         <p class="intro">Most people go through fertility treatment feeling alone. We walk with you, one step at a time, with the same people beside you throughout.</p>
       </div>
       <ol class="journey" id="journey">
-        <li><span class="num">1</span><h3>Understand</h3><p>Your history, your egg reserve and your hopes. A clear picture before any decision.</p></li>
-        <li><span class="num">2</span><h3>Plan</h3><p>The simplest effective option first, with every step agreed with you.</p></li>
-        <li><span class="num">3</span><h3>Treat</h3><p>Someone you know is always reachable, from the first scan to the result.</p></li>
-        <li><span class="num">4</span><h3>Plan B</h3><p>Donor eggs, surrogacy and other routes, discussed openly and early.</p></li>
-        <li><span class="num">5</span><h3>Beyond</h3><p>Whatever the outcome, support doesn't stop when treatment does.</p></li>
+        <li><span class="num" aria-hidden="true">1</span><h3>Understand</h3><p>Your history, your egg reserve and your hopes. A clear picture before any decision.</p></li>
+        <li><span class="num" aria-hidden="true">2</span><h3>Plan</h3><p>The simplest effective option first, with every step agreed with you.</p></li>
+        <li><span class="num" aria-hidden="true">3</span><h3>Treat</h3><p>Someone you know is always reachable, from the first scan to the result.</p></li>
+        <li><span class="num" aria-hidden="true">4</span><h3>Plan B</h3><p>Donor eggs, surrogacy and other routes, discussed openly and early.</p></li>
+        <li><span class="num" aria-hidden="true">5</span><h3>Beyond</h3><p>Whatever the outcome, support doesn't stop when treatment does.</p></li>
       </ol>
     </div>
   </section>
 
   <section class="band gutter" id="network" aria-labelledby="h-network">
     <div class="inner">
-      <div class="sec-head">
-        <p class="kicker">The network</p>
-        <h2 id="h-network">Your practice, with a network behind it</h2>
-        <p class="intro">Each practice is a small unit of two doctors and one or two nurses. You keep your own patients and your own clinical decisions. The network gives every practice the same way of supporting patients, and shares the work behind it.</p>
-      </div>
-      <div class="three">
-        <div><h3>Patient support</h3><p>Stepwise stewardship: the same escorted, step-by-step care for every patient, in every practice.</p></div>
-        <div><h3>Management and admin</h3><p>The running of the practice is shared, so you can spend your time with patients.</p></div>
-        <div><h3>Shared learning</h3><p>Experience and outcomes pooled across the network, and colleagues to talk difficult cases through with.</p></div>
-      </div>
-      <div class="deal-cta">
-        <a class="btn btn-seed" href="#home" data-jump="contact">Join the network</a>
+      <div class="net reveal">
+        <div class="net-copy">
+          <p class="kicker">The network</p>
+          <h2 id="h-network">Your practice, with a network behind it</h2>
+          <p class="intro">Each practice is an independent unit. Your patients and your clinical decisions stay yours. The network shares everything around them.</p>
+          <a class="btn btn-seed" href="#home" data-jump="contact">Join the network</a>
+        </div>
+        <svg class="net-map" viewBox="-50 -16 540 446" role="img" aria-label="Your practice at the centre. Around it the network provides patient support, the same step-by-step care everywhere; shared admin, so you can see patients; and shared learning, with outcomes and hard cases pooled.">
+          <circle class="ring" cx="220" cy="220" r="170"/>
+          <path class="wire" pathLength="100" d="M220 59 L220 138"/>
+          <path class="wire" pathLength="100" d="M359 300 L291 261"/>
+          <path class="wire" pathLength="100" d="M81 300 L149 261"/>
+          <circle class="core" cx="220" cy="220" r="82"/>
+          <circle class="doc" cx="198" cy="204" r="12"/><circle class="doc" cx="242" cy="204" r="12"/>
+          <circle class="nurse" cx="206" cy="238" r="7"/><circle class="nurse" cx="234" cy="238" r="7"/>
+          <text class="core-label" x="220" y="276" text-anchor="middle">Your practice</text>
+          <circle class="halo" cx="220" cy="50" r="9"/><circle class="node" cx="220" cy="50" r="9"/>
+          <circle class="halo" cx="367" cy="305" r="9"/><circle class="node" cx="367" cy="305" r="9"/>
+          <circle class="halo" cx="73" cy="305" r="9"/><circle class="node" cx="73" cy="305" r="9"/>
+          <circle class="spark" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M220 59 L220 138"/></circle>
+          <circle class="spark" r="3.5"><animateMotion dur="3.1s" repeatCount="indefinite" path="M359 300 L291 261"/></circle>
+          <circle class="spark" r="3.5"><animateMotion dur="3.6s" repeatCount="indefinite" path="M81 300 L149 261"/></circle>
+          <g aria-hidden="true">
+            <text x="220" y="4" text-anchor="middle">Patient support</text>
+            <text class="cap" x="220" y="24" text-anchor="middle">The same care, step by step</text>
+            <text x="367" y="342" text-anchor="middle">Admin</text>
+            <text class="cap" x="367" y="362" text-anchor="middle">Shared, so you can see patients</text>
+            <text x="73" y="342" text-anchor="middle">Shared learning</text>
+            <text class="cap" x="73" y="362" text-anchor="middle">Outcomes and hard cases pooled</text>
+          </g>
+        </svg>
       </div>
       <p class="sub-kicker">The first practice in the network</p>
       <a class="unit-card" href="#nikolaou">
@@ -310,34 +425,39 @@ footer p + p { margin-top: 10px; }
     </div>
   </section>
 
-  <section class="band gutter" id="writing" aria-labelledby="h-writing">
+  <section class="band pink gutter" id="writing" aria-labelledby="h-writing">
     <div class="inner">
       <div class="sec-head">
         <p class="kicker">Writing</p>
         <h2 id="h-writing">The research behind the work</h2>
         <p class="intro">Two books from Cambridge University Press bring together leading research on fertility and age. More writing on stepwise stewardship and the NHS is on the way.</p>
       </div>
-      <div class="shelf">
-        <div class="book"><div class="spine b1">Optimizing the Management of Fertility in Women over 40<small>Cambridge University Press, 2022</small></div><p>Co-edited with David B. Seifer</p></div>
-        <div class="book"><div class="spine b2">Reproductive Ageing<small>Cambridge University Press</small></div><p>Co-edited with Susan Bewley and William Ledger</p></div>
+      <div class="shelf reveal">
+        <div class="book">
+          <div class="spine b1">Optimizing the Management of Fertility in Women over 40<small>Cambridge University Press, 2022</small></div>
+          <div><h3>Fertility in women over 40</h3><p>Egg reserve testing, early ovarian ageing, egg freezing, and the psychological and lifestyle side of trying later in life.</p><p class="by">Co-edited with David B. Seifer</p></div>
+        </div>
+        <div class="book">
+          <div class="spine b2">Reproductive Ageing<small>Cambridge University Press</small></div>
+          <div><h3>How fertility ages</h3><p>What happens to fertility over time, and whether ovarian ageing is as fixed as we assume.</p><p class="by">Co-edited with Susan Bewley and William Ledger</p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="band gutter" id="contact" aria-labelledby="h-contact">
+  <section class="join-band gutter" id="contact" aria-labelledby="h-contact">
+    <canvas class="join-gull" id="join-gull" aria-hidden="true"></canvas>
     <div class="inner">
-      <div class="join">
-        <div class="join-head">
-          <h2 id="h-contact">Join The Movement</h2>
-          <p>Fertility for Life is growing one person at a time. However you come to it, start with an email.</p>
-          <div class="email"><code>hello@fertilityforlife.com</code><button type="button" data-copy="hello@fertilityforlife.com">Copy</button></div>
-        </div>
-        <ul class="join-ways">
-          <li><h3>As a patient</h3><p>Ask for an appointment or a second opinion. We reply within two working days.</p></li>
-          <li><h3>As a doctor</h3><p>Practise independently, with a network behind you. Tell us about your work.</p></li>
-          <li><h3>As someone who shares the idea</h3><p>Researchers, writers, partners. We'd like to hear from you.</p></li>
-        </ul>
+      <h2 class="join-title" id="h-contact">Join The Movement</h2>
+      <div class="join-row">
+        <p>Fertility for Life is growing one person at a time. However you come to it, start with an email.</p>
+        <div class="email"><code>hello@fertilityforlife.com</code><button type="button" data-copy="hello@fertilityforlife.com">Copy</button></div>
       </div>
+      <ul class="join-ways">
+        <li><div class="way"><h3>As a patient</h3><p>Ask for an appointment or a second opinion.</p></div></li>
+        <li><div class="way"><h3>As a doctor</h3><p>Practise independently, with a network behind you. Tell us about your work.</p></div></li>
+        <li><div class="way"><h3>As someone who shares the idea</h3><p>Researchers, writers, partners. We'd like to hear from you.</p></div></li>
+      </ul>
     </div>
   </section>
 </div>
@@ -408,7 +528,7 @@ footer p + p { margin-top: 10px; }
       <div class="contact">
         <div>
           <h2 id="h-n-contact">Ask for an appointment</h2>
-          <p>Email with your name, a phone number and a line about what you'd like help with. We'll reply within two working days to arrange a time.</p>
+          <p>Email with your name, a phone number and a line about what you'd like help with. We'll get back to you to arrange a time.</p>
         </div>
         <div class="email"><code>hello@fertilityforlife.com</code><button type="button" data-copy="hello@fertilityforlife.com">Copy</button></div>
       </div>
@@ -435,6 +555,11 @@ footer p + p { margin-top: 10px; }
 <script>
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.25 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
   const GOLD = Math.PI * (3 - Math.sqrt(5));
 
   // views
@@ -485,10 +610,18 @@ footer p + p { margin-top: 10px; }
   const journey = document.getElementById('journey');
   function onScroll() {
     if (!journey || !journey.offsetParent) return;
-    if (reduce) { journey.style.setProperty('--p', 1); return; }
-    const r = journey.getBoundingClientRect(), vh = innerHeight;
-    const p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.5)));
+    const steps = journey.children, vertical = innerWidth <= 860;
+    let p = 1;
+    if (!reduce) {
+      const r = journey.getBoundingClientRect(), vh = innerHeight;
+      p = vertical ? (vh * 0.7 - r.top) / r.height : (vh * 0.85 - r.top) / (vh * 0.45);
+      p = Math.min(1, Math.max(0, p));
+    }
     journey.style.setProperty('--p', p.toFixed(3));
+    for (const li of steps) {
+      const at = vertical ? (li.offsetTop + 20) / journey.clientHeight : li.offsetLeft / journey.clientWidth;
+      li.classList.toggle('lit', p >= at - 0.001);
+    }
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
@@ -511,11 +644,42 @@ footer p + p { margin-top: 10px; }
       if (d[(y * n + x) * 4 + 3] > 140) { out.push([x, y]); if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
     }
     shape = { pts: out, minX, maxX, minY, maxY };
+    drawJoinGull();
     if (started) restart();
   };
   img.src = LOGO;
 
   function rand(a, b) { return a + Math.random() * (b - a); }
+  // join section: the same seagull, drawn as points of light at screen resolution, softly twinkling
+  const jc = document.getElementById('join-gull');
+  let jDots = [], jRaf = 0, jOn = false;
+  function drawJoinGull() {
+    if (!jc || !shape) return;
+    const dpr = Math.min(2, devicePixelRatio || 1), w = jc.clientWidth, h = jc.clientHeight;
+    if (!w) return;
+    jc.width = w * dpr; jc.height = h * dpr;
+    const g = jc.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const sw = shape.maxX - shape.minX, sh = shape.maxY - shape.minY, k = (w * 0.92) / sw;
+    const step = Math.max(1, Math.round(Math.sqrt(shape.pts.length / (w > 500 ? 1100 : 550))));
+    jDots = [];
+    for (const [x, y] of shape.pts) {
+      if (x % step || y % step) continue;
+      jDots.push({ x: w * 0.04 + (x - shape.minX) * k + rand(-0.5, 0.5) * k, y: (h - sh * k) / 2 + (y - shape.minY) * k + rand(-0.5, 0.5) * k, r: rand(0.6, 1.5), a: rand(0.08, 0.3), tw: rand(0, 6.28), red: Math.random() < 0.2 });
+    }
+    paintJoin(performance.now());
+  }
+  function paintJoin(t) {
+    const g = jc.getContext('2d'); g.clearRect(0, 0, jc.width, jc.height);
+    for (const d of jDots) {
+      const a = reduce ? d.a : d.a * (0.65 + 0.35 * Math.sin(t / 1100 + d.tw));
+      g.fillStyle = d.red ? `rgba(214,92,112,${a})` : `rgba(236,201,197,${a})`;
+      g.beginPath(); g.arc(d.x, d.y + (reduce ? 0 : Math.sin(t / 2600) * 4), d.r, 0, 6.283); g.fill();
+    }
+    if (jOn && !reduce) jRaf = requestAnimationFrame(paintJoin);
+  }
+  if (jc && 'IntersectionObserver' in window) new IntersectionObserver(es => { jOn = es[0].isIntersecting; cancelAnimationFrame(jRaf); if (jOn && jDots.length) { if (!jc.width || jc.width !== Math.round(jc.clientWidth * Math.min(2, devicePixelRatio || 1))) drawJoinGull(); else paintJoin(performance.now()); } }).observe(jc);
+  addEventListener('resize', () => { clearTimeout(jc._rz); jc._rz = setTimeout(drawJoinGull, 200); });
+
   function layout() {
     const dpr = Math.min(2, devicePixelRatio || 1);
     W = canvas.clientWidth; H = canvas.clientHeight;
