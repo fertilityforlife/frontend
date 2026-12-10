@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- In review: keep out of search engines until launch. Remove this line to go live. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Fertility for Life is a movement started by fertility specialist Mr Dimitrios Nikolaou: a way of thinking about fertility, a way of caring for patients, and a network of doctors who practise that way.">
+<meta name="description" content="Fertility for Life is a movement started by fertility specialist Dr Dimitrios Nikolaou: a way of thinking about fertility, a way of caring for patients, and a network of doctors who practise that way.">
 <link rel="icon" href="favicon.ico">
 <title>Fertility for Life</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -175,7 +175,7 @@ a { color: inherit; }
 .unit-card .tag { font-size: 0.85rem; opacity: 0.7; }
 .unit-card h3 { font-size: 1.9rem; line-height: 1.1; }
 .unit-card p { opacity: 0.8; font-size: 0.98rem; }
-.unit-card .go { margin-top: 6px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.unit-card .go { margin-top: 8px; justify-self: start; font-size: 0.9rem; font-weight: 500; padding: 8px 16px; border-radius: 999px; background: #ecc9c5; color: #15213a; }
 .sub-kicker { margin-top: clamp(56px, 8vw, 88px); font-family: var(--display); font-style: italic; font-size: 1.15rem; color: var(--stone); }
 .sub-kicker + .unit-card { margin-top: 16px; }
 
@@ -199,7 +199,6 @@ a { color: inherit; }
 .u-hero { background: var(--night); color: var(--night-ink); }
 .u-hero .inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(32px, 6vw, 80px); align-items: end; padding-block: clamp(56px, 8vw, 104px) 0; }
 .u-hero .crumb { font-size: 0.9rem; color: var(--night-muted); text-decoration: none; }
-.u-hero .crumb:hover { color: var(--night-ink); }
 .u-hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.04; margin-top: 18px; }
 .u-hero .lede { margin-top: 22px; font-size: 1.12rem; color: var(--night-muted); max-width: 32rem; }
 .u-hero .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: clamp(56px, 8vw, 104px); }
@@ -214,6 +213,10 @@ a { color: inherit; }
 .how div::before { counter-increment: s; content: counter(s); font-family: var(--display); font-size: 2.2rem; line-height: 1; color: var(--pomegranate); }
 .how h3 { font-size: 1.35rem; }
 .how p { color: var(--stone); font-size: 0.95rem; }
+.how div.act { background: var(--ink); color: var(--marble); border-color: transparent; grid-template-rows: auto auto 1fr auto; }
+.how .act::before { color: #ecc9c5; }
+.how .act p { color: var(--night-muted); }
+.how .act .btn { justify-self: start; align-self: end; margin-top: 12px; }
 .creds { display: grid; gap: 0; }
 .creds div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 20px; padding-block: 14px; border-top: 1px solid var(--rule); font-size: 0.98rem; }
 .creds dt, .creds .k { color: var(--stone); }
@@ -231,11 +234,135 @@ a { color: inherit; }
 .join-band .inner { position: relative; }
 .join-title { font-size: clamp(3rem, 9.4vw, 7.6rem); line-height: 0.95; letter-spacing: -0.02em; }
 .join-row { margin-top: clamp(28px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 32px; align-items: center; padding: clamp(24px, 4vw, 36px) clamp(24px, 4vw, 40px); border-radius: 24px; background: #1b2740; border: 1px solid rgba(236,201,197,0.12); }
-.join-row p { color: var(--night-muted); font-size: 1.1rem; max-width: 34rem; }
+.join-lede { margin-top: clamp(20px, 3vw, 28px); color: var(--night-muted); font-size: 1.15rem; max-width: 34rem; }
 .join-ways { list-style: none; margin: clamp(48px, 7vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .way { height: 100%; display: grid; align-content: start; gap: 10px; padding: 28px; border-radius: 24px; text-decoration: none; color: inherit; background: rgba(255,255,255,0.035); border: 1px solid rgba(236,201,197,0.16); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .way h3 { font-size: 1.6rem; line-height: 1.15; color: #ecc9c5; }
 .way p { color: var(--night-muted); font-size: 0.98rem; }
+.way-btn { width: 100%; text-align: left; font: inherit; cursor: pointer; transition: border-color .2s, transform .3s; grid-template-rows: auto 1fr auto; align-content: stretch; }
+.way-btn:hover { border-color: rgba(236,201,197,0.45); transform: translateY(-3px); }
+.way-go { margin-top: 8px; justify-self: start; font-size: 0.9rem; font-weight: 500; padding: 8px 16px; border-radius: 999px; background: #ecc9c5; color: #15213a; }
+
+/* appointments: the finder and the three types side by side in one panel, then four short notes */
+.book-panel { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); border-radius: 28px; overflow: hidden; border: 1px solid var(--rule); background: var(--paper); }
+.book-panel .ask { background: var(--ink); color: var(--marble); padding: clamp(28px, 4vw, 44px); display: grid; align-content: space-between; justify-items: start; gap: 28px; }
+.book-panel .ask h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.12; }
+.book-panel .ask p { margin-top: 10px; opacity: 0.8; max-width: 22rem; }
+.ask-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: a; align-self: center; }
+.ask-steps li { counter-increment: a; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 0.98rem; color: var(--night-muted); }
+.ask-steps li::before { content: counter(a); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(236,201,197,0.45); color: #ecc9c5; font-family: var(--display); font-size: 1rem; }
+.types { list-style: none; margin: 0; padding: 8px clamp(24px, 3vw, 40px); }
+.types li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 22px; }
+.types li + li { border-top: 1px solid var(--rule); }
+.types h3 { font-size: 1.4rem; line-height: 1.15; }
+.types .fmt { font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; background: var(--seed); color: #15213a; white-space: nowrap; }
+.types p { grid-column: 1 / -1; color: var(--stone); font-size: 0.96rem; }
+.before-h { font-family: var(--body); font-weight: 500; font-size: 1rem; margin-top: 36px; }
+.before { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.before li { display: grid; gap: 4px; align-content: start; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--rule); }
+.before b { font-weight: 500; font-size: 0.95rem; }
+.before span { color: var(--stone); font-size: 0.9rem; line-height: 1.5; }
+.u-hero .hero-note { margin-top: 14px; font-size: 0.9rem; color: var(--night-muted); opacity: 0.85; }
+
+/* unit page: appointments, support between appointments */
+.appts { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+.appt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding-block: 20px; border-top: 1px solid var(--rule); }
+.appt h3 { font-size: 1.35rem; }
+.appt .meta { font-size: 0.9rem; color: var(--stone); white-space: nowrap; align-self: baseline; }
+.appt p { grid-column: 1 / -1; color: var(--stone); font-size: 0.96rem; }
+.guide-cta { margin-top: 40px; display: grid; justify-items: start; gap: 20px; padding: clamp(24px, 4vw, 36px); border-radius: 24px; background: var(--ink); color: var(--marble); }
+.guide-cta h3 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.15; }
+.guide-cta p { opacity: 0.8; margin-top: 6px; max-width: 36rem; }
+.rules { margin: 28px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 48px; font-size: 0.95rem; color: var(--stone); }
+.rules li { padding-left: 22px; position: relative; }
+.rules li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--pomegranate); opacity: .7; }
+.support { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.support > div { border-radius: 24px; padding: clamp(24px, 3vw, 32px); display: grid; gap: 10px; grid-template-rows: auto 1fr auto; }
+.support .s1 { background: var(--paper); border: 1px solid var(--rule); }
+.support .s2 { background: var(--seed); }
+.support h3 { font-size: 1.6rem; line-height: 1.1; }
+.support p { color: var(--stone); font-size: 0.98rem; }
+.support .s2 p { color: color-mix(in srgb, var(--ink) 75%, transparent); }
+.support .btn { justify-self: start; align-self: end; margin-top: 8px; }
+.btn-ink { background: var(--ink); color: var(--marble); }
+.btn-ink:hover { background: color-mix(in srgb, var(--ink) 85%, var(--pomegranate)); }
+.care-more { margin-top: clamp(48px, 7vw, 72px); display: grid; justify-items: start; gap: 18px; padding-top: 28px; border-top: 1px solid rgba(236,201,197,0.16); }
+.care-more p { color: var(--night-muted); max-width: 40rem; }
+.care-more strong { color: var(--night-ink); font-weight: 500; }
+
+/* doctors page */
+.d-hero { background: var(--night); color: var(--night-ink); }
+.d-hero .inner { padding-block: clamp(56px, 8vw, 104px); }
+.d-hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.04; margin-top: 18px; max-width: 16ch; }
+.d-hero .lede { margin-top: 22px; font-size: 1.12rem; color: var(--night-muted); max-width: 36rem; }
+.d-hero .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.d-hero .crumb { font-size: 0.9rem; color: var(--night-muted); text-decoration: none; }
+.two-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.two-lists > div { border-radius: 24px; padding: clamp(24px, 3vw, 36px); }
+.two-lists .yours { background: var(--paper); border: 1px solid var(--rule); }
+.two-lists .ours { background: var(--ink); color: var(--marble); }
+.two-lists h3 { font-size: 1.7rem; }
+.two-lists dl { margin: 18px 0 0; display: grid; }
+.two-lists dl div { padding-block: 14px; border-top: 1px solid var(--rule); }
+.two-lists .ours dl div { border-color: rgba(255,255,255,0.12); }
+.two-lists dt { font-weight: 500; }
+.two-lists dd { margin: 4px 0 0; color: var(--stone); font-size: 0.96rem; }
+.two-lists .ours dd { color: var(--night-muted); }
+
+/* booking guide: one question at a time, ending at exactly one appointment */
+.bk { border: 0; padding: 0; margin: auto; width: min(640px, calc(100vw - 32px)); max-height: min(760px, calc(100dvh - 32px)); border-radius: 28px; background: var(--marble); color: var(--ink); box-shadow: 0 40px 90px -20px rgba(10,16,30,0.55); overflow: hidden; }
+.bk[open] { display: flex; flex-direction: column; }
+.bk::backdrop { background: rgba(12,18,32,0.62); backdrop-filter: blur(4px); }
+.bk-top { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--rule); }
+.bk-top .who { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--stone); min-width: 0; }
+.bk-top .who img[hidden] { display: none; }
+.bk-top .who img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 70% 0; flex: none; }
+.bk-top .who span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bk-icon { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); display: grid; place-items: center; cursor: pointer; font: inherit; }
+.bk-icon:hover { border-color: var(--stone); }
+.bk-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bk-icon[hidden] { display: none; }
+.bk-close { margin-left: auto; }
+.bk-progress { height: 3px; background: var(--rule); }
+.bk-progress i { display: block; height: 100%; width: 0; background: var(--pomegranate); transition: width .4s cubic-bezier(.2,.7,.2,1); }
+.bk-body { padding: clamp(24px, 4vw, 36px); overflow-y: auto; overscroll-behavior: contain; }
+.bk-step { display: grid; gap: 10px; }
+.bk-step.enter { animation: bk-in .35s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes bk-in { from { opacity: 0; transform: translateY(10px); } }
+.bk-count { font-size: 0.85rem; color: var(--stone); }
+.bk h2 { font-size: clamp(1.7rem, 4vw, 2.2rem); line-height: 1.12; outline: none; }
+.bk .help { color: var(--stone); font-size: 0.98rem; }
+.bk .tip { margin-top: 4px; padding: 14px 16px; border-radius: 16px; background: var(--paper); border: 1px solid var(--rule); font-size: 0.92rem; color: var(--stone); }
+.bk .tip strong { color: var(--ink); font-weight: 500; }
+.bk .warn { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; background: color-mix(in srgb, var(--seed) 55%, var(--paper)); border-color: color-mix(in srgb, var(--pomegranate) 30%, var(--rule)); color: var(--ink); }
+.bk .warn::before { content: "!"; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--pomegranate); color: #fff; font-weight: 600; font-size: 0.9rem; line-height: 1; }
+.opts { display: grid; gap: 10px; margin-top: 14px; }
+.opt { display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: 2px 14px; width: 100%; text-align: left; font: inherit; color: inherit; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--rule); background: var(--paper); cursor: pointer; transition: border-color .2s, transform .2s, background .2s; }
+.opt:hover { border-color: var(--pomegranate); transform: translateY(-1px); }
+.opt b { font-weight: 500; font-size: 1.02rem; }
+.opt small { grid-column: 1; color: var(--stone); font-size: 0.9rem; }
+.opt svg { grid-column: 2; grid-row: 1 / span 2; width: 18px; height: 18px; fill: none; stroke: var(--pomegranate); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.opt.quiet { background: transparent; border-style: dashed; }
+.bk-result { display: grid; gap: 14px; }
+.bk-result .label { font-size: 0.85rem; color: var(--pomegranate); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { font-size: 0.88rem; padding: 6px 12px; border-radius: 999px; background: var(--seed); color: #15213a; }
+.bk-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.bk-list li { padding-left: 22px; position: relative; font-size: 0.96rem; }
+.bk-list li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--pomegranate); }
+.bk-list a { color: var(--pomegranate); text-decoration: none; font-weight: 500; }
+.bk h3 { font-family: var(--body); font-weight: 500; font-size: 1rem; margin-top: 8px; }
+.bk-go { display: grid; gap: 10px; margin-top: 10px; }
+.bk-go .btn { width: 100%; padding: 15px 22px; font-size: 1rem; }
+.bk-go .small { font-size: 0.85rem; color: var(--stone); text-align: center; }
+.bk .dev { font-size: 0.8rem; color: var(--pomegranate); text-align: center; }
+.bk-foot { padding: 14px 20px; border-top: 1px solid var(--rule); font-size: 0.88rem; color: var(--stone); }
+.bk-foot { display: flex; align-items: center; gap: 12px; }
+.bk-foot .addr { color: var(--ink); font-weight: 500; user-select: all; }
+.bk-foot button { flex: none; margin-left: auto; font: inherit; font-size: 0.85rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; }
+.bk-foot[hidden] { display: none; }
+body:has(.bk[open]) { overflow: hidden; }
+.nav-book { display: none; }
 
 /* footer */
 footer { border-top: 1px solid rgba(255,255,255,0.08); background: var(--night); color: var(--night-muted); font-size: 0.86rem; }
@@ -264,7 +391,17 @@ footer p + p { margin-top: 10px; }
   .links.open { height: calc(100dvh - 64px - env(safe-area-inset-top, 0px)); overflow-y: auto; gap: 4px; }
   .links.open .btn { margin-top: 20px; width: 100%; padding: 14px 22px; font-size: 1rem; }
   body:has(.links.open) { overflow: hidden; }
-  .menu-btn { display: inline-flex; }
+  .menu-btn { display: inline-flex; margin-left: 0; }
+  .nav-book { display: inline-flex; margin-left: auto; padding: 7px 14px; font-size: 0.88rem; }
+  .appt .meta { grid-column: 1; grid-row: 2; }
+  .appts, .support, .two-lists, .rules, .book-panel { grid-template-columns: minmax(0, 1fr); }
+  .before { grid-template-columns: minmax(0, 1fr); }
+  .book-panel .ask .btn { width: 100%; }
+  .guide-cta .btn, .care-more .btn { width: 100%; }
+  .bk { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0; }
+  .bk-top { padding-top: max(16px, env(safe-area-inset-top, 0px)); }
+  .bk-foot { padding-bottom: max(14px, env(safe-area-inset-bottom, 0px)); }
+  .bk-body { flex: 1; }
   .three, .how, .focus, .split, footer .inner, .u-hero .inner, .contact, .pillars, .net, .shelf, .logos, .join-row, .join-ways { grid-template-columns: minmax(0, 1fr); }
   .sec-head .head-action { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
   .pillar { min-height: 0; grid-template-columns: 72px minmax(0, 1fr); align-items: start; gap: 20px; }
@@ -281,15 +418,23 @@ footer p + p { margin-top: 10px; }
   .journey li::before { top: 12px; left: -40px; }
   .journey .num { grid-row: span 2; font-size: 3rem; margin: 0; }
   .journey h3 { align-self: end; }
-  .unit-card { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding-right: 20px; }
+  .unit-card { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding-right: 20px; align-items: start; }
   .unit-card h3 { font-size: 1.5rem; }
   .portrait { max-width: 320px; width: 100%; justify-self: center; margin-inline: auto; }
   .u-hero .actions { padding-bottom: 8px; }
   .creds div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .unit { min-height: 0; }
 }
+@media (max-width: 430px) {
+  .nav .inner { gap: 8px; }
+  .nav .brand { font-size: 1.12rem; gap: 8px; }
+  .nav .logo { width: 26px; height: 26px; }
+  .menu-btn { padding: 6px 12px; }
+}
 @media (max-width: 560px) {
   .hero-actions .btn, .u-hero .actions .btn { flex: 1 1 100%; }
+  .types li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .types .fmt { justify-self: start; grid-row: 2; }
   .sec-head .head-action { justify-self: stretch; }
 
   .pillar { grid-template-columns: minmax(0, 1fr); }
@@ -306,14 +451,15 @@ footer p + p { margin-top: 10px; }
       <span class="logo" aria-hidden="true"></span>
       Fertility for Life
     </a>
+    <button type="button" class="btn btn-seed nav-book" data-book>Book</button>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="links"><span id="menu-label">Menu</span></button>
     <nav class="links" id="links" aria-label="Main">
       <a href="#home" data-jump="idea">The Movement</a>
       <a href="#home" data-jump="care">Care</a>
       <a href="#home" data-jump="network">Network</a>
-      <a href="#home" data-jump="writing">Writing</a>
-      <a href="#nikolaou">Mr Nikolaou</a>
-      <a class="btn btn-seed" href="#home" data-jump="contact">Join us</a>
+      <a href="#home" data-jump="writing">Books</a>
+      <a href="#doctors">For doctors</a>
+      <button type="button" class="btn btn-seed" data-book>Book an appointment</button>
     </nav>
   </div>
 </header>
@@ -327,7 +473,7 @@ footer p + p { margin-top: 10px; }
       <h1 id="h-hero">Fertility is the power to bring something new into the world, at any age.</h1>
       <p class="lede">Fertility for Life is a movement started by fertility specialist Dimitrios Nikolaou. It is a way of thinking about fertility, a way of caring for patients, and a network of doctors who practise that way.</p>
       <div class="hero-actions">
-        <a class="btn btn-seed" href="#nikolaou">See a specialist</a>
+        <button type="button" class="btn btn-seed" data-book>Book an appointment</button>
         <a class="btn btn-line" href="#home" data-jump="idea">Discover The Movement</a>
       </div>
     </div></div>
@@ -385,7 +531,7 @@ footer p + p { margin-top: 10px; }
           <p class="kicker">The network</p>
           <h2 id="h-network">Your practice, with a network behind it</h2>
           <p class="intro">Each practice is an independent unit. Your patients and your clinical decisions stay yours. The network shares everything around them.</p>
-          <a class="btn btn-seed" href="#home" data-jump="contact">Join the network</a>
+          <a class="btn btn-seed" href="#doctors">For doctors: how it works</a>
         </div>
         <svg class="net-map" viewBox="-50 -16 540 446" role="img" aria-label="Your practice at the centre. Around it the network provides patient support, the same step-by-step care everywhere; shared admin, so you can see patients; and shared learning, with outcomes and hard cases pooled.">
           <circle class="ring" cx="220" cy="220" r="170"/>
@@ -417,7 +563,7 @@ footer p + p { margin-top: 10px; }
         <img src="assets/portrait-2.jpg" alt="">
         <div>
           <span class="tag">London</span>
-          <h3>Mr Dimitrios Nikolaou</h3>
+          <h3>Dr Dimitrios Nikolaou</h3>
           <p>Fertility after 40, early ovarian ageing, egg freezing, IVF and second opinions.</p>
           <span class="go">See the practice</span>
         </div>
@@ -428,9 +574,8 @@ footer p + p { margin-top: 10px; }
   <section class="band pink gutter" id="writing" aria-labelledby="h-writing">
     <div class="inner">
       <div class="sec-head">
-        <p class="kicker">Writing</p>
-        <h2 id="h-writing">The research behind the work</h2>
-        <p class="intro">Two books from Cambridge University Press bring together leading research on fertility and age. More writing on stepwise stewardship and the NHS is on the way.</p>
+        <p class="kicker">Books</p>
+        <h2 id="h-writing">From the science of fertility to a philosophy of care</h2>
       </div>
       <div class="shelf reveal">
         <div class="book">
@@ -449,14 +594,11 @@ footer p + p { margin-top: 10px; }
     <canvas class="join-gull" id="join-gull" aria-hidden="true"></canvas>
     <div class="inner">
       <h2 class="join-title" id="h-contact">Join The Movement</h2>
-      <div class="join-row">
-        <p>Fertility for Life is growing one person at a time. However you come to it, start with an email.</p>
-        <div class="email"><code>hello@fertilityforlife.com</code><button type="button" data-copy="hello@fertilityforlife.com">Copy</button></div>
-      </div>
+      <p class="join-lede">Fertility for Life grows one person at a time. Choose how you'd like to take part.</p>
       <ul class="join-ways">
-        <li><div class="way"><h3>As a patient</h3><p>Ask for an appointment or a second opinion.</p></div></li>
-        <li><div class="way"><h3>As a doctor</h3><p>Practise independently, with a network behind you. Tell us about your work.</p></div></li>
-        <li><div class="way"><h3>As someone who shares the idea</h3><p>Researchers, writers, partners. We'd like to hear from you.</p></div></li>
+        <li><button type="button" class="way way-btn" data-book><h3>As a patient</h3><p>Book an appointment or a second opinion. We'll help you choose the right one.</p><span class="way-go">Book an appointment</span></button></li>
+        <li><a class="way way-btn" href="#doctors"><h3>As a doctor</h3><p>Practise independently, with a network behind you.</p><span class="way-go">How the network works</span></a></li>
+        <li><button type="button" class="way way-btn" data-book="talk"><h3>As someone who shares the idea</h3><p>Researchers, press, partners. Book a short introductory call.</p><span class="way-go">Book a call</span></button></li>
       </ul>
     </div>
   </section>
@@ -467,31 +609,64 @@ footer p + p { margin-top: 10px; }
   <section class="u-hero gutter" aria-labelledby="h-n">
     <div class="inner">
       <div>
-        <a class="crumb" href="#home" data-jump="network">The network / Unit 1, London</a>
-        <h1 id="h-n">Mr Dimitrios Nikolaou</h1>
+        <p class="crumb">The network / Unit 1, London</p>
+        <h1 id="h-n">Dr Dimitrios Nikolaou</h1>
         <p class="lede">Consultant in reproductive medicine, specialising in fertility after 40, early ovarian ageing and egg freezing. Second opinions for people who want a fresh look at their treatment.</p>
         <div class="actions">
-          <a class="btn btn-seed" href="#nikolaou" data-jump="n-contact">Ask for an appointment</a>
-          <a class="btn btn-line" href="#nikolaou" data-jump="n-second">How second opinions work</a>
+          <button type="button" class="btn btn-seed" data-book>Book an appointment</button>
+          <a class="btn btn-line" href="#nikolaou" data-jump="n-support">Patient support</a>
         </div>
       </div>
-      <div class="portrait"><img src="assets/portrait-2.jpg" alt="Mr Dimitrios Nikolaou"></div>
+      <div class="portrait"><img src="assets/portrait-2.jpg" alt="Dr Dimitrios Nikolaou"></div>
     </div>
   </section>
 
   <section class="band gutter" aria-labelledby="h-focus">
     <div class="inner">
-      <p class="kicker">What he treats</p>
+      <p class="kicker">Areas of expertise</p>
       <h2 id="h-focus">Fertility over 40 and low egg reserve</h2>
-      <p class="intro" style="margin-top:14px;max-width:44rem">He helps people conceive when age or a falling egg reserve makes it harder, and helps others plan ahead by freezing their eggs. He first described early ovarian ageing, where the egg reserve falls sooner than expected.</p>
       <div class="focus">
         <div><h3>Fertility after 40</h3><p>Realistic, evidence-based options, explained plainly and without pressure.</p></div>
-        <div><h3>Early ovarian ageing</h3><p>He first described it as a condition. Diagnosis and a plan when reserve falls early.</p></div>
+        <div><h3>Early ovarian ageing</h3><p>First described by Dr Nikolaou as a condition. Diagnosis and a plan when reserve falls early.</p></div>
         <div><h3>Egg freezing</h3><p>Planning ahead, including fertility preservation before cancer treatment.</p></div>
-        <div><h3>IVF</h3><p>Treatment cycles planned and carried out by him personally, from first scan to embryo transfer.</p></div>
+        <div><h3>IVF</h3><p>Treatment cycles planned and carried out by Dr Nikolaou personally, from first scan to embryo transfer.</p></div>
         <div><h3>Plan B</h3><p>Donor eggs and surrogacy, discussed openly when the first plan isn't enough.</p></div>
         <div><h3>Second opinions</h3><p>A careful review of your history and treatment so far, with a written plan.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="band gutter" id="n-appts" aria-labelledby="h-appts">
+    <div class="inner">
+      <p class="kicker">Appointments</p>
+      <h2 id="h-appts">The right appointment, first time</h2>
+      <p class="intro" style="margin-top:14px;max-width:44rem">Four appointments, each for a different moment in your care.</p>
+      <div class="book-panel">
+        <div class="ask">
+          <div>
+            <h3>Not sure which to book?</h3>
+            <p>We'll take you to the right one.</p>
+          </div>
+          <ol class="ask-steps">
+            <li>Answer two or three simple questions</li>
+            <li>See the appointment that fits</li>
+            <li>Choose a time that suits you</li>
+          </ol>
+          <button type="button" class="btn btn-seed" data-book>Find my appointment</button>
+        </div>
+        <ul class="types">
+          <li><h3>First consultation</h3><span class="fmt">Video or phone</span><p>Your health, your hopes and the tests you need.</p></li>
+          <li><h3>Second opinion</h3><span class="fmt">Video or phone</span><p>A fresh look at treatment at another clinic.</p></li>
+          <li><h3>Follow-up consultation</h3><span class="fmt">Video or phone</span><p>For existing patients: progress, options and next steps.</p></li>
+          <li><h3>Scan results</h3><span class="fmt">Phone</span><p>Your scan results, explained.</p></li>
+        </ul>
+      </div>
+      <h3 class="before-h">Before your appointment</h3>
+      <ul class="before">
+        <li><b>Questionnaire</b><span>Sent after you book. Add your letters and results.</span></li>
+        <li><b>Payment</b><span>In advance. 24 hours' notice to move or cancel.</span></li>
+        <li><b>Results</b><span>Only discussed in a consultation.</span></li>
+      </ul>
     </div>
   </section>
 
@@ -500,11 +675,30 @@ footer p + p { margin-top: 10px; }
       <p class="kicker">Second opinions</p>
       <h2 id="h-second">A fresh look, in three steps</h2>
       <div class="how">
-        <div><h3>Email a short summary</h3><p>Your age, treatment so far and your main question. No records needed yet.</p></div>
-        <div><h3>Meet in London</h3><p>An unhurried consultation, with records and scans reviewed beforehand.</p></div>
-        <div><h3>Take away a plan</h3><p>A written summary of what he recommends, for you and your own doctor.</p></div>
+        <div class="act"><h3>Book a second opinion</h3><p>By video or phone, wherever you are.</p><button type="button" class="btn btn-seed" data-book="second">Book now</button></div>
+        <div><h3>Share your records</h3><p>Add letters, results and treatment summaries to the questionnaire, so they're read in advance.</p></div>
+        <div><h3>Take away a plan</h3><p>A written summary of Dr Nikolaou’s recommendations, for you and your own doctor.</p></div>
       </div>
-      <p class="note">Fees are confirmed when you get in touch.</p>
+    </div>
+  </section>
+
+  <section class="band gutter" id="n-support" aria-labelledby="h-support">
+    <div class="inner">
+      <p class="kicker">Between appointments</p>
+      <h2 id="h-support">Support while you're in treatment</h2>
+      <p class="intro" style="margin-top:14px;max-width:44rem">Treatment raises questions that can't wait for the next appointment, and feelings that don't belong in one. These are here for both.</p>
+      <div class="support">
+        <div class="s1">
+          <h3>A five-minute question</h3>
+          <p>A quick, simple question about your treatment, answered by Dr Nikolaou. Free of charge.</p>
+          <button type="button" class="btn btn-ink" data-book="mini">Book a five-minute slot</button>
+        </div>
+        <div class="s2">
+          <h3>Coffee hours</h3>
+          <p>A patient support group with Dr Nikolaou and other patients, about the emotional side of treatment.</p>
+          <button type="button" class="btn btn-ink" data-book="coffee">Join a coffee hour</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -524,20 +718,82 @@ footer p + p { margin-top: 10px; }
     </div>
   </section>
 
-  <section class="band gutter" id="n-contact" aria-labelledby="h-n-contact">
+</div>
+
+<!-- ============ FOR DOCTORS ============ -->
+<div data-view="doctors">
+  <section class="d-hero gutter" aria-labelledby="h-d">
     <div class="inner">
-      <div class="contact">
-        <div>
-          <h2 id="h-n-contact">Ask for an appointment</h2>
-          <p>Email with your name, a phone number and a line about what you'd like help with. We'll get back to you to arrange a time.</p>
-        </div>
-        <div class="email"><code>hello@fertilityforlife.com</code><button type="button" data-copy="hello@fertilityforlife.com">Copy</button></div>
+      <p class="crumb">The network / For doctors</p>
+      <h1 id="h-d">Join the network</h1>
+      <p class="lede">Fertility for Life is a network of independent practices. You keep your patients and your clinical judgement. The network carries what usually gets in the way: admin, booking, patient support, and doing it all alone.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-seed" data-book="coffee-doctors">Join a doctors' coffee hour</button>
+        <a class="btn btn-line" href="#doctors" data-jump="d-join">How joining works</a>
       </div>
-      <p class="note">This private practice is separate from Mr Nikolaou's NHS work at Chelsea and Westminster.</p>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-d-deal">
+    <div class="inner">
+      <p class="kicker">The model</p>
+      <h2 id="h-d-deal">Independent, not on your own</h2>
+      <p class="intro" style="margin-top:14px;max-width:44rem">A network, not an employer. Each practice is an independent unit; the network exists so that good doctors can practise well and want to stay.</p>
+      <div class="two-lists">
+        <div class="yours">
+          <h3>What stays yours</h3>
+          <dl>
+            <div><dt>Your patients</dt><dd>And every clinical decision about them.</dd></div>
+            <div><dt>Your fees</dt><dd>Most of the fee goes to the doctor who does the work.</dd></div>
+            <div><dt>Your practice</dt><dd>Your own page in the network, under your name.</dd></div>
+          </dl>
+        </div>
+        <div class="ours">
+          <h3>What the network shares</h3>
+          <dl>
+            <div><dt>Admin and booking</dt><dd>Patients are guided to the right appointment before they reach you. Payments, reminders and records handled.</dd></div>
+            <div><dt>Patient support</dt><dd>A patient support group, quick-question slots and the same step-by-step care, in every practice.</dd></div>
+            <div><dt>Shared learning</dt><dd>Outcomes pooled, hard cases reviewed together, teaching from consultants who train consultants.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="sub-kicker">See an existing practice page</p>
+      <a class="unit-card" href="#nikolaou">
+        <img src="assets/portrait-2.jpg" alt="">
+        <div>
+          <span class="tag">Unit 1 · London</span>
+          <h3>Dr Dimitrios Nikolaou</h3>
+          <p>What your page in the network looks like: your work, your appointments and the booking guide that takes patients to the right one.</p>
+          <span class="go">See the practice page</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="band gutter" id="d-join" aria-labelledby="h-d-join">
+    <div class="inner">
+      <p class="kicker">Joining</p>
+      <h2 id="h-d-join">Three steps</h2>
+      <div class="how">
+        <div class="act"><h3>Come for coffee</h3><p>An informal hour with Dr Nikolaou and other doctors. Ask anything.</p><button type="button" class="btn btn-seed" data-book="coffee-doctors">Join a coffee hour</button></div>
+        <div><h3>Talk it through</h3><p>Your work, what you want from practice, and whether the network fits.</p></div>
+        <div><h3>Open your practice</h3><p>Your page, your booking and the network's support, from the first patient.</p></div>
+      </div>
     </div>
   </section>
 </div>
 </main>
+
+<dialog class="bk" id="bk" aria-labelledby="bk-h">
+  <div class="bk-top">
+    <button type="button" class="bk-icon" id="bk-back" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="who"><img src="assets/portrait-2.jpg" alt=""><span id="bk-who">Booking with Dr Dimitrios Nikolaou</span></div>
+    <button type="button" class="bk-icon bk-close" id="bk-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="bk-progress" aria-hidden="true"><i id="bk-bar"></i></div>
+  <div class="bk-body" id="bk-body" aria-live="polite"></div>
+  <div class="bk-foot"><span>Need help? Email <span class="addr">secretary@fertilityforlife.com</span> and we'll help you find the right appointment.</span><button type="button" data-copy="secretary@fertilityforlife.com">Copy</button></div>
+</dialog>
 
 <footer class="gutter">
   <div class="inner">
@@ -547,7 +803,7 @@ footer p + p { margin-top: 10px; }
     </div>
     <div>
       <p>Fertility for Life is a trading name of Destination Ithaca Ltd, registered in England and Wales, company number 06214622. Registered office: 2nd Floor, Crown House, 37 High Street, East Grinstead, West Sussex RH19 3AF.</p>
-      <p>Mr Dimitrios Nikolaou, GMC 4073752.</p>
+      <p>Dr Dimitrios Nikolaou, GMC 4073752.</p>
     </div>
   </div>
 </footer>
@@ -567,12 +823,14 @@ footer p + p { margin-top: 10px; }
   const views = document.querySelectorAll('[data-view]');
   let pendingJump = null;
   function show() {
-    const name = location.hash.slice(1) === 'nikolaou' ? 'nikolaou' : 'home';
+    const h = location.hash.slice(1), name = (h === 'nikolaou' || h === 'doctors') ? h : 'home';
     views.forEach(v => v.classList.toggle('on', v.dataset.view === name));
     document.querySelectorAll('.links a').forEach(a => a.removeAttribute('aria-current'));
-    if (name === 'nikolaou') document.querySelector('.links a[href="#nikolaou"]').setAttribute('aria-current', 'page');
-    if (pendingJump) { const t = document.getElementById(pendingJump); pendingJump = null; if (t) requestAnimationFrame(() => t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })); }
-    else window.scrollTo(0, 0);
+    const cur = name === 'doctors' ? '.links a[href="#doctors"]' : name === 'nikolaou' ? '.links a[data-jump="network"]' : null;
+    if (cur) document.querySelector(cur).setAttribute('aria-current', 'page');
+    // a new page opens where it lands, with no scrolling: scrolling would say "same page"
+    if (pendingJump) { const t = document.getElementById(pendingJump); pendingJump = null; if (t) t.scrollIntoView({ behavior: 'instant' }); }
+    else window.scrollTo({ top: 0, behavior: 'instant' });
     if (name === 'home') startSeeds();
     onScroll();
   }
@@ -758,6 +1016,163 @@ footer p + p { margin-top: 10px; }
   hero.addEventListener('pointerleave', () => { pointer.x = pointer.y = -9999; });
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (document.querySelector('[data-view="home"].on')) { const old = t0; layout(); t0 = old - 10000; if (reduce) draw(0); } }, 120); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (!reduce && document.querySelector('[data-view="home"].on')) raf = requestAnimationFrame(draw); });
+
+
+  // booking guide: a few plain questions, one at a time, ending at exactly one appointment.
+  // Semble links per appointment and format. Blank ones still need adding from Semble.
+  const SEMBLE = 'https://online-booking.semble.io/?token=';
+  const LINKS = {
+    'initial-video': SEMBLE + 'c6ef6a1601a3b177416d1dd337a9cb0c40c2ef63',
+    'initial-phone': SEMBLE + '86f3d7e9cd8ebc5a95d572eb35d14f1869d4609e',
+    'second-video': SEMBLE + '5b10ddfc70e179a683a3539ec654b2f722cb9c8f',
+    'second-phone': SEMBLE + 'c86beb45dc730cd1fca5a32195dd835b75d67b00',
+    'followup-video': SEMBLE + '60d43756c6f59a60172b8cb571ebeb74e92b27a5',
+    'followup-phone': SEMBLE + '2ea6cf70025cff704fd377b8d66cf22ce3988721',
+    'scan-phone': SEMBLE + 'f39b947b36f0e37e9a36f8889ef8c79cb1c9c615',
+    'mini': SEMBLE + 'c6e08a99d8f33d498187746ab5cf606b8b628d46',
+    'coffee': SEMBLE + 'aeb1de1078ebfaea9a0bb58147de89b0571c30f9',
+    'coffee-doctors': SEMBLE + '56fc3686a109f6f61502e05df3c4bde8cf0360ca',
+    // introductory call: one shared link for every topic
+    'talk-research': SEMBLE + 'ae0a9c9ca7b2250dc1c46703b4d19474414cdedb',
+    'talk-press': SEMBLE + 'ae0a9c9ca7b2250dc1c46703b4d19474414cdedb',
+    'talk-partner': SEMBLE + 'ae0a9c9ca7b2250dc1c46703b4d19474414cdedb',
+    'talk-other': SEMBLE + 'ae0a9c9ca7b2250dc1c46703b4d19474414cdedb',
+  };
+  const PAY = 'Pay in advance, using the link we send you.';
+  const MOVE = 'Need to move it? Give at least 24 hours’ notice, or the fee is charged.';
+  const UPLOAD = 'Upload any letters or results from other clinics through our booking system at least 24 hours before, so the doctor can read them first.';
+  const FORMATS = {
+    video: ['Video call', 'From wherever you are. The link comes by email.'],
+    phone: ['Phone call', 'The doctor calls you at the booked time.'],
+    research: ['Research'], press: ['Press and media'], partner: ['Partnership'], other: ['General enquiry'],
+  };
+  const TYPES = {
+    initial: { name: 'First consultation', meta: [], formats: ['video', 'phone'],
+      what: 'You get to know each other, then Dr Nikolaou asks about your health and fertility and recommends any tests you need.',
+      prep: ['After booking, fill in the short questionnaire we send you, and add any letters or results from other clinics to it, so the doctor can prepare.', PAY, MOVE] },
+    second: { name: 'Second opinion', meta: [], formats: ['video', 'phone'],
+      what: 'A careful look at treatment you’re having, or have had, at another clinic, and what Dr Nikolaou would recommend next. A written summary follows, for you and your own doctor.',
+      prep: ['After booking, fill in the short questionnaire we send you, and add as much as you can about your treatment so far: letters, results and treatment summaries.', PAY, MOVE] },
+    followup: { name: 'Follow-up consultation', meta: [], formats: ['video', 'phone'],
+      what: 'A consultation about your care and what comes next: how things are going, your options and the plan from here. A written summary follows by email.',
+      prep: [UPLOAD, PAY, MOVE] },
+    scan: { name: 'Scan results', meta: [], formats: ['phone'],
+      what: 'A phone call with Dr Nikolaou to go through your scan results and what they mean.',
+      prep: [PAY, MOVE] },
+    mini: { name: 'Five-minute question', meta: ['5 minutes', 'Free'],
+      what: 'A quick answer to one simple question about your current treatment.',
+      prep: ['Have your question ready: the slot ends at five minutes.', 'If it needs longer, the doctor will ask you to book a follow-up.'] },
+    coffee: { name: 'Coffee hours', meta: ['Patient support group', 'Group video call', 'Hosted by Dr Nikolaou'],
+      what: 'A warm group conversation for patients in Dr Nikolaou’s care, about the emotional side of treatment, coping and resilience, with others on the same path.',
+      prep: ['It’s a group, not a consultation, so there’s no need to share your medical details.', 'You’re welcome to bring your partner or a friend.'] },
+    talk: { name: 'Introductory call', meta: ['Video call'], who: 'Fertility for Life',
+      what: 'A short first conversation about your work or idea, and how we might work together.',
+      prep: ['This call isn’t for medical questions. Patients, please use “Book an appointment” instead.'] },
+    'coffee-doctors': { name: 'Doctors’ coffee hour', meta: ['Group video call', 'Hosted by Dr Nikolaou'], who: 'Fertility for Life network',
+      what: 'An informal hour with Dr Nikolaou and other doctors: the network, how practice could be, and whether it fits you.',
+      prep: ['Nothing to prepare. Come with questions.'] },
+  };
+  const Q = {
+    start: { remain: 2, title: 'Have you had an appointment with Dr Nikolaou at Fertility for Life before?',
+      help: 'This tells us which appointment you need.', warn: true,
+      tip: '<strong>Please note:</strong> Fertility for Life is a private clinic, separate from Chelsea and Westminster Hospital and the Women’s Wellness Centre. If you have only seen Dr Nikolaou there, choose <strong>No</strong>.',
+      opts: [['No, this is my first time at Fertility for Life', '', 'new'], ['Yes, I’ve seen Dr Nikolaou at Fertility for Life before', '', 'existing']] },
+    new: { remain: 1, title: 'What would you like help with?',
+      opts: [['My fertility', 'Tests, treatment or planning ahead', 'f:initial'],
+             ['A second opinion', 'On treatment at another clinic', 'f:second'],
+             ['I’m not sure', 'Start with a first consultation', 'f:initial']] },
+    existing: { remain: 1, title: 'What do you need this time?',
+      opts: [['A follow-up consultation', 'To talk about your care and next steps', 'f:followup'],
+             ['Discuss my scan results', 'A call to go through your results', 'f:scan'],
+             ['Ask a quick question about my treatment', 'A free five-minute slot', 'mini'],
+             ['Join a coffee hour', 'The patient support group, with Dr Nikolaou and other patients', 'r:coffee']] },
+    talk: { remain: 0, title: 'What would you like to talk about?',
+      opts: [['Research', 'Studies, data or academic collaboration', 'r:talk:research'],
+             ['Press and media', 'Interviews, articles and features', 'r:talk:press'],
+             ['A partnership', 'Organisations working alongside us', 'r:talk:partner'],
+             ['Something else', '', 'r:talk:other']] },
+    mini: { remain: 0, title: 'Can your question be answered in five minutes?',
+      help: 'Five-minute slots are free, for patients in treatment with Dr Nikolaou, and for simple questions only.',
+      opts: [['Yes, it’s quick and simple', '', 'r:mini'],
+             ['It’s about my scan results', 'That needs a scan results call', 'f:scan'],
+             ['It needs a longer conversation', 'That needs a follow-up consultation', 'f:followup'],
+             ['I’m not a patient yet', '', 'new']] },
+  };
+  const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+  const bk = document.getElementById('bk'), body = document.getElementById('bk-body'), bar = document.getElementById('bk-bar'), backBtn = document.getElementById('bk-back'), whoEl = document.getElementById('bk-who'), whoImg = document.querySelector('.bk-top .who img'), foot = document.querySelector('.bk-foot');
+  let stack = [];
+  function render() {
+    const cur = stack[stack.length - 1], n = stack.filter(x => !x.startsWith('r:')).length;
+    backBtn.hidden = stack.length < 2;
+    let html;
+    if (cur.startsWith('r:')) {
+      const [, type, fmt] = cur.split(':'), T = TYPES[type], link = LINKS[fmt ? type + '-' + fmt : type];
+      bar.style.width = '100%';
+      whoEl.textContent = T.who || 'Booking with Dr Dimitrios Nikolaou';
+      whoImg.hidden = !!T.who; foot.hidden = !!T.who;
+      const chips = [...T.meta, ...(fmt ? [FORMATS[fmt][0]] : [])].map(c => `<span>${c}</span>`).join('');
+      html = `<div class="bk-step bk-result">
+        <p class="label">The right appointment for you</p>
+        <h2 id="bk-h" tabindex="-1">${T.name}</h2>
+        <div class="chips">${chips}</div>
+        <p class="help">${T.what}</p>
+        <h3>Before you book</h3>
+        <ul class="bk-list">${T.prep.map(x => `<li>${x}</li>`).join('')}</ul>
+        <div class="bk-go">
+          <a class="btn btn-seed" ${link ? `href="${link}" target="_blank" rel="noopener"` : 'href="#" aria-disabled="true" data-nolink'}>Choose a time</a>
+          <p class="small">Opens our secure booking page in a new tab. Pick any time that's free.</p>
+          ${link ? '' : '<p class="dev">Prototype: the Semble link for this appointment still needs adding.</p>'}
+        </div></div>`;
+    } else {
+      let q;
+      if (cur.startsWith('f:')) {
+        const type = cur.slice(2);
+        q = { remain: 0, title: 'How would you like to meet?', help: `Your ${TYPES[type].name.toLowerCase()} is with Dr Nikolaou himself, however you meet.`,
+          opts: TYPES[type].formats.map(f => [FORMATS[f][0], FORMATS[f][1], `r:${type}:${f}`]) };
+      } else q = Q[cur];
+      const total = n + q.remain;
+      bar.style.width = (n / (total + 1) * 100) + '%';
+      const talk = cur === 'talk';
+      whoEl.textContent = talk ? 'Fertility for Life' : 'Booking with Dr Dimitrios Nikolaou';
+      whoImg.hidden = talk; foot.hidden = talk;
+      html = `<div class="bk-step">
+        ${total > 1 ? `<p class="bk-count">Question ${n} of ${total}</p>` : ''}
+        <h2 id="bk-h" tabindex="-1">${q.title}</h2>
+        ${q.help ? `<p class="help">${q.help}</p>` : ''}
+        ${q.tip ? `<p class="tip${q.warn ? ' warn' : ''}"><span>${q.tip}</span></p>` : ''}
+        <div class="opts">${q.opts.map(([b, sm, go]) => `<button type="button" class="opt" data-go="${go}"><b>${b}</b>${sm ? `<small>${sm}</small>` : ''}${CHEV}</button>`).join('')}
+        ${q.quiet ? `<button type="button" class="opt quiet" data-go="r:${q.quiet[2]}"><b>${q.quiet[0]}</b><small>${q.quiet[1]}</small>${CHEV}</button>` : ''}</div></div>`;
+    }
+    body.innerHTML = html;
+    body.scrollTop = 0;
+    if (!reduce) body.firstElementChild.classList.add('enter');
+    document.getElementById('bk-h').focus({ preventScroll: true });
+  }
+  function go(id) {
+    // a type with one format skips the format question
+    if (id.startsWith('f:')) { const t = TYPES[id.slice(2)]; if (t.formats.length === 1) id = `r:${id.slice(2)}:${t.formats[0]}`; }
+    stack.push(id); render();
+  }
+  function openBook(entry) {
+    stack = [];
+    closeMenu();
+    if (!bk.open) bk.showModal();
+    if (!entry) go('start');
+    else if (Q[entry]) go(entry);
+    else if (TYPES[entry] && TYPES[entry].formats) go('f:' + entry);
+    else go('r:' + entry);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-book]');
+    if (b) { e.preventDefault(); openBook(b.dataset.book); return; }
+    if (!bk.open) return;
+    const o = e.target.closest('[data-go]');
+    if (o) { go(o.dataset.go); return; }
+    if (e.target.closest('[data-nolink]')) e.preventDefault();
+  });
+  backBtn.addEventListener('click', () => { if (stack.length > 1) { stack.pop(); render(); } });
+  document.getElementById('bk-close').addEventListener('click', () => bk.close());
+  bk.addEventListener('click', e => { if (e.target === bk) bk.close(); });
 
   show();
 })();
