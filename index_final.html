@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- In review: keep out of search engines until launch. Remove this line to go live. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Fertility for Life is a movement started by fertility specialist Dr Dimitrios Nikolaou: a way of thinking about fertility, a way of caring for patients, and a network of doctors who practise that way.">
+<meta name="description" content="Fertility for Life is a modern international symposium for creative minds, inspired by Plato. Medicine, science, art, education and ideas, with fertility care from Dr Dimitrios Nikolaou.">
 <link rel="icon" href="favicon.ico">
 <title>Fertility for Life</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,7 +58,7 @@ a { color: inherit; }
 .nav .inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 64px; }
 .brand { font-family: var(--display); font-size: 1.35rem; text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .logo { width: 30px; height: 30px; flex: none; background: #ecc9c5; -webkit-mask: url(assets/logo.png) center / contain no-repeat; mask: url(assets/logo.png) center / contain no-repeat; }
-.links { display: flex; gap: 26px; align-items: center; font-size: 0.92rem; font-weight: 400; }
+.links { display: flex; gap: 20px; align-items: center; font-size: 0.92rem; font-weight: 400; }
 .links a { text-decoration: none; color: var(--night-muted); transition: color .2s; }
 .links a:hover, .links a[aria-current="page"] { color: var(--night-ink); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 500; font-size: 0.95rem; border-radius: 999px; padding: 11px 22px; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: background .2s, color .2s, border-color .2s; }
@@ -384,15 +384,6 @@ footer p + p { margin-top: 10px; }
 [data-view].on { display: block; }
 
 @media (max-width: 860px) {
-  .links { display: none; }
-  .menu-btn { margin-left: auto; }
-  .links.open { display: flex; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px max(20px, env(safe-area-inset-left, 0px)) 28px; background: var(--night); }
-  .links.open a:not(.btn) { display: block; width: 100%; font-size: 1.15rem; padding-block: 6px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-  .links.open { height: calc(100dvh - 64px - env(safe-area-inset-top, 0px)); overflow-y: auto; gap: 4px; }
-  .links.open .btn { margin-top: 20px; width: 100%; padding: 14px 22px; font-size: 1rem; }
-  body:has(.links.open) { overflow: hidden; }
-  .menu-btn { display: inline-flex; margin-left: 0; }
-  .nav-book { display: inline-flex; margin-left: auto; padding: 7px 14px; font-size: 0.88rem; }
   .appt .meta { grid-column: 1; grid-row: 2; }
   .appts, .support, .two-lists, .rules, .book-panel { grid-template-columns: minmax(0, 1fr); }
   .before { grid-template-columns: minmax(0, 1fr); }
@@ -442,6 +433,126 @@ footer p + p { margin-top: 10px; }
   .hero .inner { padding-top: 104px; }
   .hero .lede, .u-hero .lede { font-size: 1.02rem; }
 }
+
+/* placeholders: content still to come from Dr Nikolaou, clearly marked so nobody mistakes them for real copy */
+.ph { display: grid; gap: 4px; padding: 16px 18px; border-radius: 16px; border: 1.5px dashed var(--pomegranate); background: color-mix(in srgb, var(--seed) 40%, transparent); font-size: 0.95rem; color: var(--ink); }
+.ph b { font-weight: 600; font-size: 0.82rem; color: var(--pomegranate); }
+.ph-img { aspect-ratio: 4 / 3; border-radius: 20px; border: 1.5px dashed var(--pomegranate); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--seed) 55%, transparent) 0 14px, transparent 14px 28px); display: grid; align-content: center; justify-items: center; gap: 6px; padding: 20px; text-align: center; font-size: 0.9rem; color: var(--ink); }
+.ph-img b { font-weight: 600; color: var(--pomegranate); font-size: 0.85rem; }
+.ph-img.sq { aspect-ratio: 1; border-radius: 16px; font-size: 0.82rem; }
+.ph-dark { display: block; padding: 10px 12px; border-radius: 12px; border: 1.5px dashed #ec8a9b; color: var(--night-ink); font-size: 0.9rem; }
+.ph-wide { margin-top: 16px; }
+.dev-badge { margin-top: 24px; display: inline-block; font-size: 0.88rem; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(236,201,197,0.4); color: #ecc9c5; }
+.hero .kicker { color: #ec8a9b; margin-bottom: 14px; }
+.hero-care { margin-top: 22px; color: var(--night-muted); font-size: 0.98rem; }
+.hero-care a { color: #ecc9c5; font-weight: 500; }
+.crumb a { color: inherit; }
+.pair { margin-top: clamp(40px, 6vw, 56px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pair figure { margin: 0; display: grid; gap: 10px; }
+.pair .ph-img { aspect-ratio: 16 / 9; }
+.pair figcaption { font-size: 0.92rem; color: var(--stone); }
+.pair.text { margin-top: 40px; }
+.panel { border-radius: 24px; padding: clamp(24px, 3vw, 32px); background: var(--paper); border: 1px solid var(--rule); display: grid; gap: 12px; align-content: start; grid-template-rows: auto auto 1fr auto; }
+.panel h3 { font-size: 1.6rem; line-height: 1.12; }
+.panel p { color: var(--stone); font-size: 0.98rem; }
+.panel .btn { justify-self: start; align-self: end; margin-top: 8px; }
+.panel.dk { background: var(--ink); color: var(--marble); border-color: transparent; }
+.panel.dk p { color: var(--night-muted); }
+.tag { font-size: 0.82rem; font-weight: 500; color: var(--pomegranate); }
+.dk .tag, .night .tag { color: #ec8a9b; }
+.sign { font-family: var(--display); font-style: italic; font-size: 1.1rem; color: var(--ink) !important; }
+.cards { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card { display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; align-content: start; padding: clamp(22px, 2.6vw, 28px); border-radius: 24px; background: var(--paper); border: 1px solid var(--rule); text-decoration: none; color: inherit; transition: transform .3s, border-color .2s; }
+a.card:hover { transform: translateY(-3px); border-color: var(--pomegranate); }
+.card h3 { font-size: 1.55rem; line-height: 1.12; }
+.card p { color: var(--stone); font-size: 0.97rem; }
+.card .go { align-self: end; justify-self: start; margin-top: 8px; font-size: 0.9rem; font-weight: 500; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: var(--marble); }
+.card.dk { background: var(--ink); color: var(--marble); border-color: transparent; }
+.card.dk p { color: var(--night-muted); }
+.card.dk .go, .card.night .go { background: #ecc9c5; color: #15213a; }
+.card.night { background: rgba(255,255,255,0.04); border-color: rgba(236,201,197,0.18); }
+.card.night h3 { color: #ecc9c5; }
+.card.night p { color: var(--night-muted); }
+.card.art { grid-template-rows: auto auto 1fr auto; }
+.card.art .meta { font-size: 0.86rem; }
+.card.col { grid-template-rows: auto auto 1fr; }
+.compare { margin-top: 40px; border-top: 2px solid var(--ink); }
+.compare .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-block: 16px; border-bottom: 1px solid var(--rule); font-size: 1.05rem; }
+.compare .row span:first-child { color: var(--stone); }
+.compare .head span { font-family: var(--display); font-size: 1.4rem; color: var(--ink) !important; }
+.prose { display: grid; gap: 16px; font-size: 1.1rem; max-width: 38rem; }
+.feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+.feature > div { display: grid; gap: 16px; }
+.feature h2 { font-size: clamp(2rem, 3.8vw, 3rem) !important; }
+.facts { margin: 0; display: grid; }
+.facts div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 12px; padding-block: 10px; border-top: 1px solid var(--rule); font-size: 0.96rem; }
+.facts dt { color: var(--stone); }
+.facts dd { margin: 0; }
+.topics { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; }
+.topics li { padding-block: 18px; border-top: 1px solid var(--rule); font-family: var(--display); font-size: 1.35rem; line-height: 1.2; }
+.ticks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; }
+.ticks li { padding-left: 22px; position: relative; font-size: 0.98rem; }
+.ticks li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--pomegranate); }
+.small-note { font-size: 0.9rem; color: var(--stone); }
+.linkish { font: inherit; background: none; border: 0; padding: 0; color: var(--pomegranate); font-weight: 500; text-decoration: underline; cursor: pointer; }
+.join-copy { display: grid; gap: 16px; align-content: start; }
+.form { display: grid; gap: 16px; padding: clamp(24px, 3vw, 32px); border-radius: 24px; background: var(--paper); border: 1px solid var(--rule); }
+.form .f2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.form label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font-size: 0.95rem; font-weight: 500; }
+.form label > input:not([type=checkbox]), .form label > textarea { flex: 1 1 100%; }
+.form[hidden], .form [hidden] { display: none; }
+.form small { font-weight: 300; color: var(--stone); }
+.form input:not([type=checkbox]), .form textarea { font: inherit; font-size: 16px; font-weight: 300; color: var(--ink); background: var(--marble); border: 1px solid var(--rule); border-radius: 12px; padding: 11px 14px; width: 100%; }
+.form input:focus-visible, .form textarea:focus-visible { outline: 2px solid var(--pomegranate); outline-offset: 1px; }
+.form fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.form legend { font-size: 0.95rem; font-weight: 500; margin-bottom: 8px; padding: 0; }
+.form .chk { display: flex; align-items: center; gap: 10px; font-weight: 300; min-height: 32px; }
+.form .chk input { width: 20px; height: 20px; accent-color: var(--pomegranate); flex: none; }
+.form .chk a { color: var(--pomegranate); }
+.form .btn { justify-self: start; padding: 13px 26px; }
+.form .dev { font-size: 0.82rem; color: var(--pomegranate); }
+.form-err { color: var(--pomegranate); font-size: 0.92rem; }
+.form.done { align-content: start; }
+.form.done h3 { font-size: 1.8rem; }
+.journey.static { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.journey.static::after { width: 100%; }
+.join-title.long { font-size: clamp(2.6rem, 6.4vw, 5.4rem); max-width: 14ch; }
+.join-band .hero-actions { margin-top: 28px; }
+.join-ways.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 880px; }
+.way-tag { font-size: 0.82rem; font-weight: 500; color: #ec8a9b; }
+.beyond { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; }
+.beyond .intro { margin-top: 14px; max-width: 40rem; color: color-mix(in srgb, var(--ink) 75%, transparent); }
+.foot-links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.foot-links a { color: var(--night-ink); text-decoration: none; }
+.foot-links a:hover { text-decoration: underline; }
+.foot-talk { margin-top: 16px; }
+footer .linkish { color: #ecc9c5; }
+.d-hero h1 { max-width: 20ch; }
+/* patient booking shows in the header only on the Medicine pages */
+body:not(.in-med) .med-only { display: none !important; }
+body:not(.in-med) .menu-btn { margin-left: auto; }
+@media (max-width: 1100px) {
+  .links { display: none; }
+  .links.open { display: flex; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: flex-start; padding: 20px max(20px, env(safe-area-inset-left, 0px)) 28px; background: var(--night); height: calc(100dvh - 64px - env(safe-area-inset-top, 0px)); overflow-y: auto; gap: 4px; }
+  .links.open a:not(.btn) { display: block; width: 100%; font-size: 1.15rem; padding-block: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .links.open .btn { margin-top: 20px; width: 100%; padding: 14px 22px; font-size: 1rem; }
+  body:has(.links.open) { overflow: hidden; }
+  .menu-btn { display: inline-flex; margin-left: 0; }
+  .nav-book { display: inline-flex; margin-left: auto; padding: 7px 14px; font-size: 0.88rem; }
+  .cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .cards, .cards.four, .pair, .feature, .beyond, .form .f2, .journey.static, .join-ways.two { grid-template-columns: minmax(0, 1fr); }
+  .journey.static { padding: 0 0 0 40px; }
+  .journey.static::after { width: 2px; height: 100%; }
+  .compare .row { gap: 14px; font-size: 0.98rem; }
+  .compare .head span { font-size: 1.15rem; }
+  .form .btn { width: 100%; }
+  .beyond .btn { justify-self: start; }
+}
+@media (max-width: 560px) { .topics { grid-template-columns: minmax(0, 1fr); } .cards.four.keep2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -451,15 +562,18 @@ footer p + p { margin-top: 10px; }
       <span class="logo" aria-hidden="true"></span>
       Fertility for Life
     </a>
-    <button type="button" class="btn btn-seed nav-book" data-book>Book</button>
+    <button type="button" class="btn btn-seed nav-book med-only" data-book>Book</button>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="links"><span id="menu-label">Menu</span></button>
     <nav class="links" id="links" aria-label="Main">
-      <a href="#home" data-jump="idea">The Movement</a>
-      <a href="#home" data-jump="care">Care</a>
-      <a href="#home" data-jump="network">Network</a>
-      <a href="#home" data-jump="writing">Books</a>
-      <a href="#doctors">For doctors</a>
-      <button type="button" class="btn btn-seed" data-book>Book an appointment</button>
+      <a href="#movement">Movement</a>
+      <a href="#journal">Journal</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#school">School</a>
+      <a href="#medicine">Medicine</a>
+      <a href="#community">Community</a>
+      <a href="#international">International</a>
+      <a href="#about">About</a>
+      <button type="button" class="btn btn-seed med-only" data-book>Book an appointment</button>
     </nav>
   </div>
 </header>
@@ -470,26 +584,113 @@ footer p + p { margin-top: 10px; }
   <section class="hero gutter" aria-labelledby="h-hero">
     <canvas id="seeds" aria-hidden="true"></canvas>
     <div class="inner"><div class="copy">
-      <h1 id="h-hero">Fertility is the power to bring something new into the world, at any age.</h1>
-      <p class="lede">Fertility for Life is a movement started by fertility specialist Dimitrios Nikolaou. It is a way of thinking about fertility, a way of caring for patients, and a network of doctors who practise that way.</p>
+      <p class="kicker">Fertility for Life</p>
+      <h1 id="h-hero">A modern international symposium for creative minds.</h1>
+      <p class="lede">Fertility is the power to bring something new into the world, at any age. Inspired by Plato, we explore how medicine, science, art, education and ideas can transform our lives and the world around us.</p>
       <div class="hero-actions">
-        <button type="button" class="btn btn-seed" data-book>Book an appointment</button>
-        <a class="btn btn-line" href="#home" data-jump="idea">Discover The Movement</a>
+        <a class="btn btn-seed" href="#community" data-jump="join">Join the Circle</a>
+        <a class="btn btn-line" href="#movement">Explore the movement</a>
       </div>
+      <p class="hero-care">Looking for fertility care? <a href="#medicine">Find fertility care</a></p>
     </div></div>
   </section>
 
-  <section class="band gutter" id="idea" aria-labelledby="h-idea">
+  <section class="band gutter" id="athens" aria-labelledby="h-athens">
     <div class="inner">
       <div class="sec-head center">
         <p class="kicker">The Movement</p>
-        <h2 id="h-idea">Fertility is more than having children</h2>
-        <p class="intro logos-intro">To Plato, fertility meant bringing something new and better into the world, in body or in mind. Medicine has narrowed it to having children. We want to widen it again, and change how people live and how medicine is practised.</p>
+        <h2 id="h-athens">From ancient Athens to today</h2>
+        <p class="intro logos-intro">In Plato’s Symposium, a conversation about love leads to an exploration of creation in body and soul. Fertility for Life continues that conversation in a modern, international setting. We believe that human beings can create knowledge, beauty, relationships, institutions and social good throughout their lives.</p>
       </div>
       <figure class="logos reveal">
         <p lang="grc" aria-describedby="logos-cap">τόκος ἐν καλῷ</p>
         <figcaption id="logos-cap">“Birth in beauty, whether of body or soul.”<cite>Plato, Symposium</cite></figcaption>
       </figure>
+      <div class="pair">
+        <figure><div class="ph-img " role="img" aria-label="Image placeholder: The ancient gathering: a public-domain or licensed painting of Plato’s Symposium"><b>Image to come</b><span>The ancient gathering: a public-domain or licensed painting of Plato’s Symposium</span></div><figcaption>The ancient gathering, Athens</figcaption></figure>
+        <figure><div class="ph-img " role="img" aria-label="Image placeholder: A modern gathering of people from different disciplines (licensed photograph)"><b>Image to come</b><span>A modern gathering of people from different disciplines (licensed photograph)</span></div><figcaption>A modern gathering of creative minds</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gutter" id="explore" aria-labelledby="h-explore">
+    <div class="inner">
+      <p class="kicker">Explore the Symposium</p>
+      <h2 id="h-explore">Different conversations at the same table</h2>
+      <div class="cards">
+        <a class="card" href="#journal"><h3>The Journal</h3><p>Read ideas, books and conversations on medicine, creativity and life.</p><span class="go">Visit the Journal</span></a>
+        <a class="card" href="#atelier"><h3>The Atelier</h3><p>Explore art, design and the transformation of ordinary materials.</p><span class="go">Visit the Atelier</span></a>
+        <a class="card" href="#school"><h3>The School</h3><p>Learn, question, teach and develop new knowledge.</p><span class="go">Visit the School</span></a>
+        <a class="card dk" href="#medicine"><h3>Medicine</h3><p>Discover a more collaborative, humane approach to clinical care.</p><span class="go">Fertility care</span></a>
+        <a class="card" href="#community"><h3>Community</h3><p>Meet, connect, share work and start something together.</p><span class="go">Join the Circle</span></a>
+        <a class="card" href="#international"><h3>International</h3><p>Contribute, teach or collaborate, wherever you are in the world.</p><span class="go">Go international</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="join-band gutter" id="invite" aria-labelledby="h-invite">
+    <canvas class="join-gull" id="join-gull" aria-hidden="true"></canvas>
+    <div class="inner">
+      <h2 class="join-title long" id="h-invite">There is a place at the table for you.</h2>
+      <p class="join-lede">Join an international community of people who believe in the power of creation and transformation. No membership fee. No obligation to participate. Connect, share ideas and discover what we might create together.</p>
+      <div class="hero-actions"><a class="btn btn-seed" href="#community" data-jump="join">Join the Circle</a></div>
+      <ul class="join-ways two">
+        <li><a class="way way-btn" href="#medicine"><span class="way-tag">For patients</span><h3>Looking for fertility care?</h3><p>Appointments, second opinions and support during treatment.</p><span class="way-go">Go to Medicine</span></a></li>
+        <li><a class="way way-btn" href="#journal" data-jump="first"><span class="way-tag">From the Journal</span><h3>From Stone to Gold</h3><p><span class="ph-dark">Placeholder: the first founder essay, with a one-line summary, to be replaced.</span></p><span class="way-go">Read in the Journal</span></a></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ============ MOVEMENT ============ -->
+<div data-view="movement">
+  <section class="d-hero gutter" aria-labelledby="h-mv">
+    <div class="inner">
+      <p class="crumb">Fertility for Life</p>
+      <h1 id="h-mv">The Movement</h1>
+      <p class="lede">A movement inspired by Plato’s Symposium: the capacity to create, cultivate and transform throughout life. We bring together medicine, science, education, philosophy, art, design, industry and social contribution.</p>
+      <div class="actions"><a class="btn btn-seed" href="#community" data-jump="join">Join the Circle</a><a class="btn btn-line" href="#movement" data-jump="declaration">The Founding Declaration</a></div>
+      
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-invitation">
+    <div class="inner split">
+      <div>
+        <p class="kicker">Where it begins</p>
+        <h2 id="h-invitation">An invitation to the Symposium</h2>
+      </div>
+      <div class="prose">
+        <p>More than two thousand years ago, a group of people gathered in Athens to explore the nature of love, beauty and creation. Their conversation became Plato’s <i>Symposium</i>.</p>
+        <p>At its heart lies a remarkable idea: human beings are fertile not only through their bodies, but also through their minds, their imagination, their knowledge and their deeds.</p>
+        <p>Fertility for Life is inspired by that conversation. We are building a modern, international symposium for creative minds: a meeting place for medicine, science, philosophy, education, art and society.</p>
+        <p>We believe that at every age, and in almost every circumstance, human beings can create something meaningful, cultivate beauty and transform the world around them.</p>
+        <p>Our work begins with medicine, but it does not end there. The conversation continues.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-compare">
+    <div class="inner">
+      <p class="kicker">Then and now</p>
+      <h2 id="h-compare">Inspired by Plato, not a copy</h2>
+      <div class="compare" role="table" aria-label="Plato’s Symposium compared with Fertility for Life">
+        <div class="row head" role="row"><span role="columnheader">Plato’s Symposium</span><span role="columnheader">Fertility for Life</span></div>
+        <div class="row" role="row"><span role="cell">A gathering in ancient Athens</span><span role="cell">An international gathering of creative minds</span></div>
+        <div class="row" role="row"><span role="cell">A dialogue about love and beauty</span><span role="cell">A dialogue about transformation and human potential</span></div>
+        <div class="row" role="row"><span role="cell">Different philosophical perspectives</span><span role="cell">Medicine, science, art, education and society</span></div>
+        <div class="row" role="row"><span role="cell">Creation through body and soul</span><span role="cell">Biological, intellectual, artistic and social creativity</span></div>
+        <div class="row" role="row"><span role="cell">A search for wisdom</span><span role="cell">A search for better ways of living and working</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="band gutter" id="idea" aria-labelledby="h-idea">
+    <div class="inner">
+      <div class="sec-head center">
+        <p class="kicker">Fertility at every age</p>
+        <h2 id="h-idea">Fertility is more than having children</h2>
+        <p class="intro logos-intro">To Plato, fertility meant bringing something new and better into the world, in body or in mind. Medicine has narrowed it to having children. We want to widen it again, and change how people live and how medicine is practised.</p>
+      </div>
       <div class="pillars reveal">
         <div class="pillar p1">
           <svg class="seeds" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="acc" cx="60" cy="60" r="5"/><circle class="acc" cx="72" cy="52" r="5"/><circle class="acc" cx="52" cy="74" r="5"/><circle class="acc" cx="44" cy="46" r="5"/><circle class="acc" cx="80" cy="74" r="5"/><circle class="acc" cx="62" cy="32" r="5"/><circle class="acc" cx="32" cy="64" r="5"/><circle class="acc" cx="66" cy="88" r="5"/><circle class="acc" cx="90" cy="50" r="5"/><circle class="acc" cx="40" cy="88" r="4"/><circle class="acc" cx="86" cy="94" r="4"/><circle class="acc" cx="28" cy="40" r="4"/></svg>
@@ -507,6 +708,174 @@ footer p + p { margin-top: 10px; }
     </div>
   </section>
 
+
+  <section class="band dark gutter" aria-labelledby="h-parts">
+    <div class="inner">
+      <p class="kicker">How it fits together</p>
+      <h2 id="h-parts">The Symposium, the Circle and the Cells</h2>
+      <div class="cards three">
+        <a class="card night" href="#journal"><h3>The Symposium</h3><p>Where ideas meet. The Journal is its editorial space.</p><span class="go">Visit the Journal</span></a>
+        <a class="card night" href="#community"><h3>The Circle</h3><p>Where people connect, free and without obligation.</p><span class="go">Join the Circle</span></a>
+        <a class="card night" href="#community" data-jump="cells"><h3>The Cells</h3><p>Where ideas become real projects, each with its own convener.</p><span class="go">How cells work</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gutter" id="declaration" aria-labelledby="h-decl">
+    <div class="inner">
+      <p class="kicker">In writing</p>
+      <h2 id="h-decl">Our values and the Founding Declaration</h2>
+      <div class="pair text">
+        <div class="panel"><h3>Our values</h3><div class="ph"><b>Placeholder, to be replaced</b><span>A short values statement, including what we mean by the art of transformation.</span></div></div>
+        <div class="panel"><h3>The Founding Declaration</h3><div class="ph"><b>Placeholder, to be replaced</b><span>The dated Founding Declaration: our origins in Plato’s Symposium, fertility as a lifelong capacity to create, our values, the community and a humane approach to medicine.</span></div><p class="sign">Dr Dimitrios Nikolaou, London, December 2026</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ JOURNAL ============ -->
+<div data-view="journal">
+  <section class="d-hero gutter" aria-labelledby="h-jn">
+    <div class="inner">
+      <p class="crumb">Fertility for Life</p>
+      <h1 id="h-jn">The Journal</h1>
+      <p class="lede">Books, essays, science commentary, interviews and lectures on medicine, creativity and life.</p>
+      
+      <p class="dev-badge">In development: more to come through 2027</p>
+    </div>
+  </section>
+  <section class="band pink gutter" id="writing" aria-labelledby="h-writing">
+    <div class="inner">
+      <div class="sec-head">
+        <p class="kicker">Books</p>
+        <h2 id="h-writing">From the science of fertility to a philosophy of care</h2>
+      </div>
+      <div class="shelf reveal">
+        <div class="book">
+          <div class="spine b1">Optimizing the Management of Fertility in Women over 40<small>Cambridge University Press, 2022</small></div>
+          <div><h3>Fertility in women over 40</h3><p>Egg reserve testing, early ovarian ageing, egg freezing, and the psychological and lifestyle side of trying later in life.</p><p class="by">Co-edited with David B. Seifer</p></div>
+        </div>
+        <div class="book">
+          <div class="spine b2">Reproductive Ageing<small>Cambridge University Press</small></div>
+          <div><h3>How fertility ages</h3><p>What happens to fertility over time, and whether ovarian ageing is as fixed as we assume.</p><p class="by">Co-edited with Susan Bewley and William Ledger</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="band gutter" id="first" aria-labelledby="h-first">
+    <div class="inner">
+      <p class="kicker">First pieces</p>
+      <h2 id="h-first">Letters and essays</h2>
+      <div class="cards three">
+        <article class="card art"><span class="tag">Letters from Dimitrios</span><h3>From Stone to Gold</h3><div class="ph"><b>Placeholder, to be replaced</b><span>A short founder essay about a father’s blessing.</span></div><p class="meta">Dimitrios Nikolaou · Date to come</p></article>
+        <article class="card art"><span class="tag">Essay</span><h3>What is a fertile life?</h3><div class="ph"><b>Placeholder, to be replaced</b><span>An essay on Plato and the fertile life, drawn from the founding texts.</span></div><p class="meta">Dimitrios Nikolaou · Date to come</p></article>
+        <article class="card art"><span class="tag">Essay</span><h3>Against, Alongside or Together</h3><div class="ph"><b>Placeholder, to be replaced</b><span>An essay on synergy and the philosophy behind the clinical network.</span></div><p class="meta">Dimitrios Nikolaou · Date to come</p></article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ ATELIER ============ -->
+<div data-view="atelier">
+  <section class="d-hero gutter" aria-labelledby="h-at">
+    <div class="inner">
+      <p class="crumb">Fertility for Life</p>
+      <h1 id="h-at">The Atelier</h1>
+      <p class="lede">Original art, design and the transformation of ordinary materials. Every piece shown is real work, with its maker credited.</p>
+      
+      <p class="dev-badge">In development: more to come through 2027</p>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-feat">
+    <div class="inner feature">
+      <div class="ph-img " role="img" aria-label="Image placeholder: The Fragility of Interconnected Things: photographs of the oil-rig sculpture"><b>Image to come</b><span>The Fragility of Interconnected Things: photographs of the oil-rig sculpture</span></div>
+      <div>
+        <p class="kicker">Featured work</p>
+        <h2 id="h-feat">The Fragility of Interconnected Things</h2>
+        <dl class="facts"><div><dt>Maker</dt><dd>Dimitrios Nikolaou</dd></div><div><dt>Form</dt><dd>Sculpture</dd></div><div><dt>Materials</dt><dd>To come</dd></div></dl>
+        <div class="ph"><b>Placeholder, to be replaced</b><span>The story of the piece and what it means, in a few short paragraphs.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-cols">
+    <div class="inner">
+      <p class="kicker">Collections</p>
+      <h2 id="h-cols">Four collections</h2>
+      <div class="cards four">
+        <div class="card col"><div class="ph-img sq" role="img" aria-label="Image placeholder: Sculpture and Objects: photographs of the work, with credits"><b>Image to come</b><span>Sculpture and Objects: photographs of the work, with credits</span></div><h3>Sculpture and Objects</h3><p>Sculpture and everyday objects given a new form.</p></div>
+        <div class="card col"><div class="ph-img sq" role="img" aria-label="Image placeholder: Fashion and Reinvention: photographs of the work, with credits"><b>Image to come</b><span>Fashion and Reinvention: photographs of the work, with credits</span></div><h3>Fashion and Reinvention</h3><p>Upcycled garments: old clothes given a new life.</p></div>
+        <div class="card col"><div class="ph-img sq" role="img" aria-label="Image placeholder: Interiors and Living Spaces: photographs of the work, with credits"><b>Image to come</b><span>Interiors and Living Spaces: photographs of the work, with credits</span></div><h3>Interiors and Living Spaces</h3><p>Rooms and furniture reimagined.</p></div>
+        <div class="card col"><div class="ph-img sq" role="img" aria-label="Image placeholder: The Art We Inherit: photographs of the work, with credits"><b>Image to come</b><span>The Art We Inherit: photographs of the work, with credits</span></div><h3>The Art We Inherit</h3><p>Paintings and writings from the family, and the legacy behind them.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SCHOOL ============ -->
+<div data-view="school">
+  <section class="d-hero gutter" aria-labelledby="h-sc">
+    <div class="inner">
+      <p class="crumb">Fertility for Life</p>
+      <h1 id="h-sc">The School</h1>
+      <p class="lede">Learn, question, teach and develop new knowledge. Education, mentorship and research, for the public and for professionals.</p>
+      
+      <p class="dev-badge">In development: more to come through 2027</p>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-topics">
+    <div class="inner">
+      <p class="kicker">What the School covers</p>
+      <h2 id="h-topics">Eight subjects to start</h2>
+      <ul class="topics">
+        <li>Stepwise Clinical Stewardship</li><li>Multilayered infertility</li><li>Reproductive ageing</li><li>Fertility planning</li>
+        <li>Fertility preservation</li><li>Structured freedom</li><li>Clinical reasoning</li><li>Research</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-learn">
+    <div class="inner">
+      <p class="kicker">Learning</p>
+      <h2 id="h-learn">For everyone, and for professionals</h2>
+      <div class="pair text">
+        <div class="panel"><span class="tag">Available at launch</span><h3>Stepwise Clinical Stewardship: an introduction</h3><div class="ph"><b>Placeholder, to be replaced</b><span>The first reviewed learning resource: a short article or recorded lecture.</span></div></div>
+        <div class="panel dk"><span class="tag">Planned</span><h3>Professional training</h3><p>Courses, fellowships, research initiatives and international teaching are being prepared. Join the Circle to hear when they open.</p><a class="btn btn-seed" href="#community" data-jump="join">Join the Circle</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ MEDICINE ============ -->
+<div data-view="medicine">
+  <section class="d-hero gutter" aria-labelledby="h-md">
+    <div class="inner">
+      <p class="crumb">Fertility for Life</p>
+      <h1 id="h-md">Medicine</h1>
+      <p class="lede">A more collaborative, humane approach to clinical care. Book an appointment, find support during treatment, or join the clinical network as a doctor.</p>
+      <div class="actions"><button type="button" class="btn btn-seed" data-book>Book an appointment</button><a class="btn btn-line" href="#doctors">For doctors</a></div>
+      
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-now">
+    <div class="inner">
+      <p class="kicker">Clinical services</p>
+      <h2 id="h-now">What’s available now</h2>
+      <div class="pair text">
+        <div class="panel"><span class="tag">Available now</span><h3>With Dr Dimitrios Nikolaou, London</h3>
+          <ul class="ticks"><li>First consultations and second opinions, by video or phone</li><li>Follow-up consultations and scan results</li><li>Five-minute questions and coffee hours for patients in care</li></ul>
+          <a class="btn btn-ink" href="#nikolaou">See the practice</a></div>
+        <div class="panel"><span class="tag">Planned</span><h3>Coming later</h3>
+          <ul class="ticks"><li>In-person appointments</li><li>More practices in the network</li></ul>
+          <p class="small-note">We’ll only list a service here once it’s running.</p></div>
+      </div>
+    </div>
+  </section>
   <section class="band dark gutter" id="care" aria-labelledby="h-care">
     <div class="inner">
       <div class="sec-head">
@@ -571,36 +940,201 @@ footer p + p { margin-top: 10px; }
     </div>
   </section>
 
-  <section class="band pink gutter" id="writing" aria-labelledby="h-writing">
+</div>
+
+<!-- ============ COMMUNITY ============ -->
+<div data-view="community">
+  <section class="d-hero gutter" aria-labelledby="h-cm">
     <div class="inner">
-      <div class="sec-head">
-        <p class="kicker">Books</p>
-        <h2 id="h-writing">From the science of fertility to a philosophy of care</h2>
-      </div>
-      <div class="shelf reveal">
-        <div class="book">
-          <div class="spine b1">Optimizing the Management of Fertility in Women over 40<small>Cambridge University Press, 2022</small></div>
-          <div><h3>Fertility in women over 40</h3><p>Egg reserve testing, early ovarian ageing, egg freezing, and the psychological and lifestyle side of trying later in life.</p><p class="by">Co-edited with David B. Seifer</p></div>
-        </div>
-        <div class="book">
-          <div class="spine b2">Reproductive Ageing<small>Cambridge University Press</small></div>
-          <div><h3>How fertility ages</h3><p>What happens to fertility over time, and whether ovarian ageing is as fixed as we assume.</p><p class="by">Co-edited with Susan Bewley and William Ledger</p></div>
-        </div>
+      <p class="crumb">Fertility for Life</p>
+      <h1 id="h-cm">Community</h1>
+      <p class="lede">The Circle is an international community of people who believe in the power of creation and transformation. No membership fee. No obligation to participate.</p>
+      <div class="actions"><a class="btn btn-seed" href="#community" data-jump="join">Join the Circle</a><a class="btn btn-line" href="#community" data-jump="cells">How cells work</a></div>
+      
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-ways">
+    <div class="inner">
+      <p class="kicker">Connection without obligation</p>
+      <h2 id="h-ways">Four ways to take part</h2>
+      <p class="intro" style="margin-top:14px;max-width:44rem">Artists, inventors, teachers, scientists, writers, doctors and anyone else interested in creation and transformation are welcome. Take part as much or as little as you like.</p>
+      <div class="cards four">
+        <a class="card dk" href="#community" data-jump="join"><h3>Join the Circle</h3><p>Stay connected and hear about conversations, lectures and events.</p><span class="go">Join</span></a>
+        <a class="card" href="#community" data-jump="join" data-way="share"><h3>Share a Creation</h3><p>A work, an idea, a story or an article, for others to see.</p><span class="go">Share something</span></a>
+        <a class="card" href="#community" data-jump="join" data-way="start"><h3>Start Something</h3><p>Bring people together around an idea of your own.</p><span class="go">Propose an idea</span></a>
+        <a class="card" href="#community" data-jump="join" data-way="affiliate"><h3>Become an Affiliate</h3><p>For people or institutions who want to work with us on something specific.</p><span class="go">Get in touch</span></a>
       </div>
     </div>
   </section>
 
-  <section class="join-band gutter" id="contact" aria-labelledby="h-contact">
-    <canvas class="join-gull" id="join-gull" aria-hidden="true"></canvas>
-    <div class="inner">
-      <h2 class="join-title" id="h-contact">Join The Movement</h2>
-      <p class="join-lede">Fertility for Life grows one person at a time. Choose how you'd like to take part.</p>
-      <ul class="join-ways">
-        <li><button type="button" class="way way-btn" data-book><h3>As a patient</h3><p>Book an appointment or a second opinion. We'll help you choose the right one.</p><span class="way-go">Book an appointment</span></button></li>
-        <li><a class="way way-btn" href="#doctors"><h3>As a doctor</h3><p>Practise independently, with a network behind you.</p><span class="way-go">How the network works</span></a></li>
-        <li><button type="button" class="way way-btn" data-book="talk"><h3>As someone who shares the idea</h3><p>Researchers, press, partners. Book a short introductory call.</p><span class="way-go">Book a call</span></button></li>
-      </ul>
+  <section class="band gutter" id="join" aria-labelledby="h-join">
+    <div class="inner split">
+      <div class="join-copy">
+        <p class="kicker">Join the Circle</p>
+        <h2 id="h-join">Free, and easy to leave</h2>
+        <ul class="ticks">
+          <li>We’ll email you to say hello and explain how to leave at any time.</li>
+          <li>Anything you share is reviewed, with your permission and credit, before it’s published.</li>
+          <li>Introductions to other members happen only when both sides agree.</li>
+        </ul>
+        <p class="small-note">The Circle is not a clinical service, a business partnership or an endorsement. Looking for medical help? See <a class="linkish" href="#medicine">Medicine</a> instead.</p>
+      </div>
+      <form class="form" id="circle-form" novalidate>
+        <div class="f2">
+          <label for="c-name">Name<input id="c-name" name="name" autocomplete="name" required></label>
+          <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="f2">
+          <label for="c-country">Country<input id="c-country" name="country" autocomplete="country-name" required></label>
+          <label for="c-field">Your field <small>optional</small><input id="c-field" name="field" placeholder="Art, science, teaching…"></label>
+        </div>
+        <label for="c-interests">What interests you? <small>optional</small><textarea id="c-interests" name="interests" rows="2"></textarea></label>
+        <fieldset><legend>I’d also like to <small>optional</small></legend>
+          <label class="chk" for="w-share"><input type="checkbox" id="w-share"> Share a creation</label>
+          <label class="chk" for="w-start"><input type="checkbox" id="w-start"> Start something</label>
+          <label class="chk" for="w-affiliate"><input type="checkbox" id="w-affiliate"> Become an affiliate</label>
+        </fieldset>
+        <label for="c-more" id="c-more-wrap" hidden>Tell us about it <small>optional</small><textarea id="c-more" name="more" rows="3" placeholder="Your idea, work or organisation, and who might take part"></textarea></label>
+        <label class="chk" for="c-updates"><input type="checkbox" id="c-updates"> Send me occasional email updates <small>optional, separate from joining</small></label>
+        <label class="chk" for="c-privacy"><input type="checkbox" id="c-privacy" required> I’ve read the <a href="#privacy">privacy notice</a></label>
+        <p class="form-err" id="c-err" hidden>Please add your name, a valid email and your country, and tick the privacy notice.</p>
+        <button type="submit" class="btn btn-ink">Join the Circle</button>
+        <p class="dev">Prototype: this form doesn’t send anything yet.</p>
+      </form>
+      <div class="form done" id="circle-done" hidden tabindex="-1">
+        <h3>Welcome to the Circle</h3>
+        <p>Thank you. You’ll get a short email from us soon.</p>
+        <p class="dev">Prototype: nothing was sent.</p>
+      </div>
     </div>
+  </section>
+
+  <section class="band dark gutter" id="cells" aria-labelledby="h-cells">
+    <div class="inner">
+      <p class="kicker">From a Circle to Cells</p>
+      <h2 id="h-cells">Ideas that grow on their own</h2>
+      <p class="intro" style="margin-top:14px;max-width:44rem">A cell is a project started by members: a local group, a research discussion, a creative workshop or a teaching initiative. Each has its own convener and purpose, and can link up with other cells.</p>
+      <ol class="journey static">
+        <li class="lit"><span class="num" aria-hidden="true">1</span><h3>Connect</h3><p>Join the Circle and meet people who share your values.</p></li>
+        <li class="lit"><span class="num" aria-hidden="true">2</span><h3>Contribute</h3><p>Share an idea, a work or a lecture.</p></li>
+        <li class="lit"><span class="num" aria-hidden="true">3</span><h3>Create</h3><p>Start a cell around an idea, with others.</p></li>
+        <li class="lit"><span class="num" aria-hidden="true">4</span><h3>Multiply</h3><p>Cells link up and new ones grow from them.</p></li>
+      </ol>
+      <p class="care-more"><span>Every cell agrees a short charter and code of conduct. Clinical cells need formal arrangements, through <a href="#doctors">the clinical network</a>.</span></p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ INTERNATIONAL ============ -->
+<div data-view="international">
+  <section class="d-hero gutter" aria-labelledby="h-in">
+    <div class="inner">
+      <p class="crumb">Fertility for Life</p>
+      <h1 id="h-in">International</h1>
+      <p class="lede">An international invitation. Starting in London, we invite people in the UK, Europe, North America and elsewhere to take part.</p>
+      
+      <p class="dev-badge">Just starting: partners are listed here only once confirmed</p>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-intl">
+    <div class="inner">
+      <p class="kicker">Wherever you are</p>
+      <h2 id="h-intl">Four ways to take part from anywhere</h2>
+      <div class="book-panel">
+        <div class="ask">
+          <div><h3>Start with the Circle</h3><p>Join for free, then tell us how you’d like to take part.</p></div>
+          <a class="btn btn-seed" href="#community" data-jump="join">Join the Circle</a>
+        </div>
+        <ul class="types">
+          <li><h3>Contribute</h3><p>Share work, ideas or research with an international audience.</p></li>
+          <li><h3>Teach</h3><p>Give a lecture or a conversation, online or in person.</p></li>
+          <li><h3>Collaborate</h3><p>Work with others across disciplines and countries.</p></li>
+          <li><h3>Convene</h3><p>Bring people together where you live, as a local cell.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-partners">
+    <div class="inner">
+      <p class="kicker">Working together</p>
+      <h2 id="h-partners">Partners and future symposia</h2>
+      <div class="pair text">
+        <div class="panel"><h3>Affiliates</h3><p>Confirmed partners will appear here, with their permission.</p><a class="btn btn-ink" href="#community" data-jump="join" data-way="affiliate">Become an affiliate</a></div>
+        <div class="panel dk"><span class="tag">Planned</span><h3>The International Symposium</h3><p>An annual gathering where members meet in person. Join the Circle to hear first.</p><a class="btn btn-seed" href="#community" data-jump="join">Join the Circle</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div data-view="about">
+  <section class="u-hero gutter" aria-labelledby="h-ab">
+    <div class="inner">
+      <div>
+        <p class="crumb">About the founder</p>
+        <h1 id="h-ab">Dr Dimitrios Nikolaou</h1>
+        <p class="lede">Physician, educator, author and artist. Founder of Fertility for Life.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-seed" data-book="talk">Talk about a collaboration</button>
+          <a class="btn btn-line" href="#nikolaou">Clinical practice</a>
+        </div>
+      </div>
+      <div class="portrait"><img src="assets/portrait-2.jpg" alt="Dr Dimitrios Nikolaou"></div>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-story">
+    <div class="inner split">
+      <div>
+        <p class="kicker">The story</p>
+        <h2 id="h-story">A life of transformation</h2>
+      </div>
+      <div><div class="ph"><b>Placeholder, to be replaced</b><span>The founder biography: a story of transformation across medicine, teaching, art and life, in about 250 to 400 words.</span></div></div>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-work">
+    <div class="inner">
+      <p class="kicker">The work</p>
+      <h2 id="h-work">Four kinds of work</h2>
+      <div class="cards four">
+        <a class="card" href="#nikolaou"><h3>Medicine</h3><p>Thirty years in fertility medicine, specialising in fertility after 40.</p><span class="go">Clinical practice</span></a>
+        <a class="card" href="#journal"><h3>Writing</h3><p>Co-editor of two Cambridge University Press books. More than 50 peer-reviewed papers.</p><span class="go">The Journal</span></a>
+        <a class="card" href="#school"><h3>Teaching</h3><p>Honorary Senior Lecturer at Imperial College London.</p><span class="go">The School</span></a>
+        <a class="card" href="#atelier"><h3>Art</h3><p>Sculpture, upcycled fashion and interiors.</p><span class="go">The Atelier</span></a>
+      </div>
+      <div class="ph-wide"><div class="ph"><b>Placeholder, to be replaced</b><span>Selected scientific publications, lectures and interviews, each with a link.</span></div></div>
+    </div>
+  </section>
+
+  <section class="band pink gutter" aria-labelledby="h-beyond">
+    <div class="inner beyond">
+      <div>
+        <h2 id="h-beyond">Bigger than its founder</h2>
+        <p class="intro">Fertility for Life has a life of its own. Members and collaborators are free to start initiatives that don’t depend on its founder.</p>
+      </div>
+      <a class="btn btn-ink" href="#community" data-jump="join">Join the Circle</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PRIVACY ============ -->
+<div data-view="privacy">
+  <section class="d-hero gutter" aria-labelledby="h-pv">
+    <div class="inner">
+      <p class="crumb">Fertility for Life</p>
+      <h1 id="h-pv">Privacy notice</h1>
+      <p class="lede">How we use the details you give us when you join the Circle or book an appointment.</p>
+      
+      
+    </div>
+  </section>
+
+  <section class="band gutter" aria-label="Privacy notice text">
+    <div class="inner"><div class="ph"><b>Placeholder, to be replaced</b><span>The full privacy notice: who we are, what we collect, why, how long we keep it, and how to leave or ask for your data to be deleted.</span></div></div>
   </section>
 </div>
 
@@ -609,7 +1143,7 @@ footer p + p { margin-top: 10px; }
   <section class="u-hero gutter" aria-labelledby="h-n">
     <div class="inner">
       <div>
-        <p class="crumb">The network / Unit 1, London</p>
+        <p class="crumb"><a href="#medicine">Medicine</a> / Unit 1, London</p>
         <h1 id="h-n">Dr Dimitrios Nikolaou</h1>
         <p class="lede">Consultant in reproductive medicine, specialising in fertility after 40, early ovarian ageing and egg freezing. Second opinions for people who want a fresh look at their treatment.</p>
         <div class="actions">
@@ -724,7 +1258,7 @@ footer p + p { margin-top: 10px; }
 <div data-view="doctors">
   <section class="d-hero gutter" aria-labelledby="h-d">
     <div class="inner">
-      <p class="crumb">The network / For doctors</p>
+      <p class="crumb"><a href="#medicine">Medicine</a> / For doctors</p>
       <h1 id="h-d">Join the network</h1>
       <p class="lede">Fertility for Life is a network of independent practices. You keep your patients and your clinical judgement. The network carries what usually gets in the way: admin, booking, patient support, and doing it all alone.</p>
       <div class="actions">
@@ -770,15 +1304,26 @@ footer p + p { margin-top: 10px; }
     </div>
   </section>
 
+  <section class="band gutter" aria-labelledby="h-fern">
+    <div class="inner split">
+      <div>
+        <p class="kicker">How the network grows</p>
+        <h2 id="h-fern">The fern model</h2>
+      </div>
+      <div><div class="ph"><b>Placeholder, to be replaced</b><span>A short explanation of the fern model and synergy: small collaborative teams, multidisciplinary learning, reciprocal support, fair pay, professional autonomy and accountability.</span></div></div>
+    </div>
+  </section>
+
   <section class="band gutter" id="d-join" aria-labelledby="h-d-join">
     <div class="inner">
       <p class="kicker">Joining</p>
       <h2 id="h-d-join">Three steps</h2>
       <div class="how">
-        <div class="act"><h3>Come for coffee</h3><p>An informal hour with Dr Nikolaou and other doctors. Ask anything.</p><button type="button" class="btn btn-seed" data-book="coffee-doctors">Join a coffee hour</button></div>
+        <div class="act"><h3>Express interest</h3><p>Start with an informal doctors’ coffee hour with Dr Nikolaou. Ask anything.</p><button type="button" class="btn btn-seed" data-book="coffee-doctors">Join a coffee hour</button></div>
         <div><h3>Talk it through</h3><p>Your work, what you want from practice, and whether the network fits.</p></div>
         <div><h3>Open your practice</h3><p>Your page, your booking and the network's support, from the first patient.</p></div>
       </div>
+      <p class="note">Joining depends on credentials, professional requirements, and agreed commercial and governance arrangements.</p>
     </div>
   </section>
 </div>
@@ -800,10 +1345,15 @@ footer p + p { margin-top: 10px; }
     <div>
       <a class="brand" href="#home"><span class="logo" aria-hidden="true"></span>Fertility for Life</a>
       <p style="margin-top:14px">Information on this site is general and isn't a substitute for a consultation with a doctor.</p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#movement">Movement</a><a href="#journal">Journal</a><a href="#atelier">Atelier</a><a href="#school">School</a><a href="#medicine">Medicine</a><a href="#doctors">For doctors</a><a href="#community">Community</a><a href="#international">International</a><a href="#about">About</a><a href="#privacy">Privacy</a>
+      </nav>
+      <p class="foot-talk">Press, research or partnerships? <button type="button" class="linkish" data-book="talk">Book an introductory call</button></p>
     </div>
     <div>
       <p>Fertility for Life is a trading name of Destination Ithaca Ltd, registered in England and Wales, company number 06214622. Registered office: 2nd Floor, Crown House, 37 High Street, East Grinstead, West Sussex RH19 3AF.</p>
       <p>Dr Dimitrios Nikolaou, GMC 4073752.</p>
+      <p>© 2026 Fertility for Life. Articles and artwork © their authors and makers.</p>
     </div>
   </div>
 </footer>
@@ -821,13 +1371,16 @@ footer p + p { margin-top: 10px; }
 
   // views
   const views = document.querySelectorAll('[data-view]');
+  const VIEWS = [...views].map(v => v.dataset.view);
   let pendingJump = null;
   function show() {
-    const h = location.hash.slice(1), name = (h === 'nikolaou' || h === 'doctors') ? h : 'home';
+    const h = location.hash.slice(1), name = VIEWS.includes(h) ? h : 'home';
     views.forEach(v => v.classList.toggle('on', v.dataset.view === name));
     document.querySelectorAll('.links a').forEach(a => a.removeAttribute('aria-current'));
-    const cur = name === 'doctors' ? '.links a[href="#doctors"]' : name === 'nikolaou' ? '.links a[data-jump="network"]' : null;
-    if (cur) document.querySelector(cur).setAttribute('aria-current', 'page');
+    const sec = (name === 'doctors' || name === 'nikolaou') ? 'medicine' : name;
+    const cur = document.querySelector(`.links a[href="#${sec}"]`);
+    if (cur) cur.setAttribute('aria-current', 'page');
+    document.body.classList.toggle('in-med', name === 'medicine' || name === 'nikolaou');
     // a new page opens where it lands, with no scrolling: scrolling would say "same page"
     if (pendingJump) { const t = document.getElementById(pendingJump); pendingJump = null; if (t) t.scrollIntoView({ behavior: 'instant' }); }
     else window.scrollTo({ top: 0, behavior: 'instant' });
@@ -848,6 +1401,20 @@ footer p + p { margin-top: 10px; }
   addEventListener('hashchange', () => {
     if (!reduce && document.startViewTransition) document.startViewTransition(show);
     else show();
+  });
+
+  // Circle form (prototype: nothing is sent)
+  const cf = document.getElementById('circle-form'), more = document.getElementById('c-more-wrap'), ways = ['share', 'start', 'affiliate'];
+  const syncMore = () => { more.hidden = !ways.some(w => document.getElementById('w-' + w).checked); };
+  ways.forEach(w => document.getElementById('w-' + w).addEventListener('change', syncMore));
+  document.addEventListener('click', e => { const w = e.target.closest('[data-way]'); if (w) { document.getElementById('w-' + w.dataset.way).checked = true; syncMore(); } });
+  cf.addEventListener('submit', e => {
+    e.preventDefault();
+    const ok = ['c-name', 'c-country'].every(id => document.getElementById(id).value.trim()) && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('c-email').value.trim()) && document.getElementById('c-privacy').checked;
+    document.getElementById('c-err').hidden = ok;
+    if (!ok) return;
+    cf.reset(); syncMore(); cf.hidden = true;
+    const d = document.getElementById('circle-done'); d.hidden = false; d.focus();
   });
 
   // mobile menu
@@ -1177,5 +1744,6 @@ footer p + p { margin-top: 10px; }
   show();
 })();
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
