@@ -529,6 +529,44 @@ a.card:hover { transform: translateY(-3px); border-color: var(--pomegranate); }
 .foot-talk { margin-top: 16px; }
 footer .linkish { color: #ecc9c5; }
 .d-hero h1 { max-width: 20ch; }
+
+/* founder texts, articles and the Join the Circle modal */
+.values .k { font-family: var(--display); font-size: 1.15rem; color: var(--ink); }
+.prose.quote p { font-family: var(--display); font-style: italic; font-size: 1.15rem; line-height: 1.5; }
+dl.topics div { padding-block: 18px; border-top: 1px solid var(--rule); display: grid; gap: 6px; align-content: start; }
+dl.topics dt { font-family: var(--display); font-size: 1.3rem; line-height: 1.2; }
+dl.topics dd { margin: 0; color: var(--stone); font-size: 0.95rem; }
+.pubs { margin-top: clamp(40px, 6vw, 56px); display: grid; gap: 10px; max-width: 52rem; }
+.pubs h3 { font-size: 1.6rem; }
+.pubs ol { margin: 8px 0 0; padding: 0; list-style: none; display: grid; }
+.pubs li { display: grid; gap: 4px; padding-block: 14px; border-top: 1px solid var(--rule); }
+.pubs li a { color: var(--ink); font-weight: 500; text-decoration-color: var(--pomegranate); }
+.pubs li span { color: var(--stone); font-size: 0.92rem; }
+.byline { margin-top: 18px; font-size: 0.92rem; color: var(--night-muted); }
+.article { max-width: 40rem; display: grid; gap: 18px; font-size: 1.1rem; line-height: 1.7; }
+.article h2 { font-size: 1.8rem !important; margin-top: 14px; }
+.article blockquote { margin: 8px 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--pomegranate); display: grid; gap: 6px; }
+.article blockquote p:first-child { font-family: var(--display); font-size: 1.5rem; line-height: 1.3; }
+.article blockquote p:last-child { font-style: italic; color: var(--stone); }
+.article .aside { font-size: 0.95rem; color: var(--stone); padding-top: 18px; border-top: 1px solid var(--rule); }
+.article .aside a, .article p a { color: var(--pomegranate); }
+.article .end { margin-top: 16px; }
+.card.art p { color: var(--stone); }
+button.card { font: inherit; text-align: left; cursor: pointer; width: 100%; }
+button.card:hover { transform: translateY(-3px); border-color: var(--pomegranate); }
+button.way { font: inherit; }
+.fields { display: grid; gap: 14px; margin-top: 14px; }
+.fields label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font-size: 0.95rem; font-weight: 500; }
+.fields small { font-weight: 300; color: var(--stone); }
+.fields label > input:not([type=checkbox]), .fields label > textarea { flex: 1 1 100%; font: inherit; font-size: 16px; font-weight: 300; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 14px; }
+.fields label > input:focus-visible, .fields label > textarea:focus-visible { outline: 2px solid var(--pomegranate); outline-offset: 1px; }
+.fields .chk { flex-wrap: nowrap; align-items: center; gap: 12px; font-weight: 300; min-height: 36px; }
+.fields .chk input { width: 20px; height: 20px; accent-color: var(--pomegranate); flex: none; }
+.fields .chk a { color: var(--pomegranate); }
+.fields [hidden] { display: none; }
+.btn.wide { width: 100%; padding: 15px 22px; font-size: 1rem; margin-top: 4px; }
+.bk-step[hidden] { display: none; }
+.bk .dev { text-align: left; }
 /* patient booking shows in the header only on the Medicine pages */
 body:not(.in-med) .med-only { display: none !important; }
 body:not(.in-med) .menu-btn { margin-left: auto; }
@@ -588,7 +626,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
       <h1 id="h-hero">A modern international symposium for creative minds.</h1>
       <p class="lede">Fertility is the power to bring something new into the world, at any age. Inspired by Plato, we explore how medicine, science, art, education and ideas can transform our lives and the world around us.</p>
       <div class="hero-actions">
-        <a class="btn btn-seed" href="#community" data-jump="join">Join the Circle</a>
+        <button type="button" class="btn btn-seed" data-circle>Join the Circle</button>
         <a class="btn btn-line" href="#movement">Explore the movement</a>
       </div>
       <p class="hero-care">Looking for fertility care? <a href="#medicine">Find fertility care</a></p>
@@ -604,7 +642,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
       </div>
       <figure class="logos reveal">
         <p lang="grc" aria-describedby="logos-cap">τόκος ἐν καλῷ</p>
-        <figcaption id="logos-cap">“Birth in beauty, whether of body or soul.”<cite>Plato, Symposium</cite></figcaption>
+        <figcaption id="logos-cap">“Birth in beauty.”<cite>Plato, Symposium 206b. Diotima speaks of birth in beauty, in body and in soul.</cite></figcaption>
       </figure>
       <div class="pair">
         <figure><div class="ph-img " role="img" aria-label="Image placeholder: The ancient gathering: a public-domain or licensed painting of Plato’s Symposium"><b>Image to come</b><span>The ancient gathering: a public-domain or licensed painting of Plato’s Symposium</span></div><figcaption>The ancient gathering, Athens</figcaption></figure>
@@ -633,10 +671,10 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
     <div class="inner">
       <h2 class="join-title long" id="h-invite">There is a place at the table for you.</h2>
       <p class="join-lede">Join an international community of people who believe in the power of creation and transformation. No membership fee. No obligation to participate. Connect, share ideas and discover what we might create together.</p>
-      <div class="hero-actions"><a class="btn btn-seed" href="#community" data-jump="join">Join the Circle</a></div>
+      <div class="hero-actions"><button type="button" class="btn btn-seed" data-circle>Join the Circle</button></div>
       <ul class="join-ways two">
         <li><a class="way way-btn" href="#medicine"><span class="way-tag">For patients</span><h3>Looking for fertility care?</h3><p>Appointments, second opinions and support during treatment.</p><span class="way-go">Go to Medicine</span></a></li>
-        <li><a class="way way-btn" href="#journal" data-jump="first"><span class="way-tag">From the Journal</span><h3>From Stone to Gold</h3><p><span class="ph-dark">Placeholder: the first founder essay, with a one-line summary, to be replaced.</span></p><span class="way-go">Read in the Journal</span></a></li>
+        <li><a class="way way-btn" href="#stone-to-gold"><span class="way-tag">From the Journal</span><h3>From Stone to Gold</h3><p>A childhood blessing becomes a way of understanding creativity, stewardship and the work of a lifetime.</p><span class="way-go">Read the letter</span></a></li>
       </ul>
     </div>
   </section>
@@ -649,7 +687,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
       <p class="crumb">Fertility for Life</p>
       <h1 id="h-mv">The Movement</h1>
       <p class="lede">A movement inspired by Plato’s Symposium: the capacity to create, cultivate and transform throughout life. We bring together medicine, science, education, philosophy, art, design, industry and social contribution.</p>
-      <div class="actions"><a class="btn btn-seed" href="#community" data-jump="join">Join the Circle</a><a class="btn btn-line" href="#movement" data-jump="declaration">The Founding Declaration</a></div>
+      <div class="actions"><button type="button" class="btn btn-seed" data-circle>Join the Circle</button><a class="btn btn-line" href="#movement" data-jump="declaration">The Founding Declaration</a></div>
       
     </div>
   </section>
@@ -673,7 +711,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
   <section class="band gutter" aria-labelledby="h-compare">
     <div class="inner">
       <p class="kicker">Then and now</p>
-      <h2 id="h-compare">Inspired by Plato, not a copy</h2>
+      <h2 id="h-compare">Continuing an ancient conversation</h2>
       <div class="compare" role="table" aria-label="Plato’s Symposium compared with Fertility for Life">
         <div class="row head" role="row"><span role="columnheader">Plato’s Symposium</span><span role="columnheader">Fertility for Life</span></div>
         <div class="row" role="row"><span role="cell">A gathering in ancient Athens</span><span role="cell">An international gathering of creative minds</span></div>
@@ -722,13 +760,22 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
   </section>
 
   <section class="band gutter" id="declaration" aria-labelledby="h-decl">
-    <div class="inner">
-      <p class="kicker">In writing</p>
-      <h2 id="h-decl">Our values and the Founding Declaration</h2>
-      <div class="pair text">
-        <div class="panel"><h3>Our values</h3><div class="ph"><b>Placeholder, to be replaced</b><span>A short values statement, including what we mean by the art of transformation.</span></div></div>
-        <div class="panel"><h3>The Founding Declaration</h3><div class="ph"><b>Placeholder, to be replaced</b><span>The dated Founding Declaration: our origins in Plato’s Symposium, fertility as a lifelong capacity to create, our values, the community and a humane approach to medicine.</span></div><p class="sign">Dr Dimitrios Nikolaou, London, December 2026</p></div>
+    <div class="inner split">
+      <div>
+        <p class="kicker">In writing</p>
+        <h2 id="h-decl">The Founding Declaration</h2>
       </div>
+      <div class="prose"><p>Fertility for Life begins with a simple conviction: the capacity to create is one of the most precious aspects of being human, and it does not belong to any one age, profession or stage of life.</p><p>More than two thousand years ago, in Plato’s <i>Symposium</i>, a conversation about love led to a remarkable understanding of fertility. Through the voice of Diotima, Plato speaks of giving birth in beauty, in body and in soul. Human beings bring children into the world, but they also give birth to ideas, knowledge, works of art, institutions, friendships and ways of living that enrich the lives of others.</p><p>We wish to continue that conversation in our own time. Fertility for Life is a modern international symposium: an open meeting place for people who believe in the creative and transformative possibilities of life. Doctors, scientists, teachers, artists, designers, entrepreneurs and people from every walk of life can contribute, learn from one another and discover what they might create together. There is no obligation to participate and no membership fee. The invitation is founded on the pleasure and possibilities of connection.</p><p>Our guiding principles are truth, love, justice and creativity. Truth allows us to see clearly. Love gives our knowledge and actions a humane purpose. Justice reminds us that dignity, opportunity and recognition should be shared fairly. Creativity allows us to imagine and build something better. Through education, service and collaboration, these principles become ways of living rather than merely words.</p><p>Medicine is a central expression of this philosophy. We believe that care begins with understanding a person and their circumstances, not with offering a procedure. Good medicine combines scientific rigour, thoughtful clinical judgement, honesty about uncertainty and compassion. It respects both the aspirations and the autonomy of every patient. It also cultivates the talents of those who provide care and encourages them to learn and work together.</p><p>Fertility for Life is not intended to be the creation of one person alone. Our task is to establish conditions in which others can create freely, form relationships, develop their own initiatives and contribute to something that can grow beyond any individual. The art of transformation is not about imposing our will upon the world. It is about recognising potential, nurturing it and helping it come into being.</p><p>There is a place at this table for you.</p><p class="sign">Dr Dimitrios Nikolaou, London, December 2026</p></div>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-values">
+    <div class="inner split">
+      <div>
+        <p class="kicker">What guides us</p>
+        <h2 id="h-values">Our values</h2>
+      </div>
+      <div class="creds values"><div><span class="k">Truth</span><span>We seek to understand reality honestly, respect evidence, acknowledge uncertainty and welcome thoughtful disagreement.</span></div><div><span class="k">Love</span><span>We approach people with kindness, compassion and genuine attention; knowledge has its fullest meaning when used in service of others.</span></div><div><span class="k">Justice</span><span>We respect human dignity, recognise contributions fairly and seek to make opportunity and knowledge more accessible.</span></div><div><span class="k">The art of transformation</span><span>We recognise potential in people, ideas, materials and institutions, and cultivate it into something more valuable, beautiful or humane.</span></div><div><span class="k">Freedom with responsibility</span><span>We encourage independent thinking and creation within a framework of ethical conduct and accountability.</span></div><div><span class="k">Synergy</span><span>We share knowledge, support one another and build relationships in which each person’s contribution enlarges what others can achieve.</span></div><div><span class="k">Learning and legacy</span><span>We remain curious throughout life and pass on knowledge, skills and opportunities so that the work continues beyond us.</span></div></div>
     </div>
   </section>
 </div>
@@ -753,11 +800,11 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
       <div class="shelf reveal">
         <div class="book">
           <div class="spine b1">Optimizing the Management of Fertility in Women over 40<small>Cambridge University Press, 2022</small></div>
-          <div><h3>Fertility in women over 40</h3><p>Egg reserve testing, early ovarian ageing, egg freezing, and the psychological and lifestyle side of trying later in life.</p><p class="by">Co-edited with David B. Seifer</p></div>
+          <div><h3>Fertility in women over 40</h3><p>Egg reserve testing, early ovarian ageing, egg freezing, and the psychological and lifestyle side of trying later in life.</p><p class="by">Edited by Dimitrios S. Nikolaou and David B. Seifer. <a href="https://doi.org/10.1017/9781009025270" target="_blank" rel="noopener">Cambridge University Press</a></p></div>
         </div>
         <div class="book">
-          <div class="spine b2">Reproductive Ageing<small>Cambridge University Press</small></div>
-          <div><h3>How fertility ages</h3><p>What happens to fertility over time, and whether ovarian ageing is as fixed as we assume.</p><p class="by">Co-edited with Susan Bewley and William Ledger</p></div>
+          <div class="spine b2">Reproductive Ageing<small>Cambridge University Press, 2009</small></div>
+          <div><h3>How fertility ages</h3><p>What happens to fertility over time, and whether ovarian ageing is as fixed as we assume.</p><p class="by">Edited by Susan Bewley, William Ledger and Dimitrios Nikolaou. <a href="https://doi.org/10.1017/CBO9781107784734" target="_blank" rel="noopener">Cambridge University Press</a></p></div>
         </div>
       </div>
     </div>
@@ -769,9 +816,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
       <p class="kicker">First pieces</p>
       <h2 id="h-first">Letters and essays</h2>
       <div class="cards three">
-        <article class="card art"><span class="tag">Letters from Dimitrios</span><h3>From Stone to Gold</h3><div class="ph"><b>Placeholder, to be replaced</b><span>A short founder essay about a father’s blessing.</span></div><p class="meta">Dimitrios Nikolaou · Date to come</p></article>
-        <article class="card art"><span class="tag">Essay</span><h3>What is a fertile life?</h3><div class="ph"><b>Placeholder, to be replaced</b><span>An essay on Plato and the fertile life, drawn from the founding texts.</span></div><p class="meta">Dimitrios Nikolaou · Date to come</p></article>
-        <article class="card art"><span class="tag">Essay</span><h3>Against, Alongside or Together</h3><div class="ph"><b>Placeholder, to be replaced</b><span>An essay on synergy and the philosophy behind the clinical network.</span></div><p class="meta">Dimitrios Nikolaou · Date to come</p></article>
+        <a class="card art" href="#stone-to-gold"><span class="tag">Letters from Dimitrios</span><h3>From Stone to Gold</h3><p>A childhood blessing becomes a way of understanding creativity, stewardship and the work of a lifetime.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a><a class="card art" href="#fertile-life"><span class="tag">Essay</span><h3>What is a fertile life?</h3><p>Fertility as our lifelong capacity to bring something meaningful into the world.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a><a class="card art" href="#together"><span class="tag">Essay</span><h3>Against, Alongside or Together</h3><p>Why real collaboration is more than coexistence.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a>
       </div>
     </div>
   </section>
@@ -795,8 +840,8 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
       <div>
         <p class="kicker">Featured work</p>
         <h2 id="h-feat">The Fragility of Interconnected Things</h2>
-        <dl class="facts"><div><dt>Maker</dt><dd>Dimitrios Nikolaou</dd></div><div><dt>Form</dt><dd>Sculpture</dd></div><div><dt>Materials</dt><dd>To come</dd></div></dl>
-        <div class="ph"><b>Placeholder, to be replaced</b><span>The story of the piece and what it means, in a few short paragraphs.</span></div>
+        <dl class="facts"><div><dt>Maker</dt><dd>Dimitrios Nikolaou</dd></div><div><dt>Form</dt><dd>Illuminated sculpture</dd></div><div><dt>Materials</dt><dd>Discarded and repurposed materials</dd></div><div><dt>Year</dt><dd>To come</dd></div></dl>
+        <div class="prose quote"><p>“I built this sculpture from discarded materials, taking inspiration from the complexity of an offshore oil rig. Its network of interconnected elements reminds me of the relationships within a human cell, a tissue, a society or an organisation. Its complexity is also its fragility: a fire in one part of an oil rig can threaten everyone on board. The lights reveal the structure as a whole, inviting us to notice how each part depends on the others.”</p></div>
       </div>
     </div>
   </section>
@@ -831,10 +876,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
     <div class="inner">
       <p class="kicker">What the School covers</p>
       <h2 id="h-topics">Eight subjects to start</h2>
-      <ul class="topics">
-        <li>Stepwise Clinical Stewardship</li><li>Multilayered infertility</li><li>Reproductive ageing</li><li>Fertility planning</li>
-        <li>Fertility preservation</li><li>Structured freedom</li><li>Clinical reasoning</li><li>Research</li>
-      </ul>
+      <dl class="topics"><div><dt>Stepwise Clinical Stewardship</dt><dd>Organising care around the complete patient journey, not isolated diagnoses or procedures.</dd></div><div><dt>Multilayered infertility</dt><dd>How reproductive, medical, psychological and social factors may interact in a person’s situation.</dd></div><div><dt>Reproductive ageing</dt><dd>Biological change and individual variation across the reproductive lifespan.</dd></div><div><dt>Fertility planning</dt><dd>Helping people make informed, timely decisions about reproductive aspirations and possibilities.</dd></div><div><dt>Fertility preservation</dt><dd>When, why and how reproductive options may be preserved, including in the context of medical treatment.</dd></div><div><dt>Structured freedom</dt><dd>Developing independent clinical judgement within a clear ethical, evidential and safety framework.</dd></div><div><dt>Clinical reasoning</dt><dd>Connecting observations, evidence, prognosis and patient preferences to make thoughtful decisions.</dd></div><div><dt>Research</dt><dd>Asking worthwhile questions, evaluating evidence critically and translating knowledge responsibly into practice.</dd></div></dl>
     </div>
   </section>
 
@@ -843,8 +885,8 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
       <p class="kicker">Learning</p>
       <h2 id="h-learn">For everyone, and for professionals</h2>
       <div class="pair text">
-        <div class="panel"><span class="tag">Available at launch</span><h3>Stepwise Clinical Stewardship: an introduction</h3><div class="ph"><b>Placeholder, to be replaced</b><span>The first reviewed learning resource: a short article or recorded lecture.</span></div></div>
-        <div class="panel dk"><span class="tag">Planned</span><h3>Professional training</h3><p>Courses, fellowships, research initiatives and international teaching are being prepared. Join the Circle to hear when they open.</p><a class="btn btn-seed" href="#community" data-jump="join">Join the Circle</a></div>
+        <div class="panel"><span class="tag">Available now</span><h3>Stepwise Clinical Stewardship: an introduction</h3><p>A way of thinking about fertility care in five stages: understand, plan, treat, Plan B and beyond.</p><a class="btn btn-ink" href="#stewardship">Read the introduction</a></div>
+        <div class="panel dk"><span class="tag">Planned</span><h3>Professional training</h3><p>Courses, fellowships, research initiatives and international teaching are being prepared. Join the Circle to hear when they open.</p><button type="button" class="btn btn-seed" data-circle>Join the Circle</button></div>
       </div>
     </div>
   </section>
@@ -949,7 +991,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
       <p class="crumb">Fertility for Life</p>
       <h1 id="h-cm">Community</h1>
       <p class="lede">The Circle is an international community of people who believe in the power of creation and transformation. No membership fee. No obligation to participate.</p>
-      <div class="actions"><a class="btn btn-seed" href="#community" data-jump="join">Join the Circle</a><a class="btn btn-line" href="#community" data-jump="cells">How cells work</a></div>
+      <div class="actions"><button type="button" class="btn btn-seed" data-circle>Join the Circle</button><a class="btn btn-line" href="#community" data-jump="cells">How cells work</a></div>
       
     </div>
   </section>
@@ -960,52 +1002,30 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
       <h2 id="h-ways">Four ways to take part</h2>
       <p class="intro" style="margin-top:14px;max-width:44rem">Artists, inventors, teachers, scientists, writers, doctors and anyone else interested in creation and transformation are welcome. Take part as much or as little as you like.</p>
       <div class="cards four">
-        <a class="card dk" href="#community" data-jump="join"><h3>Join the Circle</h3><p>Stay connected and hear about conversations, lectures and events.</p><span class="go">Join</span></a>
-        <a class="card" href="#community" data-jump="join" data-way="share"><h3>Share a Creation</h3><p>A work, an idea, a story or an article, for others to see.</p><span class="go">Share something</span></a>
-        <a class="card" href="#community" data-jump="join" data-way="start"><h3>Start Something</h3><p>Bring people together around an idea of your own.</p><span class="go">Propose an idea</span></a>
-        <a class="card" href="#community" data-jump="join" data-way="affiliate"><h3>Become an Affiliate</h3><p>For people or institutions who want to work with us on something specific.</p><span class="go">Get in touch</span></a>
+        <button type="button" class="card dk" data-circle="join"><h3>Join the Circle</h3><p>Stay connected and hear about conversations, lectures and events.</p><span class="go">Join</span></button>
+        <button type="button" class="card" data-circle="share"><h3>Share a Creation</h3><p>A work, an idea, a story or an article, for others to see.</p><span class="go">Share something</span></button>
+        <button type="button" class="card" data-circle="start"><h3>Start Something</h3><p>Bring people together around an idea of your own.</p><span class="go">Propose an idea</span></button>
+        <button type="button" class="card" data-circle="affiliate"><h3>Become an Affiliate</h3><p>For people or institutions who want to work with us on something specific.</p><span class="go">Get in touch</span></button>
       </div>
     </div>
   </section>
 
   <section class="band gutter" id="join" aria-labelledby="h-join">
-    <div class="inner split">
-      <div class="join-copy">
-        <p class="kicker">Join the Circle</p>
-        <h2 id="h-join">Free, and easy to leave</h2>
-        <ul class="ticks">
-          <li>We’ll email you to say hello and explain how to leave at any time.</li>
-          <li>Anything you share is reviewed, with your permission and credit, before it’s published.</li>
-          <li>Introductions to other members happen only when both sides agree.</li>
+    <div class="inner">
+      <p class="kicker">Join the Circle</p>
+      <h2 id="h-join">Free, and easy to leave</h2>
+      <div class="book-panel">
+        <div class="ask">
+          <div><h3>Join in a minute</h3><p>Three short steps. No fee, no obligation.</p></div>
+          <ol class="ask-steps"><li>Choose how you’d like to take part</li><li>Tell us a little about yourself</li><li>Get a welcome email</li></ol>
+          <button type="button" class="btn btn-seed" data-circle>Join the Circle</button>
+        </div>
+        <ul class="types">
+          <li><h3>A welcome, then your choice</h3><p>We’ll email you to say hello and explain how to leave at any time.</p></li>
+          <li><h3>Your work, your credit</h3><p>Anything you share is reviewed with you, with your permission and credit, before it’s published.</p></li>
+          <li><h3>Introductions by agreement</h3><p>We introduce members to each other only when both sides agree.</p></li>
+          <li><h3>Not a clinical service</h3><p>Looking for medical help? See <a class="linkish" href="#medicine">Medicine</a> instead.</p></li>
         </ul>
-        <p class="small-note">The Circle is not a clinical service, a business partnership or an endorsement. Looking for medical help? See <a class="linkish" href="#medicine">Medicine</a> instead.</p>
-      </div>
-      <form class="form" id="circle-form" novalidate>
-        <div class="f2">
-          <label for="c-name">Name<input id="c-name" name="name" autocomplete="name" required></label>
-          <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
-        </div>
-        <div class="f2">
-          <label for="c-country">Country<input id="c-country" name="country" autocomplete="country-name" required></label>
-          <label for="c-field">Your field <small>optional</small><input id="c-field" name="field" placeholder="Art, science, teaching…"></label>
-        </div>
-        <label for="c-interests">What interests you? <small>optional</small><textarea id="c-interests" name="interests" rows="2"></textarea></label>
-        <fieldset><legend>I’d also like to <small>optional</small></legend>
-          <label class="chk" for="w-share"><input type="checkbox" id="w-share"> Share a creation</label>
-          <label class="chk" for="w-start"><input type="checkbox" id="w-start"> Start something</label>
-          <label class="chk" for="w-affiliate"><input type="checkbox" id="w-affiliate"> Become an affiliate</label>
-        </fieldset>
-        <label for="c-more" id="c-more-wrap" hidden>Tell us about it <small>optional</small><textarea id="c-more" name="more" rows="3" placeholder="Your idea, work or organisation, and who might take part"></textarea></label>
-        <label class="chk" for="c-updates"><input type="checkbox" id="c-updates"> Send me occasional email updates <small>optional, separate from joining</small></label>
-        <label class="chk" for="c-privacy"><input type="checkbox" id="c-privacy" required> I’ve read the <a href="#privacy">privacy notice</a></label>
-        <p class="form-err" id="c-err" hidden>Please add your name, a valid email and your country, and tick the privacy notice.</p>
-        <button type="submit" class="btn btn-ink">Join the Circle</button>
-        <p class="dev">Prototype: this form doesn’t send anything yet.</p>
-      </form>
-      <div class="form done" id="circle-done" hidden tabindex="-1">
-        <h3>Welcome to the Circle</h3>
-        <p>Thank you. You’ll get a short email from us soon.</p>
-        <p class="dev">Prototype: nothing was sent.</p>
       </div>
     </div>
   </section>
@@ -1021,7 +1041,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
         <li class="lit"><span class="num" aria-hidden="true">3</span><h3>Create</h3><p>Start a cell around an idea, with others.</p></li>
         <li class="lit"><span class="num" aria-hidden="true">4</span><h3>Multiply</h3><p>Cells link up and new ones grow from them.</p></li>
       </ol>
-      <p class="care-more"><span>Every cell agrees a short charter and code of conduct. Clinical cells need formal arrangements, through <a href="#doctors">the clinical network</a>.</span></p>
+      <p class="care-more"><span>As new cells develop, each will agree a short charter and standards of conduct. Clinical cells need formal arrangements, through <a href="#doctors">the clinical network</a>.</span></p>
     </div>
   </section>
 </div>
@@ -1045,7 +1065,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
       <div class="book-panel">
         <div class="ask">
           <div><h3>Start with the Circle</h3><p>Join for free, then tell us how you’d like to take part.</p></div>
-          <a class="btn btn-seed" href="#community" data-jump="join">Join the Circle</a>
+          <button type="button" class="btn btn-seed" data-circle>Join the Circle</button>
         </div>
         <ul class="types">
           <li><h3>Contribute</h3><p>Share work, ideas or research with an international audience.</p></li>
@@ -1062,8 +1082,8 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
       <p class="kicker">Working together</p>
       <h2 id="h-partners">Partners and future symposia</h2>
       <div class="pair text">
-        <div class="panel"><h3>Affiliates</h3><p>Confirmed partners will appear here, with their permission.</p><a class="btn btn-ink" href="#community" data-jump="join" data-way="affiliate">Become an affiliate</a></div>
-        <div class="panel dk"><span class="tag">Planned</span><h3>The International Symposium</h3><p>An annual gathering where members meet in person. Join the Circle to hear first.</p><a class="btn btn-seed" href="#community" data-jump="join">Join the Circle</a></div>
+        <div class="panel"><h3>Affiliates</h3><p>Confirmed partners will appear here, with their permission.</p><button type="button" class="btn btn-ink" data-circle="affiliate">Become an affiliate</button></div>
+        <div class="panel dk"><span class="tag">Planned</span><h3>The International Symposium</h3><p>An annual gathering where members meet in person. Join the Circle to hear first.</p><button type="button" class="btn btn-seed" data-circle>Join the Circle</button></div>
       </div>
     </div>
   </section>
@@ -1092,7 +1112,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
         <p class="kicker">The story</p>
         <h2 id="h-story">A life of transformation</h2>
       </div>
-      <div><div class="ph"><b>Placeholder, to be replaced</b><span>The founder biography: a story of transformation across medicine, teaching, art and life, in about 250 to 400 words.</span></div></div>
+      <div><div class="prose"><p>Dimitrios Nikolaou is a Greek-born physician, educator, author and artist, based in London. The work brings together interests that may appear quite different but share a common thread: recognising potential and helping it develop.</p><p>As a consultant gynaecologist and subspecialist in reproductive medicine and surgery, Dimitrios has devoted much of a professional life to understanding reproductive ageing and helping people navigate complex fertility decisions. This research helped develop the concept of early ovarian ageing and explored how differences in ovarian reserve may shape a woman’s reproductive life. It has informed clinical interests in fertility planning, fertility preservation and the management of infertility in women over forty. Dimitrios has co-edited two books on reproductive ageing, published by Cambridge University Press.</p><p>Education is equally important. Through undergraduate teaching at Imperial College London, specialist training and mentorship, Dimitrios has sought to help young doctors become thoughtful, independent clinicians. A developing framework, Stepwise Clinical Stewardship, places the entire clinical journey, prognosis, uncertainty and the patient’s own aspirations at the centre of medicine.</p><p>Away from medicine, Dimitrios works with discarded objects, textiles and living spaces. The sculptures and design projects explore interconnectedness, fragility and the possibility of giving new life to existing materials. Family, Greek heritage and a lifelong interest in philosophy inform this creative work. A father’s blessing, that whatever stone his children touched might become gold, has come to stand for transformation rather than material success.</p><p>Fertility for Life brings these threads together: an invitation to create, learn and serve throughout life, and to build a community in which others can discover possibilities of their own. It begins with one person’s work, but its purpose is to grow beyond its founder.</p></div></div>
     </div>
   </section>
 
@@ -1102,11 +1122,11 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
       <h2 id="h-work">Four kinds of work</h2>
       <div class="cards four">
         <a class="card" href="#nikolaou"><h3>Medicine</h3><p>Thirty years in fertility medicine, specialising in fertility after 40.</p><span class="go">Clinical practice</span></a>
-        <a class="card" href="#journal"><h3>Writing</h3><p>Co-editor of two Cambridge University Press books. More than 50 peer-reviewed papers.</p><span class="go">The Journal</span></a>
-        <a class="card" href="#school"><h3>Teaching</h3><p>Honorary Senior Lecturer at Imperial College London.</p><span class="go">The School</span></a>
+        <a class="card" href="#journal"><h3>Writing</h3><p>Co-editor of two Cambridge University Press books. Research on reproductive ageing.</p><span class="go">The Journal</span></a>
+        <a class="card" href="#school"><h3>Teaching</h3><p>Honorary Senior Lecturer at Imperial College London. Specialist training and mentorship.</p><span class="go">The School</span></a>
         <a class="card" href="#atelier"><h3>Art</h3><p>Sculpture, upcycled fashion and interiors.</p><span class="go">The Atelier</span></a>
       </div>
-      <div class="ph-wide"><div class="ph"><b>Placeholder, to be replaced</b><span>Selected scientific publications, lectures and interviews, each with a link.</span></div></div>
+      <div class="pubs"><h3>Selected publications</h3><p class="small-note">Papers that trace the development of the work on reproductive ageing. They are a historical record, not current clinical advice.</p><ol><li><a href="https://pubmed.ncbi.nlm.nih.gov/11925414/" target="_blank" rel="noopener">Is there a link between an extremely poor response to ovarian hyperstimulation and early ovarian failure?</a><span>Nikolaou D, Lavery S, Turner C, Margara R, Trew G. <i>Human Reproduction</i>, 2002</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12773436/" target="_blank" rel="noopener">Early ovarian ageing: a hypothesis. Detection and clinical relevance</a><span>Nikolaou D, Templeton A. <i>Human Reproduction</i>, 2003</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/15063947/" target="_blank" rel="noopener">Early ovarian ageing</a><span>Nikolaou D, Templeton A. <i>European Journal of Obstetrics &amp; Gynecology and Reproductive Biology</i>, 2004</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/15256506/" target="_blank" rel="noopener">Early ovarian ageing: are women with polycystic ovaries protected?</a><span>Nikolaou D, Gilling-Smith C. <i>Human Reproduction</i>, 2004</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/18989128/" target="_blank" rel="noopener">How old are your eggs?</a><span>Nikolaou D. <i>Current Opinion in Obstetrics and Gynecology</i>, 2008</span></li></ol></div>
     </div>
   </section>
 
@@ -1116,7 +1136,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
         <h2 id="h-beyond">Bigger than its founder</h2>
         <p class="intro">Fertility for Life has a life of its own. Members and collaborators are free to start initiatives that don’t depend on its founder.</p>
       </div>
-      <a class="btn btn-ink" href="#community" data-jump="join">Join the Circle</a>
+      <button type="button" class="btn btn-ink" data-circle>Join the Circle</button>
     </div>
   </section>
 </div>
@@ -1138,8 +1158,69 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
   </section>
 </div>
 
+
+<!-- ============ ARTICLE: From Stone to Gold ============ -->
+<div data-view="stone-to-gold" data-sec="journal">
+  <section class="d-hero gutter" aria-labelledby="h-stone-to-gold">
+    <div class="inner">
+      <p class="crumb"><a href="#journal">The Journal</a> / Letters from Dimitrios</p>
+      <h1 id="h-stone-to-gold">From Stone to Gold</h1>
+      <p class="lede">A childhood blessing from my father becomes a way of understanding creativity, stewardship and the work of a lifetime.</p>
+      <p class="byline">Dimitrios Nikolaou · 31 December 2026</p>
+    </div>
+  </section>
+  <section class="band gutter" aria-label="From Stone to Gold">
+    <div class="inner"><article class="article"><p>When I was a child in northern Greece, my father had a particular blessing for us. I remember him holding his hair as he wished us good things as numerous as the hairs upon his head. He would also say:</p><blockquote><p lang="el">«Πέτρα να πιάνετε, χρυσάφι να γίνεται.»</p><p>May the stone you touch become gold.</p></blockquote><p>These words have remained with me for decades. As a child, I could not have known how much meaning they would acquire over the course of my life. Nor can I be certain that my father intended all the meanings I now find in them. A blessing is a gift; its meaning also grows in the life of the person who receives it.</p><p>There is something significant about the image he chose. He did not simply wish for gold to come to us. There was a stone, there was a human hand, and there was a transformation. The precious thing did not arrive ready-made. It emerged through an encounter with something ordinary.</p><p>The longer I live, the less I associate gold with wealth or success. I think instead of a young doctor who gradually develops the knowledge, confidence and judgement to care for others independently. I think of a patient who arrives overwhelmed by uncertainty and leaves a conversation with a clearer understanding of her situation and the possibilities ahead. I think of a piece of discarded metal which, with time, imagination and care, finds a new place in the world as a sculpture.</p><p>These transformations are different, but each starts with recognising something that is already there. The teacher does not manufacture another human being. The doctor cannot promise the outcome of a person’s treatment. The artist works with the properties and limitations of the materials in front of him. In each case, there is both an act of creation and a responsibility to respect what is being transformed.</p><p>This is how my father’s blessing came to connect with my professional life. Medicine, at its best, is stewardship. We gather knowledge, exercise judgement and offer care to help a person move from where they are towards an outcome they value. Sometimes that outcome is the one they had originally hoped for; sometimes the possibilities change. The value of our work does not disappear when we encounter limits we cannot overcome.</p><p>My mother offered a complementary lesson: retain your dignity, do not spend your life trying to prove your worth to others, and do not let disappointment make you bitter. One parent gave me an image of transformation; the other reminded me of the manner in which we ought to live and create. I understand their words differently now than I did when I first heard them.</p><p>There is also a painful memory tied to writing. My father wanted me to write a book of my own. He never saw the Cambridge book I hoped to share with him; the parcel came back unopened. His wish has remained with me. I have understood it increasingly as an encouragement to find my own voice, not simply to accumulate professional achievements. Some of the most important gifts our parents give us take years to unfold.</p><p>I have often found that an experience which seems barren at first can eventually provide material for something worth creating. This does not make pain good in itself, nor does it oblige anyone to turn suffering into a lesson. But it offers a possibility: what has happened need not have the final word on what we can become.</p><p>Now, in developing Fertility for Life, I find myself returning to those simple Greek words. I would like to bring together people who see possibilities in the world around them. People who create knowledge, art, relationships, services and communities. People who recognise possibilities in others and help those possibilities grow.</p><p>The aim is not to become a modern King Midas. Not every transformation needs to produce money, applause or even a visible achievement. A quiet act of kindness can be as valuable as an institution. Helping someone else discover their own capacity to create may be a greater contribution than anything we make ourselves.</p><p>Perhaps this is the way I would translate the blessing today: may whatever comes into your hands leave a little better than you found it. And may the good you create continue to grow in the hands of others.</p><p class="end"><a class="btn btn-ink" href="#journal">Back to The Journal</a></p></article></div>
+  </section>
+</div>
+
+<!-- ============ ARTICLE: What is a fertile life? ============ -->
+<div data-view="fertile-life" data-sec="journal">
+  <section class="d-hero gutter" aria-labelledby="h-fertile-life">
+    <div class="inner">
+      <p class="crumb"><a href="#journal">The Journal</a> / Essay</p>
+      <h1 id="h-fertile-life">What is a fertile life?</h1>
+      <p class="lede">Inspired by Plato’s Symposium, an exploration of fertility as our lifelong capacity to bring something meaningful into the world.</p>
+      <p class="byline">Dimitrios Nikolaou · 31 December 2026</p>
+    </div>
+  </section>
+  <section class="band gutter" aria-label="What is a fertile life?">
+    <div class="inner"><article class="article"><p>What do we mean when we say that a person is fertile? As a doctor specialising in reproductive medicine, I use the word in its biological sense every day. It describes an aspect of our capacity to reproduce, and its limitations can have profound consequences for people who wish to have children. The word carries medical, emotional and social weight. Yet it also has another meaning, one that is much older than modern reproductive medicine and much wider than the boundaries of my specialty.</p><p>In Plato’s <i>Symposium</i>, a group of people gather to talk about love. Among the most remarkable ideas of that conversation is Diotima’s description of giving birth in beauty, in body and in soul. Here, the desire to create is not confined to biological reproduction. It also finds expression in the generation of poetry, knowledge, virtues and ways of organising human life. The human wish to bring something into being is intimately connected to love and to the desire for what is good.</p><p>I find this idea especially moving because of my experience in fertility medicine. Reproduction matters deeply. For many people, having a child is among the most important aspirations of their lives. We should honour that aspiration and do our utmost to support informed choices, provide appropriate care and acknowledge the pain when hoped-for outcomes are not possible. A philosophical discussion of fertility should never diminish that experience or imply that creativity is a substitute for a much-wanted child.</p><p>At the same time, our lives have many generative dimensions. A person may have children and also create beautifully in other ways. Another person may not have children and may lead a profoundly fertile life. Neither parenthood nor productivity is a measure of human worth. The wider meaning of fertility invites us to appreciate the many ways in which a person can contribute to the world without prescribing a single way in which they must live.</p><p>Think of a teacher who awakens curiosity in a student. A scientist who notices an overlooked connection and asks a new question. An artist who transforms discarded materials into something beautiful or disturbing enough to invite reflection. A nurse who helps a frightened person feel safe. A group of neighbours who build a place in which people no longer feel alone. They all participate in creation, although the things created are different.</p><p>And creation is not simply the production of something new. There is a particular kind of creativity which I think of as the art of transformation. It begins with what exists: a material, a skill, a relationship, a difficult situation, an idea that has not yet found its form. With imagination, knowledge, time and love, one can help it acquire a new possibility. This often requires patience and restraint rather than the imposition of a predetermined design.</p><p>Nor does creative fertility belong exclusively to youth. Biological reproductive capacity changes with age; that is a medical reality which deserves honest attention. But the capacity to ask questions, to make connections, to teach, to love and to begin something new can remain meaningful throughout life. An older person may bring to a creative endeavour a depth of experience that would have been unavailable in their twenties. A young person may see possibilities that an established institution has stopped noticing. What could happen if they worked together?</p><p>This question leads us back to the symposium itself. There is something fertile about bringing different minds into the same conversation. A doctor may learn from an artist how to observe; a designer may learn from a biologist about organisation and form; an educator may discover a new way of explaining something through the insights of a patient. Such encounters need not have an immediate practical objective. Their value may lie precisely in the possibilities neither person could have anticipated.</p><p>Fertility for Life is an invitation to cultivate these encounters. We draw inspiration from ancient Athens without seeking to reproduce it. Our table must be open to people of different backgrounds, ages, experiences and disciplines. It should be possible to come simply to listen, to share an idea, or to discover a collaborator. From those relationships, sometimes, something new will emerge.</p><p>A fertile life is not necessarily a busy life. It is not measured by the number of things we produce. It can be a quiet life rich in attention, relationships and meaning. It is a life in which the possibility of creation remains open, and in which we recognise that our contribution can help another person create in turn.</p><p class="end"><a class="btn btn-ink" href="#journal">Back to The Journal</a></p></article></div>
+  </section>
+</div>
+
+<!-- ============ ARTICLE: Against, Alongside or Together ============ -->
+<div data-view="together" data-sec="journal">
+  <section class="d-hero gutter" aria-labelledby="h-together">
+    <div class="inner">
+      <p class="crumb"><a href="#journal">The Journal</a> / Essay</p>
+      <h1 id="h-together">Against, Alongside or Together</h1>
+      <p class="lede">Why real collaboration is more than coexistence, and how a network can amplify the capabilities of every individual within it.</p>
+      <p class="byline">Dimitrios Nikolaou · 31 December 2026</p>
+    </div>
+  </section>
+  <section class="band gutter" aria-label="Against, Alongside or Together">
+    <div class="inner"><article class="article"><p>There are at least three ways in which people can work in relation to one another. They can work against one another. They can work alongside one another. Or they can work together. These three arrangements may look similar from the outside, yet they produce very different experiences and possibilities.</p><p>When people work against one another, they see success as a finite resource. The recognition one person receives is perceived as recognition denied to another. Knowledge is protected rather than shared. Relationships become instruments of advantage, and energy that could have been used to create something valuable is spent defending positions or competing over opportunities. Competition can sometimes stimulate discovery and improvement; it becomes destructive when the interests of the people we serve are subordinated to the contest itself.</p><p>Working alongside one another can be a significant improvement. Individuals may share a building, administrative services, equipment or a name. They respect one another’s space and pursue their own work. There is nothing inherently wrong with this arrangement. It may even be preferable when their purposes are substantially different. But reducing duplication is not the same as creating a collaborative system. Each person may still carry the same intellectual and professional burden alone.</p><p>Working together introduces a different possibility: synergy. By synergy, I mean that the value of a relationship can exceed the sum of what its participants could create separately. The metaphor is not addition but multiplication. One person’s contribution enlarges the possibilities available to another person, whose work in turn enriches the first. Synergy cannot be calculated simply by counting the number of people in a room. It emerges from the quality of their connections.</p><p>Consider reproductive medicine. A patient might need reproductive endocrinology, surgery, embryology, genetic counselling, nursing, psychological support or fertility preservation at different points in a clinical journey. No single individual possesses every kind of expertise. A thoughtful network can bring relevant knowledge to the patient’s circumstances, rather than make the patient travel through disconnected systems and assemble the answers alone. Where appropriate, clinicians can seek second opinions, discuss complex situations, and maintain continuity through agreed arrangements. The purpose is not to multiply interventions, but to improve the quality of judgement and care.</p><p>There is another side to this. Why should an already successful professional join a network? If the only answer is access to a room, a website or a booking service, the relationship is transactional. It may be useful, but there is little reason for it to become more than that. A stronger proposition is that every member should have opportunities to learn, receive support and contribute in ways that would be difficult to realise alone. The network, in turn, should become more valuable because of each person’s presence. A young professional should find mentorship; an experienced one should still encounter ideas that challenge and refresh their thinking.</p><p>For this to work, collaboration must be designed rather than merely encouraged. Transparent financial arrangements, recognition of contributions, clear responsibilities, shared ethical standards and a way to resolve disagreements are necessary. Professional independence should coexist with accountability. No one should have to relinquish their individuality in order to belong, and no one should be required to accept a collaborative arrangement that compromises their professional responsibilities.</p><p>I often think of a fern. Its structure is composed of smaller forms which reflect the pattern of the whole, while each part retains its own place and character. Fertility for Life draws inspiration from this image. We envisage small teams and initiatives with their own purposes and local identities, connected through shared values, learning and reciprocal support. The whole should strengthen its constituent parts; the parts should enrich the whole. In clinical medicine, that freedom must operate within clearly agreed professional and regulatory obligations.</p><p>The same principle applies well beyond a clinical network. Imagine a scientist, a writer, a teacher and an artist meeting around a table. They may initially have no project in common. But through the encounter, one may offer the missing insight that another needs, or together they may discover something none would have attempted alone. A movement can grow from these encounters without requiring every member to participate in every project.</p><p>The question, then, is not merely how many people can be gathered under the same banner. It is whether their relationships allow each of them to become more capable, and whether the things they create together are worth creating. There is room for independence, for disagreement and for different ways of working. The ambition is to build something in which difference becomes a source of strength, rather than a reason to work against one another.</p><p class="end"><a class="btn btn-ink" href="#journal">Back to The Journal</a></p></article></div>
+  </section>
+</div>
+
+<!-- ============ ARTICLE: Stepwise Clinical Stewardship: an introduction ============ -->
+<div data-view="stewardship" data-sec="school">
+  <section class="d-hero gutter" aria-labelledby="h-stewardship">
+    <div class="inner">
+      <p class="crumb"><a href="#school">The School</a> / Learning resource</p>
+      <h1 id="h-stewardship">Stepwise Clinical Stewardship: an introduction</h1>
+      <p class="lede">A way of thinking about fertility care: understand, plan, treat, Plan B and beyond. General information, not individual medical advice.</p>
+      <p class="byline">Dimitrios Nikolaou · Draft for clinical review</p>
+    </div>
+  </section>
+  <section class="band gutter" aria-label="Stepwise Clinical Stewardship: an introduction">
+    <div class="inner"><article class="article"><p>When someone comes to see a fertility specialist, the first question is not necessarily which treatment they should have. It is: what is their situation, what matters to them, and how can we help them navigate the road ahead?</p><p>I use the term Stepwise Clinical Stewardship to describe a framework for organising that journey. It is a way of thinking about clinical care, not a new treatment or a guarantee of an outcome. The emphasis is on understanding the whole situation, establishing a realistic prognosis, making decisions together, and remaining engaged as circumstances change.</p><p>Fertility difficulties can have several layers. There may be reproductive factors involving one or both partners, other medical conditions, psychological or emotional concerns, practical constraints, financial pressures and questions about timing. These layers often interact. A particular diagnosis may be important without explaining the entire situation. Equally, a test result should not become a substitute for understanding the person.</p><h2>Understand</h2><p>We begin by listening. What has brought the person to us? What has already happened? What are their hopes, priorities and concerns? What do we know, and what questions remain unanswered? Clinical history, appropriate examination and investigations can help us build a picture. Where relevant, the assessment considers both partners and other aspects of health. We should be able to explain why we request any investigation and what its result might change.</p><h2>Plan</h2><p>Understanding a diagnosis is different from understanding a prognosis. Prognosis means our best assessment of what may happen from here, including the uncertainty in that assessment. In fertility care, we want to consider different reasonable options in the context of the person’s goals, clinical circumstances and available resources. Which options might help? What are their burdens, benefits, risks and limitations? Is time particularly important? What would happen if we waited, changed direction, or decided not to pursue an intervention? We can then agree a plan that is both evidence-informed and meaningful to the patient. A plan does not have to mean IVF; it may involve further assessment, treatment of an underlying condition, another appropriate fertility option, or a decision not to intervene at that point.</p><h2>Treat</h2><p>When a treatment is appropriate and the patient chooses it, our responsibility is not simply to prescribe and deliver it. We should ensure that they understand what will happen, how decisions will be made, whom to contact, and which professionals are responsible for their care. We need to re-evaluate the plan if new information becomes available. A structured pathway is helpful precisely because it makes room for clinical judgement and for changes in circumstances. Treatment decisions need to remain individually appropriate, based on current evidence and made with informed consent.</p><h2>Plan B</h2><p>Outcomes are uncertain, even when good care has been provided. Before treatment begins, it can be valuable to discuss what the next decision might be if the original plan does not lead to the desired result. That does not mean giving up hope. It means recognising uncertainty and avoiding an endless sequence of decisions made under pressure. Following an outcome, we can review what we have learned, reassess the prognosis, and decide together whether to continue, change course, pause or stop. The choice should reflect the individual’s circumstances and preferences, not a predetermined number of attempts.</p><h2>Beyond</h2><p>Clinical stewardship does not end simply because a procedure has ended. People may need help understanding results, preparing for a subsequent stage of care, receiving appropriate referral or support, or making sense of a different future. The emotional significance of fertility difficulties deserves recognition regardless of the treatment outcome. For some people the journey leads to parenthood; for others it leads in a different direction. All deserve respectful, compassionate care.</p><p>These five stages are a map, not a rigid sequence. Some people return to an earlier stage; others need urgent assessment or treatment where timing is critical. The purpose of the framework is to support decisions, not to delay them or replace individual medical advice. It complements rather than replaces established clinical guidelines and professional standards.</p><p>Stewardship is the responsibility of accompanying another person through uncertainty with knowledge, honesty and care. The clinician does not own the outcome. The patient remains the person whose life and decisions matter most.</p><p class="aside">For patients: the HFEA’s <a href="https://www.hfea.gov.uk/choose-a-fertility-clinic/preparing-for-your-clinic-appointment/" target="_blank" rel="noopener">Preparing for IVF</a> page offers practical questions to discuss with your fertility clinic, and the NHS website explains <a href="https://www.nhs.uk/conditions/infertility/diagnosis/" target="_blank" rel="noopener">how infertility is diagnosed</a> and <a href="https://www.nhs.uk/conditions/infertility/treatment/" target="_blank" rel="noopener">treated</a>.</p><p class="end"><a class="btn btn-ink" href="#school">Back to The School</a></p></article></div>
+  </section>
+</div>
+
 <!-- ============ UNIT 1 ============ -->
-<div data-view="nikolaou">
+<div data-view="nikolaou" data-sec="medicine">
   <section class="u-hero gutter" aria-labelledby="h-n">
     <div class="inner">
       <div>
@@ -1163,7 +1244,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
         <div><h3>Fertility after 40</h3><p>Realistic, evidence-based options, explained plainly and without pressure.</p></div>
         <div><h3>Early ovarian ageing</h3><p>First described by Dr Nikolaou as a condition. Diagnosis and a plan when reserve falls early.</p></div>
         <div><h3>Egg freezing</h3><p>Planning ahead, including fertility preservation before cancer treatment.</p></div>
-        <div><h3>IVF</h3><p>Treatment cycles planned and carried out by Dr Nikolaou personally, from first scan to embryo transfer.</p></div>
+        <div><h3>IVF</h3><p>Dr Nikolaou leads the individual planning of your care and coordinates treatment with the clinical and laboratory team. Who provides your treatment is explained before it begins.</p></div>
         <div><h3>Plan B</h3><p>Donor eggs and surrogacy, discussed openly when the first plan isn't enough.</p></div>
         <div><h3>Second opinions</h3><p>A careful review of your history and treatment so far, with a written plan.</p></div>
       </div>
@@ -1199,7 +1280,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
       <ul class="before">
         <li><b>Questionnaire</b><span>Sent after you book. Add your letters and results.</span></li>
         <li><b>Payment</b><span>In advance. 24 hours' notice to move or cancel.</span></li>
-        <li><b>Results</b><span>Only discussed in a consultation.</span></li>
+        <li><b>Results</b><span>We arrange a clinical discussion to explain your results and what they mean.</span></li>
       </ul>
     </div>
   </section>
@@ -1244,9 +1325,9 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
       </div>
       <div class="creds">
         <div><span class="k">Qualifications</span><span>MD, FRCOG</span></div>
-        <div><span class="k">NHS</span><span>Clinical lead, The Fertility Centre, Chelsea and Westminster Hospital</span></div>
-        <div><span class="k">Teaching</span><span>Honorary Senior Lecturer, Imperial College London. Leads the School of Reproductive Medicine.</span></div>
-        <div><span class="k">Research</span><span>More than 50 peer-reviewed papers. Co-editor of two Cambridge University Press books on reproductive ageing.</span></div>
+        <div><span class="k">NHS</span><span>Consultant Gynaecologist, Subspecialist in Reproductive Medicine and Surgery, Chelsea and Westminster Hospital</span></div>
+        <div><span class="k">Teaching</span><span>Honorary Senior Lecturer, Imperial College London. Director of Subspecialty Training in Reproductive Medicine.</span></div>
+        <div><span class="k">Research</span><span>Early ovarian ageing and reproductive ageing. Co-editor of two Cambridge University Press books.</span></div>
         <div><span class="k">Registration</span><span>GMC 4073752, Specialist Register in Obstetrics and Gynaecology. <a href="https://www.gmc-uk.org/registrants/4073752" target="_blank" rel="noopener">Check the register</a></span></div>
       </div>
     </div>
@@ -1255,7 +1336,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
 </div>
 
 <!-- ============ FOR DOCTORS ============ -->
-<div data-view="doctors">
+<div data-view="doctors" data-sec="medicine">
   <section class="d-hero gutter" aria-labelledby="h-d">
     <div class="inner">
       <p class="crumb"><a href="#medicine">Medicine</a> / For doctors</p>
@@ -1278,7 +1359,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
           <h3>What stays yours</h3>
           <dl>
             <div><dt>Your patients</dt><dd>And every clinical decision about them.</dd></div>
-            <div><dt>Your fees</dt><dd>Most of the fee goes to the doctor who does the work.</dd></div>
+            <div><dt>Your fees</dt><dd>Fair, transparent pay that recognises the work and responsibility of each professional.</dd></div>
             <div><dt>Your practice</dt><dd>Your own page in the network, under your name.</dd></div>
           </dl>
         </div>
@@ -1310,7 +1391,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
         <p class="kicker">How the network grows</p>
         <h2 id="h-fern">The fern model</h2>
       </div>
-      <div><div class="ph"><b>Placeholder, to be replaced</b><span>A short explanation of the fern model and synergy: small collaborative teams, multidisciplinary learning, reciprocal support, fair pay, professional autonomy and accountability.</span></div></div>
+      <div class="prose"><p>A fern is composed of smaller forms that echo the pattern of the whole. Each is distinct, yet each belongs to a larger living structure. This is the inspiration for our developing clinical network.</p><p>We envisage small multidisciplinary teams, or cells, that bring together complementary skills in medicine, nursing, embryology and other relevant disciplines. Each team should have space to develop its own practice while benefiting from shared knowledge, learning, mentorship and reciprocal professional support. Collaboration should allow individuals to achieve more together than they could separately, with the patient’s interests at the centre.</p><p>Our aim is to recognise and remunerate contributions fairly through transparent, agreed arrangements. Clinicians should have the freedom to exercise their professional judgement, develop their interests and take responsibility for their work. Autonomy, however, does not mean isolation or freedom from scrutiny. Strong clinical governance, appropriate credentials, clear responsibilities, shared ethical standards, safe referral arrangements and accountability are essential.</p><p>This is a model we are developing, not a claim that a complete network already exists. We invite professionals who share these principles to explore what we might build together.</p></div>
     </div>
   </section>
 
@@ -1338,6 +1419,62 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
   <div class="bk-progress" aria-hidden="true"><i id="bk-bar"></i></div>
   <div class="bk-body" id="bk-body" aria-live="polite"></div>
   <div class="bk-foot"><span>Need help? Email <span class="addr">secretary@fertilityforlife.com</span> and we'll help you find the right appointment.</span><button type="button" data-copy="secretary@fertilityforlife.com">Copy</button></div>
+</dialog>
+
+<dialog class="bk" id="cj" aria-labelledby="cj-h0">
+  <div class="bk-top">
+    <button type="button" class="bk-icon" id="cj-back" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="who"><span>Join the Circle</span></div>
+    <button type="button" class="bk-icon bk-close" id="cj-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="bk-progress" aria-hidden="true"><i id="cj-bar"></i></div>
+  <form class="bk-body" id="circle-form" novalidate aria-live="polite">
+    <input type="hidden" id="c-way" value="join">
+    <div class="bk-step" data-step="0">
+      <p class="bk-count">Step 1 of 3</p>
+      <h2 id="cj-h0" tabindex="-1">How would you like to take part?</h2>
+      <p class="help">No fee and no obligation. You can leave at any time.</p>
+      <div class="opts">
+        <button type="button" class="opt" data-pick="join"><b>Just join the Circle</b><small>Stay connected and hear about conversations, lectures and events</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" class="opt" data-pick="share"><b>Share a creation</b><small>A work, an idea, a story or an article</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" class="opt" data-pick="start"><b>Start something</b><small>Bring people together around an idea of your own</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" class="opt" data-pick="affiliate"><b>Become an affiliate</b><small>For people or institutions who want to work with us</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="tip">The Circle is not a clinical service. Looking for medical help? <a href="#medicine" data-cj-close>See Medicine</a>.</p>
+    </div>
+    <div class="bk-step" data-step="1" hidden>
+      <p class="bk-count">Step 2 of 3</p>
+      <h2 tabindex="-1">About you</h2>
+      <div class="fields">
+        <label for="c-name">Name<input id="c-name" name="name" autocomplete="name" required></label>
+        <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="c-country">Country<input id="c-country" name="country" autocomplete="country-name" required></label>
+        <label for="c-field">Your field <small>optional</small><input id="c-field" name="field" placeholder="Art, science, teaching…"></label>
+        <p class="form-err" id="c-err1" hidden>Please add your name, a valid email and your country.</p>
+        <button type="button" class="btn btn-seed wide" id="cj-next">Continue</button>
+      </div>
+    </div>
+    <div class="bk-step" data-step="2" hidden>
+      <p class="bk-count">Step 3 of 3</p>
+      <h2 id="cj-h2" tabindex="-1">Almost done</h2>
+      <div class="fields">
+        <label for="c-more" id="c-more-wrap" hidden><span id="c-more-label">Tell us about it</span> <small>optional</small><textarea id="c-more" name="more" rows="4"></textarea></label>
+        <label for="c-interests">What interests you? <small>optional</small><textarea id="c-interests" name="interests" rows="2"></textarea></label>
+        <label class="chk" for="c-updates"><input type="checkbox" id="c-updates"> <span>Send me occasional email updates <small>optional</small></span></label>
+        <label class="chk" for="c-privacy"><input type="checkbox" id="c-privacy" required> <span>I’ve read the <a href="#privacy" data-cj-close>privacy notice</a></span></label>
+        <p class="form-err" id="c-err2" hidden>Please tick the privacy notice to join.</p>
+        <button type="submit" class="btn btn-seed wide">Join the Circle</button>
+        <p class="dev">Prototype: this doesn’t send anything yet.</p>
+      </div>
+    </div>
+    <div class="bk-step bk-result" data-step="3" hidden>
+      <p class="label">You’re in</p>
+      <h2 tabindex="-1">Welcome to the Circle</h2>
+      <p class="help">Thank you. You’ll get a short email from us soon, including how to leave at any time.</p>
+      <p class="dev">Prototype: nothing was sent.</p>
+      <div class="bk-go"><button type="button" class="btn btn-ink wide" id="cj-done">Close</button></div>
+    </div>
+  </form>
 </dialog>
 
 <footer class="gutter">
@@ -1377,7 +1514,7 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
     const h = location.hash.slice(1), name = VIEWS.includes(h) ? h : 'home';
     views.forEach(v => v.classList.toggle('on', v.dataset.view === name));
     document.querySelectorAll('.links a').forEach(a => a.removeAttribute('aria-current'));
-    const sec = (name === 'doctors' || name === 'nikolaou') ? 'medicine' : name;
+    const sec = document.querySelector(`[data-view="${name}"]`).dataset.sec || name;
     const cur = document.querySelector(`.links a[href="#${sec}"]`);
     if (cur) cur.setAttribute('aria-current', 'page');
     document.body.classList.toggle('in-med', name === 'medicine' || name === 'nikolaou');
@@ -1403,19 +1540,57 @@ body:not(.in-med) .menu-btn { margin-left: auto; }
     else show();
   });
 
-  // Circle form (prototype: nothing is sent)
-  const cf = document.getElementById('circle-form'), more = document.getElementById('c-more-wrap'), ways = ['share', 'start', 'affiliate'];
-  const syncMore = () => { more.hidden = !ways.some(w => document.getElementById('w-' + w).checked); };
-  ways.forEach(w => document.getElementById('w-' + w).addEventListener('change', syncMore));
-  document.addEventListener('click', e => { const w = e.target.closest('[data-way]'); if (w) { document.getElementById('w-' + w.dataset.way).checked = true; syncMore(); } });
+  // Join the Circle: a modal in the same style as the booking guide (prototype: nothing is sent)
+  const cj = document.getElementById('cj'), cf = document.getElementById('circle-form'), cjSteps = [...cf.querySelectorAll('[data-step]')];
+  const cjBar = document.getElementById('cj-bar'), cjBack = document.getElementById('cj-back');
+  const WAYS = { join: ['Almost done', ''], share: ['Tell us about your creation', 'What it is, and where we can see it'], start: ['Tell us about your idea', 'What it is, why it matters, and who might take part'], affiliate: ['Tell us about the collaboration', 'Who you are, your organisation, and what you have in mind'] };
+  let cjAt = 0;
+  function cjShow(i) {
+    cjAt = i;
+    cjSteps.forEach((st, k) => { st.hidden = k !== i; st.classList.remove('enter'); });
+    cjBack.hidden = i === 0 || i === 3;
+    cjBar.style.width = (i === 3 ? 100 : i / 3 * 100) + '%';
+    if (!reduce) { void cjSteps[i].offsetWidth; cjSteps[i].classList.add('enter'); }
+    cf.scrollTop = 0;
+    cjSteps[i].querySelector('h2').focus({ preventScroll: true });
+  }
+  function cjWay(w) {
+    document.getElementById('c-way').value = w;
+    document.getElementById('cj-h2').textContent = WAYS[w][0];
+    document.getElementById('c-more-wrap').hidden = w === 'join';
+    document.getElementById('c-more-label').textContent = WAYS[w][0];
+    document.getElementById('c-more').placeholder = WAYS[w][1];
+  }
+  function openCircle(w) {
+    closeMenu();
+    if (cjAt === 3) cjAt = 0;
+    if (!cj.open) cj.showModal();
+    if (w) { cjWay(w); cjShow(1); } else cjShow(0);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-circle]');
+    if (b) { e.preventDefault(); openCircle(b.dataset.circle); return; }
+    if (!cj.open) return;
+    const p = e.target.closest('[data-pick]');
+    if (p) { cjWay(p.dataset.pick); cjShow(1); return; }
+    if (e.target.closest('[data-cj-close]')) cj.close();
+  });
+  document.getElementById('cj-next').addEventListener('click', () => {
+    const ok = ['c-name', 'c-country'].every(id => document.getElementById(id).value.trim()) && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('c-email').value.trim());
+    document.getElementById('c-err1').hidden = ok;
+    if (ok) cjShow(2);
+  });
   cf.addEventListener('submit', e => {
     e.preventDefault();
-    const ok = ['c-name', 'c-country'].every(id => document.getElementById(id).value.trim()) && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('c-email').value.trim()) && document.getElementById('c-privacy').checked;
-    document.getElementById('c-err').hidden = ok;
+    const ok = document.getElementById('c-privacy').checked;
+    document.getElementById('c-err2').hidden = ok;
     if (!ok) return;
-    cf.reset(); syncMore(); cf.hidden = true;
-    const d = document.getElementById('circle-done'); d.hidden = false; d.focus();
+    cf.reset(); cjWay('join'); cjShow(3);
   });
+  cjBack.addEventListener('click', () => { if (cjAt > 0) cjShow(cjAt - 1); });
+  document.getElementById('cj-close').addEventListener('click', () => cj.close());
+  document.getElementById('cj-done').addEventListener('click', () => cj.close());
+  cj.addEventListener('click', e => { if (e.target === cj) cj.close(); });
 
   // mobile menu
   const menuBtn = document.getElementById('menu-btn'), links = document.getElementById('links');
