@@ -252,10 +252,10 @@ a { color: inherit; }
 .ask-steps li { counter-increment: a; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 0.98rem; color: var(--night-muted); }
 .ask-steps li::before { content: counter(a); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(236,201,197,0.45); color: #ecc9c5; font-family: var(--display); font-size: 1rem; }
 .types { list-style: none; margin: 0; padding: 8px clamp(24px, 3vw, 40px); }
-.types li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 22px; }
+.types li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 22px; }
 .types li + li { border-top: 1px solid var(--rule); }
 .types h3 { font-size: 1.4rem; line-height: 1.15; }
-.types .fmt { font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; background: var(--seed); color: #15213a; white-space: nowrap; }
+.types .fmt { font-size: 0.88rem; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
 .types p { grid-column: 1 / -1; color: var(--stone); font-size: 0.96rem; }
 .before-h { font-family: var(--body); font-weight: 500; font-size: 1rem; margin-top: 36px; }
 .before { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -424,8 +424,6 @@ footer p + p { margin-top: 10px; }
 }
 @media (max-width: 560px) {
   .hero-actions .btn, .u-hero .actions .btn { flex: 1 1 100%; }
-  .types li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .types .fmt { justify-self: start; grid-row: 2; }
   .sec-head .head-action { justify-self: stretch; }
 
   .pillar { grid-template-columns: minmax(0, 1fr); }
@@ -604,7 +602,7 @@ button.way { font: inherit; }
   .fern-svg text { font-size: 26px; } .fern-svg text.cap { font-size: 24px; }
 }
 /* fee not yet confirmed: shown inline, clearly marked */
-.fee-ph { display: inline-block; padding: 0 8px; border: 1.5px dashed var(--pomegranate); border-radius: 999px; color: var(--pomegranate); font-weight: 600; font-size: 0.85em; }
+.fee-ph { color: var(--pomegranate); font-weight: 600; text-decoration: underline dashed 1.5px; text-underline-offset: 3px; }
 /* real photographs: Atelier work and the About page */
 .photo { margin: 0; border-radius: 20px; overflow: hidden; background: var(--seed); }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
