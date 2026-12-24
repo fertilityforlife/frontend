@@ -602,6 +602,16 @@ button.way { font: inherit; }
   .fern-fig { order: -1; max-width: 440px; }
   .fern-svg text { font-size: 26px; } .fern-svg text.cap { font-size: 24px; }
 }
+/* real photographs: Atelier work and the About page */
+.photo { margin: 0; border-radius: 20px; overflow: hidden; background: var(--seed); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo.sq { aspect-ratio: 1; border-radius: 16px; }
+.feat-photo { aspect-ratio: 4 / 5; }
+.photo-fig { margin: 0; align-self: start; }
+.photo-fig .photo { aspect-ratio: 3 / 4; }
+.photo-fig figcaption { margin-top: 10px; font-size: 0.9rem; color: var(--stone); }
+.h1-sub { font-family: var(--display); font-style: italic; font-size: clamp(1.3rem, 2.2vw, 1.7rem); color: var(--pomegranate); margin: 6px 0 0; }
+.dark .h1-sub, .u-hero .h1-sub { color: var(--seed); }
 /* no booking button in the header: patients book from the Medicine pages */
 .menu-btn { margin-left: auto !important; }
 @media (max-width: 1100px) {
@@ -868,7 +878,7 @@ button.way { font: inherit; }
 
   <section class="band gutter" aria-labelledby="h-feat">
     <div class="inner feature">
-      <div class="ph-img " role="img" aria-label="Image placeholder: The Fragility of Interconnected Things: photographs of the oil-rig sculpture"><b>Image to come</b><span>The Fragility of Interconnected Things: photographs of the oil-rig sculpture</span></div>
+      <figure class="photo feat-photo"><img src="assets/atelier-rig.jpg" alt="A tall sculpture of black metal rods, pipes, platforms and netting built like an offshore oil rig, lit from inside by small red lights, standing on red cylinder legs." loading="lazy"></figure>
       <div>
         <p class="kicker">Featured work</p>
         <h2 id="h-feat">The Fragility of Interconnected Things</h2>
@@ -883,9 +893,9 @@ button.way { font: inherit; }
       <p class="kicker">Collections</p>
       <h2 id="h-cols">Four collections</h2>
       <div class="cards four">
-        <div class="card col"><div class="ph-img sq" role="img" aria-label="Image placeholder: Sculpture and Objects: photographs of the work, with credits"><b>Image to come</b><span>Sculpture and Objects: photographs of the work, with credits</span></div><h3>Sculpture and Objects</h3><p>Sculpture and everyday objects given a new form.</p></div>
+        <div class="card col"><figure class="photo sq"><img src="assets/atelier-rig-2.jpg" alt="The oil-rig sculpture from the side: a tower and a tangle of pipes on red legs, lit red from within." loading="lazy"></figure><h3>Sculpture and Objects</h3><p>Sculpture and everyday objects given a new form.</p></div>
         <div class="card col"><div class="ph-img sq" role="img" aria-label="Image placeholder: Fashion and Reinvention: photographs of the work, with credits"><b>Image to come</b><span>Fashion and Reinvention: photographs of the work, with credits</span></div><h3>Fashion and Reinvention</h3><p>Upcycled garments: old clothes given a new life.</p></div>
-        <div class="card col"><div class="ph-img sq" role="img" aria-label="Image placeholder: Interiors and Living Spaces: photographs of the work, with credits"><b>Image to come</b><span>Interiors and Living Spaces: photographs of the work, with credits</span></div><h3>Interiors and Living Spaces</h3><p>Rooms and furniture reimagined.</p></div>
+        <div class="card col"><figure class="photo sq"><img src="assets/atelier-wall-2.jpg" alt="A wall painted in red, yellow and white, layered with handwritten words in Greek and English, a framed poster and a line of pink neon light." loading="lazy"></figure><h3>Interiors and Living Spaces</h3><p>Rooms and furniture reimagined. Above: a painted wall, layered with words.</p></div>
         <div class="card col"><div class="ph-img sq" role="img" aria-label="Image placeholder: The Art We Inherit: photographs of the work, with credits"><b>Image to come</b><span>The Art We Inherit: photographs of the work, with credits</span></div><h3>The Art We Inherit</h3><p>Paintings and writings from the family, and the legacy behind them.</p></div>
       </div>
     </div>
@@ -1042,6 +1052,14 @@ button.way { font: inherit; }
     </div>
   </section>
 
+  <section class="band gutter" aria-labelledby="h-founding">
+    <div class="inner">
+      <p class="kicker">Our first year</p>
+      <h2 id="h-founding">The Founding Circle, 2027</h2>
+      <div class="prose" style="margin-top:clamp(24px,3vw,36px);max-width:42rem"><p>In 2027 we are personally inviting the first thirty to fifty members, from different disciplines and countries. Not necessarily famous people, but people admired for their creativity, intellectual independence or contribution to society.</p><p>No financial contribution. No obligation. No expectation of endorsement. Simply an invitation to stay connected and explore what might emerge.</p></div>
+    </div>
+  </section>
+
   <section class="band gutter" id="join" aria-labelledby="h-join">
     <div class="inner">
       <p class="kicker">Join the Circle</p>
@@ -1128,7 +1146,8 @@ button.way { font: inherit; }
       <div>
         <p class="crumb">About the founder</p>
         <h1 id="h-ab">Dr Dimitrios Nikolaou</h1>
-        <p class="lede">Physician, educator, author and artist. Founder of Fertility for Life.</p>
+        <p class="h1-sub">A life of transformation</p>
+        <p class="lede">Physician. Philosopher. Artist. Author. Educator. Founder of Fertility for Life.</p>
         <div class="actions">
           <button type="button" class="btn btn-seed" data-book="talk">Talk about a collaboration</button>
           <a class="btn btn-line" href="#nikolaou">Clinical practice</a>
@@ -1139,12 +1158,10 @@ button.way { font: inherit; }
   </section>
 
   <section class="band gutter" aria-labelledby="h-story">
-    <div class="inner split stacked">
-      <div>
-        <p class="kicker">The story</p>
-        <h2 id="h-story">A life of transformation</h2>
-      </div>
-      <div><div class="prose"><p>Dimitrios Nikolaou is a Greek-born physician, educator, author and artist, based in London. The work brings together interests that may appear quite different but share a common thread: recognising potential and helping it develop.</p><p>As a consultant gynaecologist and subspecialist in reproductive medicine and surgery, Dimitrios has devoted much of a professional life to understanding reproductive ageing and helping people navigate complex fertility decisions. This research helped develop the concept of early ovarian ageing and explored how differences in ovarian reserve may shape a woman’s reproductive life. It has informed clinical interests in fertility planning, fertility preservation and the management of infertility in women over forty. Dimitrios has co-edited two books on reproductive ageing, published by Cambridge University Press.</p><p>Education is equally important. Through undergraduate teaching at Imperial College London, specialist training and mentorship, Dimitrios has sought to help young doctors become thoughtful, independent clinicians. A developing framework, Stepwise Clinical Stewardship, places the entire clinical journey, prognosis, uncertainty and the patient’s own aspirations at the centre of medicine.</p><p>Away from medicine, Dimitrios works with discarded objects, textiles and living spaces. The sculptures and design projects explore interconnectedness, fragility and the possibility of giving new life to existing materials. Family, Greek heritage and a lifelong interest in philosophy inform this creative work. A father’s blessing, that whatever stone his children touched might become gold, has come to stand for transformation rather than material success.</p><p>Fertility for Life brings these threads together: an invitation to create, learn and serve throughout life, and to build a community in which others can discover possibilities of their own. It begins with one person’s work, but its purpose is to grow beyond its founder.</p></div></div>
+    <div class="inner">
+      <p class="kicker">The story</p>
+      <h2 id="h-story">Recognising potential</h2>
+      <div class="with-fig"><div class="prose"><p>Dimitrios Nikolaou is a Greek-born physician, educator, author and artist, based in London. The work brings together interests that may appear quite different but share a common thread: recognising potential and helping it develop.</p><p>As a consultant gynaecologist and subspecialist in reproductive medicine and surgery, Dimitrios has devoted much of a professional life to understanding reproductive ageing and helping people navigate complex fertility decisions. This research helped develop the concept of early ovarian ageing and explored how differences in ovarian reserve may shape a woman’s reproductive life. It has informed clinical interests in fertility planning, fertility preservation and the management of infertility in women over forty. Dimitrios has co-edited two books on reproductive ageing, published by Cambridge University Press.</p><p>Education is equally important. Through undergraduate teaching at Imperial College London, specialist training and mentorship, Dimitrios has sought to help young doctors become thoughtful, independent clinicians. A developing framework, Stepwise Clinical Stewardship, places the entire clinical journey, prognosis, uncertainty and the patient’s own aspirations at the centre of medicine.</p><p>Away from medicine, Dimitrios works with discarded objects, textiles and living spaces. The sculptures and design projects explore interconnectedness, fragility and the possibility of giving new life to existing materials. Family, Greek heritage and a lifelong interest in philosophy inform this creative work. A father’s blessing, that whatever stone his children touched might become gold, has come to stand for transformation rather than material success.</p><p>Fertility for Life brings these threads together: an invitation to create, learn and serve throughout life, and to build a community in which others can discover possibilities of their own. It begins with one person’s work, but its purpose is to grow beyond its founder.</p></div><figure class="photo-fig"><div class="photo"><img src="assets/about-riviera.jpg" alt="Dr Nikolaou in a straw hat and sunglasses, smiling, above terracotta roofs and a deep blue Mediterranean bay." loading="lazy"></div><figcaption>On the French Riviera</figcaption></figure></div>
     </div>
   </section>
 
@@ -1953,5 +1970,4 @@ button.way { font: inherit; }
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-</body>
-</html>
+
