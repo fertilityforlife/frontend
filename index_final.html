@@ -603,6 +603,21 @@ button.way { font: inherit; }
 }
 /* fee not yet confirmed: shown inline, clearly marked */
 .fee-ph { color: var(--pomegranate); font-weight: 600; text-decoration: underline dashed 1.5px; text-underline-offset: 3px; }
+/* School: a wide painting with a quote beneath */
+.wide-fig { margin: 0; }
+.wide-fig .photo { aspect-ratio: 21 / 9; }
+.wide-fig .photo img { object-position: 50% 62%; }
+.wide-fig figcaption { margin-top: 10px; font-size: 0.85rem; color: var(--stone); }
+.school-quote { margin: clamp(40px, 6vw, 64px) auto 0; max-width: 40rem; text-align: center; }
+.school-quote p { font-family: var(--display); font-style: italic; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.3; color: var(--ink); margin: 0; }
+.school-quote cite { display: block; margin-top: 14px; font-style: normal; font-size: 0.9rem; color: var(--stone); }
+@media (max-width: 560px) { .wide-fig .photo { aspect-ratio: 4 / 3; } }
+.art-fig { margin: 0; align-self: center; }
+.art-fig .photo { border-radius: 16px; }
+.art-fig .photo img { height: auto; }
+.art-fig figcaption { margin-top: 12px; font-size: 0.9rem; color: var(--stone); line-height: 1.5; }
+.art-fig figcaption cite { display: block; margin-top: 4px; font-style: normal; font-size: 0.8rem; }
+.art-fig figcaption a { color: inherit; }
 /* real photographs: Atelier work and the About page */
 .photo { margin: 0; border-radius: 20px; overflow: hidden; background: var(--seed); }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -737,17 +752,18 @@ button.way { font: inherit; }
   </section>
 
   <section class="band gutter" aria-labelledby="h-invitation">
-    <div class="inner split stacked">
-      <div>
-        <p class="kicker">Where it begins</p>
-        <h2 id="h-invitation">An invitation to the Symposium</h2>
-      </div>
+    <div class="inner">
+      <p class="kicker">Where it begins</p>
+      <h2 id="h-invitation">An invitation to the Symposium</h2>
+      <div class="with-fig">
       <div class="prose">
         <p>More than two thousand years ago, a group of people gathered in Athens to explore the nature of love, beauty and creation. Their conversation became Plato’s <i>Symposium</i>.</p>
         <p>At its heart lies a remarkable idea: human beings are fertile not only through their bodies, but also through their minds, their imagination, their knowledge and their deeds.</p>
         <p>Fertility for Life is inspired by that conversation. We are building a modern, international symposium for creative minds: a meeting place for medicine, science, philosophy, education, art and society.</p>
         <p>We believe that at every age, and in almost every circumstance, human beings can create something meaningful, cultivate beauty and transform the world around them.</p>
         <p>Our work begins with medicine, but it does not end there. The conversation continues.</p>
+      </div>
+      <figure class="art-fig"><div class="photo"><img src="assets/symposium-feuerbach.jpg" alt="A painting of Plato’s Symposium: guests recline in a columned hall as the poet Agathon greets Alcibiades and his companions arriving in festive procession." loading="lazy"></div><figcaption>Plato’s Symposium: Agathon’s dinner, as Alcibiades arrives.<cite>Anselm Feuerbach, Plato’s Symposium, second version, 1871–74. Alte Nationalgalerie, Berlin. Public domain.</cite></figcaption></figure>
       </div>
     </div>
   </section>
@@ -913,6 +929,19 @@ button.way { font: inherit; }
       <p class="lede">Learn, question, teach and develop new knowledge. Education, mentorship and research, for the public and for professionals.</p>
       
       <p class="dev-badge">In development: more to come through 2027</p>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-label="The spirit of the School">
+    <div class="inner">
+      <figure class="wide-fig">
+        <div class="photo"><img src="assets/school-athens.jpg" alt="Raphael’s fresco of ancient philosophers gathered in a vast arched hall: Plato and Aristotle walk at the centre, while others read, write, argue and teach on the steps around them." loading="lazy"></div>
+        <figcaption>Raphael, The School of Athens, 1509–11. Apostolic Palace, Vatican City. Public domain.</figcaption>
+      </figure>
+      <blockquote class="school-quote">
+        <p>“Carpe diem. Seize the day, boys. Make your lives extraordinary.”</p>
+        <cite>John Keating, the teacher in <i>Dead Poets Society</i> (1989). “Carpe diem” comes from the Roman poet Horace.</cite>
+      </blockquote>
     </div>
   </section>
 
