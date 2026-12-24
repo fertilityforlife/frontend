@@ -603,6 +603,8 @@ button.way { font: inherit; }
   .fern-fig { order: -1; max-width: 440px; }
   .fern-svg text { font-size: 26px; } .fern-svg text.cap { font-size: 24px; }
 }
+/* fee not yet confirmed: shown inline, clearly marked */
+.fee-ph { display: inline-block; padding: 0 8px; border: 1.5px dashed var(--pomegranate); border-radius: 999px; color: var(--pomegranate); font-weight: 600; font-size: 0.85em; }
 /* real photographs: Atelier work and the About page */
 .photo { margin: 0; border-radius: 20px; overflow: hidden; background: var(--seed); }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1321,16 +1323,16 @@ button.way { font: inherit; }
           <button type="button" class="btn btn-seed" data-book>Find my appointment</button>
         </div>
         <ul class="types">
-          <li><h3>First consultation</h3><span class="fmt">Video or phone</span><p>Your health, your hopes and the tests you need.</p></li>
-          <li><h3>Second opinion</h3><span class="fmt">Video or phone</span><p>A fresh look at treatment at another clinic.</p></li>
-          <li><h3>Follow-up consultation</h3><span class="fmt">Video or phone</span><p>For existing patients: progress, options and next steps.</p></li>
-          <li><h3>Scan results</h3><span class="fmt">Phone</span><p>Your scan results, explained.</p></li>
+          <li><h3>First consultation</h3><span class="fmt">Video or phone · 30 minutes · <span class="fee-ph" title="Placeholder: fee to be confirmed by Dr Nikolaou">Fee to come</span></span><p>Your health, your hopes and the tests you need.</p></li>
+          <li><h3>Second opinion</h3><span class="fmt">Video or phone · 30 minutes · <span class="fee-ph" title="Placeholder: fee to be confirmed by Dr Nikolaou">Fee to come</span></span><p>A fresh look at treatment at another clinic.</p></li>
+          <li><h3>Follow-up consultation</h3><span class="fmt">Video or phone · 30 minutes · <span class="fee-ph" title="Placeholder: fee to be confirmed by Dr Nikolaou">Fee to come</span></span><p>For existing patients: progress, options and next steps.</p></li>
+          <li><h3>Scan results</h3><span class="fmt">Phone · 15 minutes · <span class="fee-ph" title="Placeholder: fee to be confirmed by Dr Nikolaou">Fee to come</span></span><p>Your scan results, explained.</p></li>
         </ul>
       </div>
       <h3 class="before-h">Before your appointment</h3>
       <ul class="before">
         <li><b>Questionnaire</b><span>Sent after you book. Add your letters and results.</span></li>
-        <li><b>Payment</b><span>In advance. 24 hours' notice to move or cancel.</span></li>
+        <li><b>Payment</b><span>In advance, when you book. 24 hours' notice to move or cancel.</span></li>
         <li><b>Results</b><span>We arrange a clinical discussion to explain your results and what they mean.</span></li>
       </ul>
     </div>
@@ -1921,7 +1923,7 @@ button.way { font: inherit; }
       let q;
       if (cur.startsWith('f:')) {
         const type = cur.slice(2);
-        q = { remain: 0, title: 'How would you like to meet?', help: `Your ${TYPES[type].name.toLowerCase()} is with Dr Nikolaou himself, however you meet.`,
+        q = { remain: 0, title: 'How would you like to meet?', help: `Your ${TYPES[type].name.toLowerCase()} is always with Dr Nikolaou, however you meet.`,
           opts: TYPES[type].formats.map(f => [FORMATS[f][0], FORMATS[f][1], `r:${type}:${f}`]) };
       } else q = Q[cur];
       const total = n + q.remain;
