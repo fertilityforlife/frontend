@@ -651,6 +651,44 @@ button.way { font: inherit; }
   .beyond .btn { justify-self: start; }
 }
 @media (max-width: 560px) { .topics { grid-template-columns: minmax(0, 1fr); } .cards.four.keep2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 26 Dec content: shared pieces */
+.row-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.prose h3 { font-size: 1.45rem; margin-top: 12px; }
+.pull { margin: clamp(32px, 5vw, 48px) 0 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--pomegranate); max-width: 42rem; }
+.pull p { font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.32; margin: 0; color: var(--ink); }
+.pull cite { display: block; margin-top: 10px; font-style: normal; font-size: 0.9rem; color: var(--stone); }
+.caress { max-width: 40rem; margin: 0 auto; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.caress .el { font-family: var(--display); font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; color: var(--pomegranate); margin: 0; }
+.caress .en { font-family: var(--display); font-style: italic; font-size: 1.35rem; margin: 0; }
+.caress .body { color: var(--stone); font-size: 1.05rem; margin: 6px 0 0; }
+.caress .btn { margin-top: 10px; }
+dl.topics.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+dl.topics dd.st { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--pomegranate); }
+dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text-underline-offset: 4px; }
+.pair.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.timeline { margin-top: 40px; max-width: 52rem; }
+.timeline .k { font-family: var(--display); font-size: 1.15rem; color: var(--pomegranate) !important; }
+.cards .card.feat { grid-column: 1 / -1; }
+.card.feat h3 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
+.card.feat p { max-width: 44rem; font-size: 1.05rem; }
+.layers { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.layers svg { width: 100%; max-width: 420px; justify-self: center; height: auto; }
+.layers svg text { font-family: var(--body); font-size: 12.5px; fill: var(--ink); }
+.layers svg .c-text { fill: #f8f8f5; font-weight: 600; }
+.layers svg circle { stroke: var(--pomegranate); stroke-opacity: 0.45; }
+.layers dl.topics { margin-top: 0; grid-template-columns: minmax(0, 1fr); }
+.layers dl.topics dt::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 10px; background: var(--pomegranate); opacity: var(--o, 1); vertical-align: 1px; }
+.journey.five-on { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1100px) {
+  dl.topics.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pair.three { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .layers { grid-template-columns: minmax(0, 1fr); }
+  .journey.five-on { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) { dl.topics.three { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -863,8 +901,8 @@ button.way { font: inherit; }
           <div><h3>Fertility in women over 40</h3><p>Egg reserve testing, early ovarian ageing, egg freezing, and the psychological and lifestyle side of trying later in life.</p><p class="by">Edited by Dimitrios S. Nikolaou and David B. Seifer. <a href="https://doi.org/10.1017/9781009025270" target="_blank" rel="noopener">Cambridge University Press</a></p></div>
         </div>
         <div class="book">
-          <div class="spine b2">Reproductive Ageing<small>Cambridge University Press, 2009</small></div>
-          <div><h3>How fertility ages</h3><p>What happens to fertility over time, and whether ovarian ageing is as fixed as we assume.</p><p class="by">Edited by Susan Bewley, William Ledger and Dimitrios Nikolaou. <a href="https://doi.org/10.1017/CBO9781107784734" target="_blank" rel="noopener">Cambridge University Press</a></p></div>
+          <div class="spine b2">Reproductive Ageing<small>RCOG Press, 2009</small></div>
+          <div><h3>How fertility ages</h3><p>What happens to fertility over time, and whether ovarian ageing is as fixed as we assume.</p><p class="by">Edited by Susan Bewley, William Ledger and Dimitrios Nikolaou, from the 56th RCOG Study Group. <a href="https://doi.org/10.1017/CBO9781107784734" target="_blank" rel="noopener">Read on Cambridge Core</a></p></div>
         </div>
       </div>
     </div>
@@ -876,7 +914,7 @@ button.way { font: inherit; }
       <p class="kicker">First pieces</p>
       <h2 id="h-first">Letters and essays</h2>
       <div class="cards three">
-        <a class="card art" href="#stone-to-gold"><span class="tag">Letters from Dimitrios</span><h3>From Stone to Gold</h3><p>A childhood blessing becomes a way of understanding creativity, stewardship and the work of a lifetime.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a><a class="card art" href="#fertile-life"><span class="tag">Essay</span><h3>What is a fertile life?</h3><p>Fertility as our lifelong capacity to bring something meaningful into the world.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a><a class="card art" href="#together"><span class="tag">Essay</span><h3>Against, Alongside or Together</h3><p>Why real collaboration is more than coexistence.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a>
+        <a class="card art feat" href="#city-of-ideas"><span class="tag">Essay</span><h3>The City of Ideas</h3><p>On scientific imagination, bringing knowledge together, and what discovering a new idea shares with making a sculpture.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a><a class="card art" href="#question"><span class="tag">Letters from Dimitrios</span><h3>The Question That Chose Me</h3><p>How a patient’s question at Hammersmith became the start of a lifelong investigation into reproductive ageing.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a><a class="card art" href="#stone-to-gold"><span class="tag">Letters from Dimitrios</span><h3>From Stone to Gold</h3><p>A childhood blessing becomes a way of understanding creativity, stewardship and the work of a lifetime.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a><a class="card art" href="#soul-caress"><span class="tag">Medicine</span><h3>The Soul Needs a Caress</h3><p>Why clinical honesty and human tenderness belong together.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a><a class="card art" href="#fertile-life"><span class="tag">Essay</span><h3>What is a fertile life?</h3><p>Fertility as our lifelong capacity to bring something meaningful into the world.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a><a class="card art" href="#beauty-compass"><span class="tag">Philosophy and life</span><h3>Beauty Is a Compass</h3><p>Beauty is not confined to art or appearance. It can be found in an idea, a relationship, an act of care and the way we build the world around us.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a><a class="card art" href="#independent-doctor"><span class="tag">Education</span><h3>How Do We Create an Independent Doctor?</h3><p>Clinical education is the art of developing judgement, not merely passing on information or teaching procedures.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a><a class="card art" href="#good-systems"><span class="tag">Medicine and society</span><h3>Why Good Medicine Requires Good Systems</h3><p>Why clinical excellence depends on the relationships, structures and culture around each practitioner.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a><a class="card art" href="#together"><span class="tag">Essay</span><h3>Against, Alongside or Together</h3><p>Why real collaboration is more than coexistence.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a><a class="card art" href="#building-things"><span class="tag">Letters from Dimitrios</span><h3>The Boy Who Loved Building Things</h3><p>A lifelong fascination with geometry, building, art and the connections between ideas.</p><p class="meta">Dimitrios Nikolaou · 31 December 2026</p><span class="go">Read</span></a>
       </div>
     </div>
   </section>
@@ -902,6 +940,7 @@ button.way { font: inherit; }
         <h2 id="h-feat">The Fragility of Interconnected Things</h2>
         <dl class="facts"><div><dt>Maker</dt><dd>Dimitrios Nikolaou</dd></div><div><dt>Form</dt><dd>Illuminated sculpture</dd></div><div><dt>Materials</dt><dd>Discarded and repurposed materials</dd></div><div><dt>Year</dt><dd>2013</dd></div></dl>
         <div class="prose quote"><p>“I built this sculpture from discarded materials, taking inspiration from the complexity of an offshore oil rig. Its network of interconnected elements reminds me of the relationships within a human cell, a tissue, a society or an organisation. Its complexity is also its fragility: a fire in one part of an oil rig can threaten everyone on board. The lights reveal the structure as a whole, inviting us to notice how each part depends on the others.”</p></div>
+        <div class="row-actions"><a class="btn btn-line" href="#building-things">Read: The Boy Who Loved Building Things</a></div>
       </div>
     </div>
   </section>
@@ -945,6 +984,16 @@ button.way { font: inherit; }
     </div>
   </section>
 
+  <section class="band gutter" aria-labelledby="h-philo">
+    <div class="inner">
+      <p class="kicker">How we teach</p>
+      <h2 id="h-philo">Our educational philosophy</h2>
+      <div class="prose" style="margin-top:clamp(24px,3vw,36px);max-width:42rem"><p>The purpose of education is not to produce people who think exactly like their teacher. It is to help people acquire the knowledge, judgement and confidence to think independently, take responsibility and ultimately improve on what they have inherited.</p><p>In medicine, this takes more than memorising protocols. The clinician must learn to recognise uncertainty, connect evidence with the individual patient’s circumstances, explain prognosis, make decisions together and review the consequences. We call this structured freedom: a gradual growth of autonomy within a framework of supervision, ethical responsibility, scientific rigour and reflection.</p><p>The School brings this approach into teaching, mentorship and shared enquiry. It draws on Dr Nikolaou’s experience in specialist training and undergraduate education, and welcomes contributions from teachers, clinicians, scientists and other creative minds. Courses, fellowships and collaborative research will be announced as they are established.</p></div>
+      <blockquote class="pull"><p>“My objective is not to reproduce clinicians who practise exactly as I do, but to develop professionals with the judgement and confidence to become independent and eventually improve on the systems in which they were trained.”</p><cite>Dr Dimitrios Nikolaou</cite></blockquote>
+      <div class="row-actions"><a class="btn btn-line" href="#independent-doctor">Read: How do we create an independent doctor?</a></div>
+    </div>
+  </section>
+
   <section class="band gutter" aria-labelledby="h-topics">
     <div class="inner">
       <p class="kicker">What the School covers</p>
@@ -953,12 +1002,24 @@ button.way { font: inherit; }
     </div>
   </section>
 
+  <section class="band gutter" id="layers" aria-labelledby="h-layers">
+    <div class="inner">
+      <p class="kicker">Learning resource</p>
+      <h2 id="h-layers">The five layers of infertility</h2>
+      <p class="intro" style="margin-top:14px;max-width:44rem">Infertility is not merely a medical condition. It is a multilayered, complex and deeply human situation. A diagnosis matters, but understanding the experience also means recognising the person, and the circumstances in which that diagnosis is lived. The layers interact, and each person experiences them differently.</p>
+      <div class="layers"><svg viewBox="0 0 340 340" role="img" aria-label="Five interconnected dimensions of infertility, drawn as rings around one another: biological at the centre, then psychological, relational, social and existential."><circle cx="170" cy="170" r="160" fill="#a3233b" fill-opacity="0.12"/><circle cx="170" cy="170" r="130" fill="#a3233b" fill-opacity="0.2"/><circle cx="170" cy="170" r="100" fill="#a3233b" fill-opacity="0.3"/><circle cx="170" cy="170" r="70" fill="#a3233b" fill-opacity="0.45"/><circle cx="170" cy="170" r="34" fill="#a3233b" fill-opacity="1"/><text x="170" y="30" text-anchor="middle">Existential</text><text x="170" y="60" text-anchor="middle">Social</text><text x="170" y="90" text-anchor="middle">Relational</text><text x="170" y="127" text-anchor="middle">Psychological</text><text class="c-text" x="170" y="174" text-anchor="middle">Biological</text></svg><dl class="topics"><div style="--o:1"><dt>Biological</dt><dd class="st">Mechanism</dd><dd>The reproductive and medical factors that may affect fertility, including ovarian, uterine, tubal, sperm and other health-related factors.</dd></div><div style="--o:0.8"><dt>Psychological</dt><dd class="st">Experience</dd><dd>How uncertainty, hopes, setbacks, grief and expectations affect wellbeing and the way decisions are made.</dd></div><div style="--o:0.6"><dt>Relational</dt><dd class="st">Connection</dd><dd>How partners, families and other important relationships may be affected, including differences in priorities or ways of coping. Not everyone has a partner or the same family circumstances.</dd></div><div style="--o:0.42"><dt>Social</dt><dd class="st">Context</dd><dd>The influence of work, finances, practical circumstances, culture, access to healthcare and the expectations of other people.</dd></div><div style="--o:0.26"><dt>Existential</dt><dd class="st">Meaning</dd><dd>The questions of identity, purpose and the future that may emerge when a deeply held hope becomes uncertain. They are personal, and not everyone experiences them in the same way.</dd></div></dl></div>
+      <div class="prose" style="margin-top:clamp(32px,4vw,48px);max-width:42rem"><h3>From understanding to stewardship</h3><p>Recognising these layers is not about turning someone’s experience into another list of problems. It is about listening more attentively and understanding which concerns matter most to that person. Stepwise Clinical Stewardship builds on this to explore prognosis, reasonable choices, a shared plan and a review of the journey as it unfolds.</p></div>
+      <div class="row-actions"><a class="btn btn-ink" href="#stewardship">Explore Stepwise Clinical Stewardship</a></div>
+    </div>
+  </section>
+
   <section class="band gutter" aria-labelledby="h-learn">
     <div class="inner">
       <p class="kicker">Learning</p>
       <h2 id="h-learn">For everyone, and for professionals</h2>
-      <div class="pair text">
+      <div class="pair text three">
         <div class="panel"><span class="tag">Available now</span><h3>Stepwise Clinical Stewardship: an introduction</h3><p>A way of thinking about fertility care in five stages: understand, plan, treat, Plan B and beyond.</p><a class="btn btn-ink" href="#stewardship">Read the introduction</a></div>
+        <div class="panel"><span class="tag">Available now</span><h3>Early Ovarian Ageing: the origins of an idea</h3><p>How a patient’s question at Hammersmith grew into a new way of thinking about reproductive ageing, with the original papers.</p><a class="btn btn-ink" href="#early-ovarian-ageing">Read the history</a></div>
         <div class="panel dk"><span class="tag">Planned</span><h3>Professional training</h3><p>Courses, fellowships, research initiatives and international teaching are being prepared. Join the Circle to hear when they open.</p><button type="button" class="btn btn-seed" data-circle>Join the Circle</button></div>
       </div>
     </div>
@@ -991,6 +1052,14 @@ button.way { font: inherit; }
       </div>
     </div>
   </section>
+  <section class="band pink gutter" aria-labelledby="h-ff">
+    <div class="inner">
+      <p class="kicker">Planning ahead</p>
+      <h2 id="h-ff">Future Fertility</h2>
+      <p class="intro" style="margin-top:14px;max-width:44rem">You don’t need to be trying for a baby to start thinking about your reproductive future. Understand your circumstances, explore your options and make informed decisions about what comes next.</p>
+      <div class="row-actions"><a class="btn btn-ink" href="#future-fertility">Explore Future Fertility</a></div>
+    </div>
+  </section>
   <section class="band dark gutter" id="care" aria-labelledby="h-care">
     <div class="inner">
       <div class="sec-head">
@@ -1005,6 +1074,25 @@ button.way { font: inherit; }
         <li><span class="num" aria-hidden="true">4</span><h3>Plan B</h3><p>Donor eggs, surrogacy and other routes, discussed openly and early.</p></li>
         <li><span class="num" aria-hidden="true">5</span><h3>Beyond</h3><p>Whatever the outcome, support doesn't stop when treatment does.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-life">
+    <div class="inner">
+      <p class="kicker">Our approach</p>
+      <h2 id="h-life">From treating infertility to caring for a life</h2>
+      <div class="prose" style="margin-top:clamp(24px,3vw,36px);max-width:42rem"><p>A fertility difficulty is rarely an isolated diagnosis. It may involve biological, medical, emotional, practical and social dimensions, and the balance between them may change as you move through treatment. Good care begins with understanding your starting situation and your own objectives.</p><p>Stepwise Clinical Stewardship is our developing framework for organising that journey: understand the situation, establish the prognosis, consider reasonable options, agree a plan, support treatment and review the outcome, including possible alternatives. The aim is not the most intervention, but proportionate care, honesty about uncertainty and respect for your choices. It guides clinical judgement; it doesn’t replace individual assessment or evidence-based guidance.</p></div>
+    </div>
+  </section>
+
+  <section class="band pink gutter" aria-label="The soul needs a caress">
+    <div class="inner">
+      <div class="caress">
+        <p class="el" lang="el">Η ψυχή θέλει χάδι</p>
+        <p class="en">The soul needs a caress.</p>
+        <p class="body">Good medicine requires both truth and tenderness. Our responsibility is to understand the clinical problem, explain the prognosis honestly, and accompany the person who is living through it. Even when we cannot change the outcome, we can still offer understanding, dignity and care.</p>
+        <a class="btn btn-ink" href="#soul-caress">Read: The Soul Needs a Caress</a>
+      </div>
     </div>
   </section>
 
@@ -1088,6 +1176,15 @@ button.way { font: inherit; }
       <p class="kicker">Our first year</p>
       <h2 id="h-founding">The Founding Circle, 2027</h2>
       <div class="prose" style="margin-top:clamp(24px,3vw,36px);max-width:42rem"><p>In 2027 we are personally inviting the first thirty to fifty members, from different disciplines and countries. Not necessarily famous people, but people admired for their creativity, intellectual independence or contribution to society.</p><p>No financial contribution. No obligation. No expectation of endorsement. Simply an invitation to stay connected and explore what might emerge.</p></div>
+    </div>
+  </section>
+
+  <section class="band pink gutter" aria-labelledby="h-symp-coffee">
+    <div class="inner">
+      <p class="kicker">Planned for 2027</p>
+      <h2 id="h-symp-coffee">Symposium Coffee Hours</h2>
+      <div class="prose" style="margin-top:clamp(24px,3vw,36px);max-width:42rem"><h3>Different minds, one table</h3><p>Imagine a conversation between a doctor, an artist, a scientist, a teacher and a designer. What might they discover together? We are developing informal international conversations for the Circle, bringing people from different backgrounds together around creativity, philosophy, education, science and the art of transformation.</p><p>There’s no fee to join the Circle and no obligation to attend or contribute. Come to listen, share an idea or make a new connection. We’ll announce the first conversations as they are arranged.</p></div>
+      <div class="row-actions"><button type="button" class="btn btn-ink" data-circle>Join the Circle</button></div>
     </div>
   </section>
 
@@ -1192,7 +1289,7 @@ button.way { font: inherit; }
     <div class="inner">
       <p class="kicker">The story</p>
       <h2 id="h-story">Recognising potential</h2>
-      <div class="with-fig"><div class="prose"><p>Dimitrios Nikolaou is a Greek-born physician, educator, author and artist, based in London. The work brings together interests that may appear quite different but share a common thread: recognising potential and helping it develop.</p><p>As a consultant gynaecologist and subspecialist in reproductive medicine and surgery, Dimitrios has devoted much of a professional life to understanding reproductive ageing and helping people navigate complex fertility decisions. This research helped develop the concept of early ovarian ageing and explored how differences in ovarian reserve may shape a woman’s reproductive life. It has informed clinical interests in fertility planning, fertility preservation and the management of infertility in women over forty. Dimitrios has co-edited two books on reproductive ageing, published by Cambridge University Press.</p><p>Education is equally important. Through undergraduate teaching at Imperial College London, specialist training and mentorship, Dimitrios has sought to help young doctors become thoughtful, independent clinicians. A developing framework, Stepwise Clinical Stewardship, places the entire clinical journey, prognosis, uncertainty and the patient’s own aspirations at the centre of medicine.</p><p>Away from medicine, Dimitrios works with discarded objects, textiles and living spaces. The sculptures and design projects explore interconnectedness, fragility and the possibility of giving new life to existing materials. Family, Greek heritage and a lifelong interest in philosophy inform this creative work. A father’s blessing, that whatever stone his children touched might become gold, has come to stand for transformation rather than material success.</p><p>Fertility for Life brings these threads together: an invitation to create, learn and serve throughout life, and to build a community in which others can discover possibilities of their own. It begins with one person’s work, but its purpose is to grow beyond its founder.</p></div><figure class="photo-fig"><div class="photo"><img src="assets/about-riviera.jpg" alt="Dr Nikolaou in a straw hat and sunglasses, smiling, above terracotta roofs and a deep blue Mediterranean bay." loading="lazy"></div><figcaption>On the French Riviera</figcaption></figure></div>
+      <div class="with-fig"><div class="prose"><p>Dr Dimitrios Nikolaou is a London-based consultant in reproductive medicine and surgery, and Honorary Senior Lecturer at Imperial College London. The work brings together clinical medicine, scientific enquiry, education, philosophy and creative practice, and one question runs through all of it: how can we recognise potential and help it develop?</p><h3>Medicine and scientific ideas</h3><p>Dr Nikolaou’s research has focused on individual variation in reproductive ageing. Work begun at Hammersmith Hospital and developed in Aberdeen led to the formulation of <a class="linkish" href="#early-ovarian-ageing">Early Ovarian Ageing</a>, published with colleagues in the early 2000s. It went on to shape a clinical interest in fertility planning, fertility preservation and reproductive lifespan health.</p><p>The clinical philosophy, Stepwise Clinical Stewardship, treats each patient’s situation as a journey: understanding the prognosis, making informed choices, planning for the individual, and continuing support and review.</p><h3>Education and authorship</h3><p>For about two decades, Dr Nikolaou has contributed to subspecialty training, mentorship and medical education, supervising more than 50 clinical fellows from the UK and abroad and teaching medical students at Imperial.</p><p>Dr Nikolaou co-edited <i>Reproductive Ageing</i> (RCOG Press, 2009) and <i>Optimizing the Management of Fertility in Women over 40</i> (Cambridge University Press, 2022). Books now in development explore clinical stewardship, how institutions work, and Fertility for Life as a philosophy and a movement.</p><h3>Art, philosophy and transformation</h3><p>Beyond medicine lies a lifelong fascination with mathematics, design, making things and the relationships between seemingly unrelated ideas. The sculptures and creative work often begin with ordinary or discarded materials. Scientific synthesis, art and teaching are different expressions of the same impulse: recognising possibilities and bringing them into being.</p><h3>Fertility for Life</h3><p>Fertility for Life is the evolving expression of that work: a clinical and educational initiative, and a modern international symposium for creative minds. It invites people across medicine, science, art, design, industry and other fields to connect, share ideas and contribute to a more humane and creative life.</p></div><figure class="photo-fig"><div class="photo"><img src="assets/about-riviera.jpg" alt="Dr Nikolaou in a straw hat and sunglasses, smiling, above terracotta roofs and a deep blue Mediterranean bay." loading="lazy"></div><figcaption>On the French Riviera</figcaption></figure></div>
     </div>
   </section>
 
@@ -1202,11 +1299,29 @@ button.way { font: inherit; }
       <h2 id="h-work">Four kinds of work</h2>
       <div class="cards four">
         <a class="card" href="#nikolaou"><h3>Medicine</h3><p>Thirty years in fertility medicine, specialising in fertility after 40.</p><span class="go">Clinical practice</span></a>
-        <a class="card" href="#journal"><h3>Writing</h3><p>Co-editor of two Cambridge University Press books. Research on reproductive ageing.</p><span class="go">The Journal</span></a>
+        <a class="card" href="#journal"><h3>Writing</h3><p>Co-editor of two books on reproductive ageing. Essays and letters in the Journal.</p><span class="go">The Journal</span></a>
         <a class="card" href="#school"><h3>Teaching</h3><p>Honorary Senior Lecturer at Imperial College London. Specialist training and mentorship.</p><span class="go">The School</span></a>
         <a class="card" href="#atelier"><h3>Art</h3><p>Sculpture, upcycled fashion and interiors.</p><span class="go">The Atelier</span></a>
       </div>
-      <div class="pubs"><h3>Selected publications</h3><p class="small-note">Papers that trace the development of the work on reproductive ageing. They are a historical record, not current clinical advice.</p><ol><li><a href="https://pubmed.ncbi.nlm.nih.gov/11925414/" target="_blank" rel="noopener">Is there a link between an extremely poor response to ovarian hyperstimulation and early ovarian failure?</a><span>Nikolaou D, Lavery S, Turner C, Margara R, Trew G. <i>Human Reproduction</i>, 2002</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12773436/" target="_blank" rel="noopener">Early ovarian ageing: a hypothesis. Detection and clinical relevance</a><span>Nikolaou D, Templeton A. <i>Human Reproduction</i>, 2003</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/15063947/" target="_blank" rel="noopener">Early ovarian ageing</a><span>Nikolaou D, Templeton A. <i>European Journal of Obstetrics &amp; Gynecology and Reproductive Biology</i>, 2004</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/15256506/" target="_blank" rel="noopener">Early ovarian ageing: are women with polycystic ovaries protected?</a><span>Nikolaou D, Gilling-Smith C. <i>Human Reproduction</i>, 2004</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/18989128/" target="_blank" rel="noopener">How old are your eggs?</a><span>Nikolaou D. <i>Current Opinion in Obstetrics and Gynecology</i>, 2008</span></li></ol></div>
+      <div class="pubs"><h3>Selected publications</h3><p class="small-note">Papers that trace the development of the work on reproductive ageing. They are a historical record, not current clinical advice.</p><ol><li><a href="https://pubmed.ncbi.nlm.nih.gov/11925414/" target="_blank" rel="noopener">Is there a link between an extremely poor response to ovarian hyperstimulation and early ovarian failure?</a><span>Nikolaou D, Lavery S, Turner C, Margara R, Trew G. <i>Human Reproduction</i>, 2002</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12773436/" target="_blank" rel="noopener">Early ovarian ageing: a hypothesis. Detection and clinical relevance</a><span>Nikolaou D, Templeton A. <i>Human Reproduction</i>, 2003</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/15063947/" target="_blank" rel="noopener">Early ovarian ageing</a><span>Nikolaou D, Templeton A. <i>European Journal of Obstetrics &amp; Gynecology and Reproductive Biology</i>, 2004</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/15256506/" target="_blank" rel="noopener">Early ovarian ageing: are women with polycystic ovaries protected?</a><span>Nikolaou D, Gilling-Smith C. <i>Human Reproduction</i>, 2004</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/18989128/" target="_blank" rel="noopener">How old are your eggs?</a><span>Nikolaou D. <i>Current Opinion in Obstetrics and Gynecology</i>, 2008</span></li><li><a href="https://doi.org/10.1111/tog.12558" target="_blank" rel="noopener">Early ovarian ageing</a><span>Maclaran K, Nikolaou D. <i>The Obstetrician &amp; Gynaecologist</i>, 2019</span></li><li><a href="https://doi.org/10.1093/humupd/dmac006" target="_blank" rel="noopener">Number and function of uterine natural killer cells in recurrent miscarriage and implantation failure: a systematic review and meta-analysis</a><span>Von Woon E, et al. <i>Human Reproduction Update</i>, 2022</span></li><li><a href="https://doi.org/10.1111/tog.12972" target="_blank" rel="noopener">New technologies for the management of ovarian ageing</a><span>Von Woon E, Ibeto L, Nikolaou D. <i>The Obstetrician &amp; Gynaecologist</i>, 2025</span></li></ol><p class="small-note">The full list is in the <a class="linkish" href="assets/dimitrios-nikolaou-portfolio.pdf" target="_blank" rel="noopener">academic and professional portfolio</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-contrib">
+    <div class="inner">
+      <p class="kicker">Ideas</p>
+      <h2 id="h-contrib">Intellectual contributions</h2>
+      <p class="intro" style="margin-top:14px;max-width:44rem">A pattern runs through the work: start with an observation, connect ideas from different disciplines, form a question or a model, and see how it can make practice more thoughtful. Published research, hypotheses and developing frameworks are marked as such; the frameworks are not validated clinical interventions.</p>
+      <dl class="topics three"><div><dt><a href="#early-ovarian-ageing">Early Ovarian Ageing</a></dt><dd class="st">Published research, 2002–2004</dd><dd>Research published in 2002, and a hypothesis published with Alan Templeton in 2003, proposed that reproductive ageing may be accelerated in some women before overt ovarian failure. It raised questions about individual reproductive trajectories and the possibility of recognising risk earlier.</dd></div><div><dt>The high-reserve phenotype</dt><dd class="st">Hypothesis, 2004</dd><dd>A complementary hypothesis with Caroline Gilling-Smith explored whether the greater number of follicles in polycystic ovaries might offer relative protection from early depletion. A biological hypothesis, not a prediction of any individual woman’s fertility.</dd></div><div><dt>Reproductive Lifespan Health</dt><dd class="st">Developing approach</dd><dd>Connecting reproductive ageing, fertility awareness, planning, preservation and long-term health, so that care doesn’t begin only once infertility has developed.</dd></div><div><dt>Stepwise Clinical Stewardship</dt><dd class="st">Developing framework</dd><dd>Understanding the whole person, establishing prognosis, designing a proportionate strategy together, supporting treatment and staying engaged as circumstances change.</dd></div><div><dt>Structured Freedom</dt><dd class="st">Educational principle</dd><dd>Developing independent clinical judgement through progressive responsibility, supervision, evidence, ethical standards and reflection.</dd></div><div><dt>Evidence-Based Clinical Algorithms</dt><dd class="st">Clinical method</dd><dd>Linking the collective review of evidence to clinical reasoning, pathway development, teaching and continuous improvement.</dd></div><div><dt>The Fair Chance Index</dt><dd class="st">Under evaluation</dd><dd>A research approach comparing observed cumulative live-birth outcomes with the outcomes predicted at the start. It asks whether performance measures can better reflect the prognosis of the people receiving care.</dd></div><div><dt>Ecological Leadership</dt><dd class="st">Organisational philosophy</dd><dd>Individuals keep their autonomy, share responsibility and support one another’s development. It informs the fern model of Fertility for Life.</dd></div><div><dt>The art of transformation</dt><dd class="st">The connecting principle</dd><dd>Recognising possibilities in people, ideas, materials and institutions, then helping them develop with knowledge, imagination and care.</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-path">
+    <div class="inner">
+      <p class="kicker">The path</p>
+      <h2 id="h-path">From Athens to Fertility for Life</h2>
+      <div class="creds timeline"><div><span class="k">1993</span><span>MD, University of Athens</span></div><div><span class="k">1998–2000</span><span>Clinical Research Fellow in Reproductive Medicine, Hammersmith Hospital and Imperial College, with Professor Lord Winston</span></div><div><span class="k">2000–2003</span><span>Specialist Registrar and Honorary Clinical Lecturer, University of Aberdeen. Early Ovarian Ageing takes shape.</span></div><div><span class="k">2003–2005</span><span>Subspecialty training in Reproductive Medicine and Surgery, Chelsea and Westminster and Lister hospitals</span></div><div><span class="k">2005</span><span>Consultant Obstetrician and Gynaecologist, subspecialist in Reproductive Medicine and Surgery, Chelsea and Westminster Hospital</span></div><div><span class="k">2006</span><span>Director of the Subspecialty Training Programme in Reproductive Medicine</span></div><div><span class="k">2009</span><span><i>Reproductive Ageing</i>, co-edited after the 56th RCOG Study Group</span></div><div><span class="k">2013–2022</span><span>Clinical Lead, Assisted Conception Unit</span></div><div><span class="k">2016</span><span>Fellow of the Royal College of Obstetricians and Gynaecologists (FRCOG)</span></div><div><span class="k">2022</span><span><i>Optimizing the Management of Fertility in Women over 40</i>, Cambridge University Press</span></div><div><span class="k">2026</span><span>Fertility for Life opens</span></div></div>
+      <div class="row-actions"><a class="btn btn-ink" href="assets/dimitrios-nikolaou-portfolio.pdf" target="_blank" rel="noopener">Academic and professional portfolio (PDF)</a></div>
     </div>
   </section>
 
@@ -1296,6 +1411,172 @@ button.way { font: inherit; }
   </section>
   <section class="band gutter" aria-label="Stepwise Clinical Stewardship: an introduction">
     <div class="inner"><article class="article"><p>When someone comes to see a fertility specialist, the first question is not necessarily which treatment they should have. It is: what is their situation, what matters to them, and how can we help them navigate the road ahead?</p><p>I use the term Stepwise Clinical Stewardship to describe a framework for organising that journey. It is a way of thinking about clinical care, not a new treatment or a guarantee of an outcome. The emphasis is on understanding the whole situation, establishing a realistic prognosis, making decisions together, and remaining engaged as circumstances change.</p><p>Fertility difficulties can have several layers. There may be reproductive factors involving one or both partners, other medical conditions, psychological or emotional concerns, practical constraints, financial pressures and questions about timing. These layers often interact. A particular diagnosis may be important without explaining the entire situation. Equally, a test result should not become a substitute for understanding the person.</p><h2>Understand</h2><p>We begin by listening. What has brought the person to us? What has already happened? What are their hopes, priorities and concerns? What do we know, and what questions remain unanswered? Clinical history, appropriate examination and investigations can help us build a picture. Where relevant, the assessment considers both partners and other aspects of health. We should be able to explain why we request any investigation and what its result might change.</p><h2>Plan</h2><p>Understanding a diagnosis is different from understanding a prognosis. Prognosis means our best assessment of what may happen from here, including the uncertainty in that assessment. In fertility care, we want to consider different reasonable options in the context of the person’s goals, clinical circumstances and available resources. Which options might help? What are their burdens, benefits, risks and limitations? Is time particularly important? What would happen if we waited, changed direction, or decided not to pursue an intervention? We can then agree a plan that is both evidence-informed and meaningful to the patient. A plan does not have to mean IVF; it may involve further assessment, treatment of an underlying condition, another appropriate fertility option, or a decision not to intervene at that point.</p><h2>Treat</h2><p>When a treatment is appropriate and the patient chooses it, our responsibility is not simply to prescribe and deliver it. We should ensure that they understand what will happen, how decisions will be made, whom to contact, and which professionals are responsible for their care. We need to re-evaluate the plan if new information becomes available. A structured pathway is helpful precisely because it makes room for clinical judgement and for changes in circumstances. Treatment decisions need to remain individually appropriate, based on current evidence and made with informed consent.</p><h2>Plan B</h2><p>Outcomes are uncertain, even when good care has been provided. Before treatment begins, it can be valuable to discuss what the next decision might be if the original plan does not lead to the desired result. That does not mean giving up hope. It means recognising uncertainty and avoiding an endless sequence of decisions made under pressure. Following an outcome, we can review what we have learned, reassess the prognosis, and decide together whether to continue, change course, pause or stop. The choice should reflect the individual’s circumstances and preferences, not a predetermined number of attempts.</p><h2>Beyond</h2><p>Clinical stewardship does not end simply because a procedure has ended. People may need help understanding results, preparing for a subsequent stage of care, receiving appropriate referral or support, or making sense of a different future. The emotional significance of fertility difficulties deserves recognition regardless of the treatment outcome. For some people the journey leads to parenthood; for others it leads in a different direction. All deserve respectful, compassionate care.</p><p>These five stages are a map, not a rigid sequence. Some people return to an earlier stage; others need urgent assessment or treatment where timing is critical. The purpose of the framework is to support decisions, not to delay them or replace individual medical advice. It complements rather than replaces established clinical guidelines and professional standards.</p><p>Stewardship is the responsibility of accompanying another person through uncertainty with knowledge, honesty and care. The clinician does not own the outcome. The patient remains the person whose life and decisions matter most.</p><p class="aside">For patients: the HFEA’s <a href="https://www.hfea.gov.uk/choose-a-fertility-clinic/preparing-for-your-clinic-appointment/" target="_blank" rel="noopener">Preparing for IVF</a> page offers practical questions to discuss with your fertility clinic, and the NHS website explains <a href="https://www.nhs.uk/conditions/infertility/diagnosis/" target="_blank" rel="noopener">how infertility is diagnosed</a> and <a href="https://www.nhs.uk/conditions/infertility/treatment/" target="_blank" rel="noopener">treated</a>.</p><p class="end"><a class="btn btn-ink" href="#school">Back to The School</a></p></article></div>
+  </section>
+</div>
+
+
+<!-- ============ FUTURE FERTILITY ============ -->
+<div data-view="future-fertility" data-sec="medicine">
+  <section class="d-hero gutter" aria-labelledby="h-future-fertility">
+    <div class="inner">
+      <p class="crumb"><a href="#medicine">Medicine</a> / Future Fertility</p>
+      <h1 id="h-future-fertility">Future Fertility</h1>
+      <p class="lede">Understand, protect and plan your reproductive future.</p>
+      <div class="actions"><button type="button" class="btn btn-seed" data-book>Book a consultation</button></div>
+    </div>
+  </section>
+  <section class="band gutter" aria-labelledby="h-ff-what">
+    <div class="inner">
+      <p class="kicker">What it is</p>
+      <h2 id="h-ff-what">Thinking ahead, on your terms</h2>
+      <div class="prose" style="margin-top:clamp(24px,3vw,36px);max-width:42rem"><p>You may not be trying for a baby now. You may be studying, building a career, in a relationship or thinking about your health and future. You may simply want to understand your reproductive options before making important decisions.</p><p>Future Fertility is our approach to fertility awareness, planning and preservation. It begins with understanding your circumstances and hopes, not with a recommendation for a particular treatment. We help you explore what may affect your reproductive future, what can and cannot be known, and which options may suit you.</p><h3>Who might benefit?</h3></div>
+      <ul class="ticks" style="margin-top:16px;max-width:42rem"><li>People considering egg, embryo or sperm freezing</li><li>Anyone concerned about age-related fertility decline, or a possible risk of early ovarian ageing</li><li>People with endometriosis, or facing pelvic surgery or cancer treatment</li><li>Anyone who would like to talk through future reproductive choices</li></ul>
+      <p class="small-note" style="margin-top:16px;max-width:42rem">Where specialist care is needed, the right referral or treatment arrangements can be discussed.</p>
+    </div>
+  </section>
+
+  <section class="band dark gutter" aria-labelledby="h-ff-path">
+    <div class="inner">
+      <p class="kicker">The pathway</p>
+      <h2 id="h-ff-path">Five steps</h2>
+      <ol class="journey five-on">
+        <li class="lit"><span class="num" aria-hidden="true">1</span><h3>Understand</h3><p>Your reproductive goals, medical and reproductive history, timing and concerns.</p></li>
+        <li class="lit"><span class="num" aria-hidden="true">2</span><h3>Assess</h3><p>Whether any investigations suit your circumstances, and what they might tell us.</p></li>
+        <li class="lit"><span class="num" aria-hidden="true">3</span><h3>Review</h3><p>What the information means, including its uncertainty and the limits of predicting future fertility.</p></li>
+        <li class="lit"><span class="num" aria-hidden="true">4</span><h3>Plan</h3><p>Reasonable options, which may include monitoring, fertility preservation, referral or nothing for now. A strategy built on your priorities.</p></li>
+        <li class="lit"><span class="num" aria-hidden="true">5</span><h3>Accompany</h3><p>A review of the plan when your circumstances, priorities or the available information change.</p></li>
+      </ol>
+      <div class="care-more"><p>No single test can reliably predict your individual reproductive future. Fertility planning is about informed choice, not a guarantee of a future pregnancy. If medical treatment or surgery is imminent, seek timely advice from the clinical team responsible for your care.</p></div>
+    </div>
+  </section>
+
+  <section class="band gutter" aria-labelledby="h-ff-book">
+    <div class="inner">
+      <p class="kicker">Getting started</p>
+      <h2 id="h-ff-book">Start with a first consultation</h2>
+      <p class="intro" style="margin-top:14px;max-width:44rem">A first consultation with Dr Nikolaou, by video or phone, is the place to begin. Curious where this approach comes from? Read about the research behind it.</p>
+      <div class="row-actions"><button type="button" class="btn btn-seed" data-book>Book a consultation</button><a class="btn btn-line" href="#early-ovarian-ageing">Early Ovarian Ageing: the origins</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ EARLY OVARIAN AGEING: THE ORIGINS OF AN IDEA ============ -->
+<div data-view="early-ovarian-ageing" data-sec="school">
+  <section class="d-hero gutter" aria-labelledby="h-early-ovarian-ageing">
+    <div class="inner">
+      <p class="crumb"><a href="#school">The School</a> / Research</p>
+      <h1 id="h-early-ovarian-ageing">Early Ovarian Ageing: the origins of an idea</h1>
+      <p class="lede">From a patient’s question to a new way of thinking about reproductive ageing. A historical record of the research, not individual clinical advice.</p>
+      
+    </div>
+  </section>
+  <section class="band gutter" aria-label="Early Ovarian Ageing: the origins of an idea">
+    <div class="inner"><article class="article"><p>Why do women of the same age sometimes appear to be at very different stages of their reproductive lives? This question has shaped Dr Nikolaou’s research and clinical work since the late 1990s.</p><h2>1998–2000: Hammersmith</h2><p>During a research fellowship at Hammersmith Hospital, a patient’s question prompted an investigation: might an extremely poor response to ovarian stimulation be associated with earlier ovarian failure? A retrospective study with matched controls followed, and was published in 2002.</p><h2>2000–2003: Aberdeen</h2><p>Drawing on ovarian biology, models of follicle depletion, reproductive epidemiology and assisted reproduction, Dr Nikolaou developed the hypothesis of Early Ovarian Ageing, with Alan Templeton as co-author. It proposed that reproductive ageing might become detectably advanced in some women before overt ovarian failure.</p><h2>2003–2004: a developing framework</h2><p>The work explored the possible natural history, risk factors and earlier recognition. A further paper with Caroline Gilling-Smith looked at the opposite end of the spectrum of follicle reserve: whether women with polycystic ovaries might be relatively protected from early depletion.</p><h2>From research to practice</h2><p>The questions grew into a wider interest in reproductive lifespan health, fertility planning and fertility preservation: how can we help people understand their circumstances and make informed choices while options remain?</p><p class="aside">These were scientific hypotheses and research directions, not a validated population screening programme. Ovarian reserve and fertility are related but not the same thing; no single test can reliably predict an individual’s future fertility or age at menopause.</p><h2>Foundational publications</h2><div class="pubs" style="margin-top:0"><ol><li><a href="https://pubmed.ncbi.nlm.nih.gov/11925414/" target="_blank" rel="noopener">Is there a link between an extremely poor response to ovarian hyperstimulation and early ovarian failure?</a><span>Nikolaou D, Lavery S, Turner C, Margara R, Trew G. <i>Human Reproduction</i>, 2002;17:1106–1111</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12773436/" target="_blank" rel="noopener">Early ovarian ageing: a hypothesis. Detection and clinical relevance</a><span>Nikolaou D, Templeton A. <i>Human Reproduction</i>, 2003;18:1137–1139</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/15063947/" target="_blank" rel="noopener">Early ovarian ageing</a><span>Nikolaou D, Templeton A. <i>European Journal of Obstetrics &amp; Gynecology and Reproductive Biology</i>, 2004;113:126–133</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/15256506/" target="_blank" rel="noopener">Early ovarian ageing: are women with polycystic ovaries protected?</a><span>Nikolaou D, Gilling-Smith C. <i>Human Reproduction</i>, 2004;19:2175–2179</span></li><li><a href="https://doi.org/10.1111/tog.12558" target="_blank" rel="noopener">Early ovarian ageing (review)</a><span>Maclaran K, Nikolaou D. <i>The Obstetrician &amp; Gynaecologist</i>, 2019;21:107–116</span></li></ol></div><p class="row-actions"><a class="btn btn-line" href="#question">Read: The Question That Chose Me</a><a class="btn btn-line" href="#city-of-ideas">Read: The City of Ideas</a><a class="btn btn-line" href="#future-fertility">Explore Future Fertility</a></p><p class="end"><a class="btn btn-ink" href="#school">Back to The School</a></p></article></div>
+  </section>
+</div>
+
+<!-- ============ THE QUESTION THAT CHOSE ME ============ -->
+<div data-view="question" data-sec="journal">
+  <section class="d-hero gutter" aria-labelledby="h-question">
+    <div class="inner">
+      <p class="crumb"><a href="#journal">The Journal</a> / Letters from Dimitrios</p>
+      <h1 id="h-question">The Question That Chose Me</h1>
+      <p class="lede">How a patient’s question at Hammersmith became the start of a lifelong investigation into reproductive ageing.</p>
+      <p class="byline">Dimitrios Nikolaou · 31 December 2026</p>
+    </div>
+  </section>
+  <section class="band gutter" aria-label="The Question That Chose Me">
+    <div class="inner"><article class="article"><p>When I arrived at Hammersmith Hospital in 1998, I was determined to build an academic career. I needed publications, I thought. I needed a thesis. I needed to strengthen my curriculum vitae.</p><p>Robert Winston, however, kept encouraging me to do something quite different. Become part of the team. Care about the patients. Find a question that genuinely interests you and follow it.</p><p>At the time, I found this advice frustrating. I wanted a defined research project. He wanted me to discover something that mattered to me.</p><p>Then one day, a relatively young woman undergoing IVF asked me a question. Her ovaries had responded unexpectedly poorly to stimulation. Did this mean she might go through the menopause earlier?</p><p>I tried to reassure her. But after she left, I realised I did not actually know the answer. Would women like her respond better to another treatment cycle? Would they become pregnant? What would happen to them in the years afterwards?</p><p>I went to the library expecting to find an answer. There was remarkably little that addressed the question directly. So I went downstairs to the basement where our old IVF records were kept. I remember searching through cardboard folders with a torch, looking for women whose treatment had been cancelled because of an extremely poor ovarian response.</p><p>With the advice and help of colleagues, I developed a study comparing their subsequent reproductive histories with those of women of similar age whose ovarian response had been normal. A pattern began to emerge: extreme poor response appeared to be associated with earlier ovarian failure. The study was published in 2002.</p><p>But the question was now larger than the study. Could ovarian stimulation be giving us a glimpse of a biological process that had begun years earlier? Could we learn something about reproductive ageing before ovarian failure became apparent?</p><p>Looking back, Robert had not failed to give me a research project. He had taught me something much more valuable: to listen to the people I looked after, to recognise a question worth asking, and to trust my curiosity.</p><p>One patient had asked me a question. I have spent much of my professional life exploring where it might lead.</p><p class="aside">Where it led: <a href="#early-ovarian-ageing">Early Ovarian Ageing: the origins of an idea</a>, with the original papers. Historical research, not individual clinical guidance.</p><p class="end"><a class="btn btn-ink" href="#journal">Back to The Journal</a></p></article></div>
+  </section>
+</div>
+
+<!-- ============ THE CITY OF IDEAS ============ -->
+<div data-view="city-of-ideas" data-sec="journal">
+  <section class="d-hero gutter" aria-labelledby="h-city-of-ideas">
+    <div class="inner">
+      <p class="crumb"><a href="#journal">The Journal</a> / Essay</p>
+      <h1 id="h-city-of-ideas">The City of Ideas</h1>
+      <p class="lede">On scientific imagination, bringing knowledge together, and what discovering a new idea shares with making a sculpture.</p>
+      <p class="byline">Dimitrios Nikolaou · 31 December 2026</p>
+    </div>
+  </section>
+  <section class="band gutter" aria-label="The City of Ideas">
+    <div class="inner"><article class="article"><p>Early Ovarian Ageing was born in Aberdeen. Its beginnings, however, were at Hammersmith, where a clinical observation had led me to ask whether an unusually poor ovarian response might reveal something about a woman’s longer reproductive trajectory.</p><p>I began reading across disciplines. Gougeon’s work introduced me to the extraordinary life of the follicle. Gosden explored the biology of ovarian reserve. Faddy and others attempted to describe its depletion mathematically. Te Velde approached reproductive ageing from the other direction, studying the timing of events in women’s reproductive lives.</p><p>What fascinated me was the relationship between these apparently separate worlds. Assisted reproduction had inadvertently opened a window into ovarian biology in living women. Could this window help us understand why reproductive ageing happens at different rates in different women?</p><p>I drew a research map: follicular biology, genetics, epidemiology, ovarian reserve, ovarian response, reproductive outcomes, general health, earlier recognition and prevention. It was not simply a list of possible research topics. I was trying to understand the connections between them.</p><p>The evidence came from many people. The creative act was to bring their findings into a new relationship. I had not discovered the mathematics, the follicular physiology or the epidemiology. I had begun to see how they might fit together.</p><p>I called the hypothesis Early Ovarian Ageing. As evidence accumulated, I also revisited parts of it, particularly the relationship between depletion of the ovarian reserve and ageing of the oocyte itself. These were interacting processes, but not necessarily parallel ones. A theory must remain open to correction.</p><p>For more than two years, the ideas occupied much of my thinking. One paper led to another; some connections failed, while others held. I felt as though I had discovered a new city, a place I could see clearly but could not easily describe to anybody else.</p><p>Eventually the work found its way into publications and clinical practice. Its larger question became fertility planning: could we help people understand their reproductive potential and make choices at a time when those choices still existed?</p><p>I now recognise that what excited me in Aberdeen is the same thing that excites me when I create a sculpture. Materials that previously existed separately can be brought into a new relationship. Something becomes visible that was not visible before.</p><p>That is one of the reasons Fertility for Life exists: to create a place where people from different disciplines can encounter one another’s ideas, discover connections and build something together.</p><p class="aside">The research itself: <a href="#early-ovarian-ageing">Early Ovarian Ageing: the origins of an idea</a>. The wider invitation: <a href="#movement">the Movement</a>.</p><p class="end"><a class="btn btn-ink" href="#journal">Back to The Journal</a></p></article></div>
+  </section>
+</div>
+
+<!-- ============ THE SOUL NEEDS A CARESS ============ -->
+<div data-view="soul-caress" data-sec="journal">
+  <section class="d-hero gutter" aria-labelledby="h-soul-caress">
+    <div class="inner">
+      <p class="crumb"><a href="#journal">The Journal</a> / Medicine</p>
+      <h1 id="h-soul-caress">The Soul Needs a Caress</h1>
+      <p class="lede">Why clinical honesty and human tenderness belong together.</p>
+      <p class="byline">Dimitrios Nikolaou · 31 December 2026</p>
+    </div>
+  </section>
+  <section class="band gutter" aria-label="The Soul Needs a Caress">
+    <div class="inner"><article class="article"><p>There is a beautiful expression in Greek:</p><blockquote><p lang="el">Η ψυχή θέλει χάδι.</p><p>The soul needs a caress.</p></blockquote><p>I have come to think of it as an expression of something fundamental in medicine.</p><p>People do not arrive in our consulting rooms as collections of reproductive organs, hormone concentrations and laboratory results. They arrive with hopes, fears, relationships, disappointments and expectations. Sometimes they carry years of uncertainty. Sometimes they are confronting, for the first time, the possibility that life may take a different direction from the one they imagined.</p><p>Our responsibility is to understand the biological problem, establish the prognosis and offer appropriate care. But that is not the entirety of our responsibility. We must also care for the person experiencing the problem.</p><p>Tenderness does not mean telling someone what they wish to hear. A difficult truth can be communicated gently, and we can remain present afterwards. A poor prognosis does not diminish someone’s need for attention or dignity.</p><p>Sometimes we cannot change an outcome. Sometimes there is no further treatment we can reasonably recommend. Even then, there remains something we can offer: the experience of being understood, respected and accompanied through a difficult decision.</p><p>Tenderness without truth is false reassurance. Truth without tenderness can become cruelty. Good medicine requires both.</p><p>Treatment may end, but care should not.</p><p class="end"><a class="btn btn-ink" href="#journal">Back to The Journal</a></p></article></div>
+  </section>
+</div>
+
+<!-- ============ BEAUTY IS A COMPASS ============ -->
+<div data-view="beauty-compass" data-sec="journal">
+  <section class="d-hero gutter" aria-labelledby="h-beauty-compass">
+    <div class="inner">
+      <p class="crumb"><a href="#journal">The Journal</a> / Philosophy and life</p>
+      <h1 id="h-beauty-compass">Beauty Is a Compass</h1>
+      <p class="lede">Beauty is not confined to art or appearance. It can be found in an idea, a relationship, an act of care and the way we build the world around us.</p>
+      <p class="byline">Dimitrios Nikolaou · 31 December 2026</p>
+    </div>
+  </section>
+  <section class="band gutter" aria-label="Beauty Is a Compass">
+    <div class="inner"><article class="article"><p>Why don’t we see beauty anymore?</p><p>I am not speaking of the beauty of faces, buildings or objects alone. I mean the beauty of an idea, of truth, of craftsmanship, of a relationship. The beauty of doing something well, quietly, for its own sake. The beauty of a teacher who helps another person develop, of a doctor who listens attentively, of someone who transforms an ordinary material into something that makes us see the world differently.</p><p>To see these things requires attention. It requires that we stop for a moment and look beyond what can be measured, counted or displayed. Measurements are valuable; they help us understand reality. Yet they do not capture everything that matters. The number of people we teach does not necessarily tell us what they become. The number of treatments we provide does not tell us everything about the care a person receives.</p><p>I often think of a beautiful mosaic hidden beneath an ordinary carpet. The mosaic is there, but we no longer see it. Perhaps we are too busy, too distracted or too preoccupied with the immediate demands of our lives. And gradually, because we no longer see it, we may forget that it exists.</p><p>The capacity to perceive beauty is not something reserved for artists. There can be beauty in a clinical decision, in an elegant scientific hypothesis, in a well-designed organisation or in a quiet act of kindness. Each invites us to recognise a relationship between parts, a sense of coherence, a form of integrity.</p><p>For me, beauty is intimately connected with the art of transformation. To recognise the potential of an object, a person, an idea or an institution is already a creative act. To help that potential develop is another.</p><p>That is one of the reasons I have wanted to bring together medicine, education, philosophy and art within Fertility for Life. These are different ways of looking at the world, but they can illuminate one another. What might a doctor learn from an artist about the act of looking? What might an artist learn from a biologist about interconnectedness? What might all of us learn from someone whose experience has led them to see something we have overlooked?</p><p>Beauty, in the end, is not a decoration. It is a compass. It reminds us to pay attention to what matters, and invites us to create something worth leaving behind.</p><p class="end"><a class="btn btn-ink" href="#journal">Back to The Journal</a></p></article></div>
+  </section>
+</div>
+
+<!-- ============ HOW DO WE CREATE AN INDEPENDENT DOCTOR? ============ -->
+<div data-view="independent-doctor" data-sec="journal">
+  <section class="d-hero gutter" aria-labelledby="h-independent-doctor">
+    <div class="inner">
+      <p class="crumb"><a href="#journal">The Journal</a> / Education</p>
+      <h1 id="h-independent-doctor">How Do We Create an Independent Doctor?</h1>
+      <p class="lede">Clinical education is the art of developing judgement, not merely passing on information or teaching procedures.</p>
+      <p class="byline">Dimitrios Nikolaou · 31 December 2026</p>
+    </div>
+  </section>
+  <section class="band gutter" aria-label="How Do We Create an Independent Doctor?">
+    <div class="inner"><article class="article"><p>What is the purpose of training a doctor? Is it to teach a collection of procedures, ensure that a curriculum is completed, or help another human being develop the ability to practise independently?</p><p>For many years I have been involved in the training of specialists in reproductive medicine. One of the most rewarding experiences of my professional life has been to see a trainee become confident enough to challenge an idea, take responsibility for a difficult decision and eventually develop a way of practising that may be better than my own.</p><p>I think of this process as structured freedom. Freedom without structure can be unsafe, especially in medicine. But structure without freedom may produce someone who knows how to follow instructions and struggles when the situation does not fit them. The teacher’s responsibility is to create a framework within which the learner can progressively exercise greater judgement.</p><p>A clinical consultation offers a good example. It is not enough to recognise a diagnosis and remember the treatment associated with it. We need to understand the particular patient, identify the relevant problems, consider their prognosis, discuss available options and agree a strategy that is reasonable for that person. We also need the humility to acknowledge when we do not know and the confidence to seek help.</p><p>In a well-designed learning environment, the trainee moves gradually from observing these decisions to explaining their reasoning, making decisions under supervision and ultimately carrying responsibility for them. Case discussions, multidisciplinary meetings, post-clinic reflection and evidence review should not be separate from service delivery. They can be part of the way a service learns every day.</p><p>The same idea applies to the organisation in which we work. If knowledge and authority are concentrated in one individual, everyone else may become dependent on that individual. If we create systems that support learning and shared responsibility, colleagues can contribute to the development of those systems and eventually carry them further.</p><p>A teacher should not regard the independence of a student as a loss of influence. It is one of the most important outcomes of teaching. I do not wish the people I train to become copies of me. I want them to become capable of creating something of their own.</p><p>That is also the spirit in which I would like the Fertility for Life School to develop: as a place where knowledge is shared, questions are welcomed, differences are respected and the next generation is enabled to take the work further.</p><p class="aside">More on how the School teaches: <a href="#school">The School</a>.</p><p class="end"><a class="btn btn-ink" href="#journal">Back to The Journal</a></p></article></div>
+  </section>
+</div>
+
+<!-- ============ WHY GOOD MEDICINE REQUIRES GOOD SYSTEMS ============ -->
+<div data-view="good-systems" data-sec="journal">
+  <section class="d-hero gutter" aria-labelledby="h-good-systems">
+    <div class="inner">
+      <p class="crumb"><a href="#journal">The Journal</a> / Medicine and society</p>
+      <h1 id="h-good-systems">Why Good Medicine Requires Good Systems</h1>
+      <p class="lede">Why clinical excellence depends on the relationships, structures and culture around each practitioner.</p>
+      <p class="byline">Dimitrios Nikolaou · 31 December 2026</p>
+    </div>
+  </section>
+  <section class="band gutter" aria-label="Why Good Medicine Requires Good Systems">
+    <div class="inner"><article class="article"><p>When we speak about excellent medicine, we often think of an excellent doctor. We imagine someone with knowledge, experience and the ability to make good decisions. Those qualities matter enormously. Yet a doctor practises within a system, and even the most capable clinician cannot provide everything that a patient needs alone.</p><p>I became interested in this question early in my consultant career, when I helped establish a quality management system for a fertility service. A quality manual, clinical pathways, audit, governance and training can sound like administrative matters. But each is ultimately concerned with what happens to a patient and whether we can rely on the care they receive.</p><p>For example, a patient may encounter a doctor, a nurse, an embryologist and a coordinator during one treatment journey. The individual contributions may all be excellent. But if the connections between them are weak, information can be lost, responsibilities can become unclear, and the patient may be left to coordinate their own care. The quality of the whole depends not only on the quality of each person but also on the quality of the relationships between them.</p><p>This is why I have worked on multidisciplinary review, coordinated care, structured clinical pathways and learning systems. The intention is not to impose an identical approach on every patient. It is to create a reliable setting within which individual clinical judgement can be exercised safely and thoughtfully.</p><p>The way we assess quality also matters. Fertility outcomes depend in part on the starting circumstances of the people we care for. I have been exploring a concept called the Fair Chance Index, which compares observed cumulative outcomes with a prognosis-based expectation. It is a research approach under evaluation, intended to stimulate discussion about whether our measures recognise care offered to people with different prognoses. It is not an established performance measure.</p><p>I believe that a good system should enable professionals to do good work, learn from one another and find satisfaction in their contribution. Their development and the experience of the patient are not separate concerns. They are interdependent.</p><p>This is the idea behind the fern model of Fertility for Life. We envisage small teams, each with its own identity and responsibility, connected through common principles, learning and mutual support. Creating such a system requires attention to the relationships between people as much as to the individuals themselves.</p><p>The ultimate aim is to create something that continues to work, learn and improve even when its founder is no longer there.</p><p class="aside">For doctors: <a href="#doctors">how the network works</a>.</p><p class="end"><a class="btn btn-ink" href="#journal">Back to The Journal</a></p></article></div>
+  </section>
+</div>
+
+<!-- ============ THE BOY WHO LOVED BUILDING THINGS ============ -->
+<div data-view="building-things" data-sec="journal">
+  <section class="d-hero gutter" aria-labelledby="h-building-things">
+    <div class="inner">
+      <p class="crumb"><a href="#journal">The Journal</a> / Letters from Dimitrios</p>
+      <h1 id="h-building-things">The Boy Who Loved Building Things</h1>
+      <p class="lede">A lifelong fascination with geometry, building, art and the connections between ideas.</p>
+      <p class="byline">Dimitrios Nikolaou · 31 December 2026</p>
+    </div>
+  </section>
+  <section class="band gutter" aria-label="The Boy Who Loved Building Things">
+    <div class="inner"><article class="article"><figure class="photo-fig" style="margin:0 0 8px"><div class="photo"><img src="assets/atelier-rig.jpg" alt="The oil-rig sculpture by Dimitrios Nikolaou: black metal rods, pipes and netting on red legs, lit red from within." loading="lazy"></div><figcaption>The Fragility of Interconnected Things, 2013. Dimitrios Nikolaou.</figcaption></figure><p>When I think back to childhood, some of my happiest memories are of building things. We made little dwellings from cardboard, bits of wood and whatever else we could find. I loved imagining these spaces, constructing them and finding ways to make them into somewhere we wanted to be.</p><p>At school I was fascinated by mathematics, particularly geometry. I had a teacher who would sometimes stay long after our lesson had finished, simply because we both enjoyed discussing mathematical ideas.</p><p>My family encouraged me to become a doctor. I entered medicine grateful for the opportunities it offered. But I never lost that earlier fascination with relationships, structures and the pleasure of creating something out of apparently unrelated elements.</p><p>I found it again in scientific research. What most interested me was not simply what a piece of evidence showed, but what it meant in relation to other evidence. What new understanding might emerge when the pieces were brought together?</p><p>I found it in teaching, too. Helping a younger doctor begin to think independently, develop judgement and discover a question of their own can be an extraordinarily creative act.</p><p>And I continue to find it in the things I make at home. A piece of metal, an old object or a discarded fragment can acquire another meaning when it is placed in a different relationship to the things around it. Something ordinary can become beautiful or provocative.</p><p>The materials have changed over the years. Sometimes they have been pieces of wood and metal, sometimes scientific observations, sometimes clinical services and educational programmes. But the pleasure has remained the same: discovering relationships, recognising possibilities and creating something that did not previously exist.</p><p>Perhaps I never entirely stopped being that boy who loved building things.</p><p>Fertility for Life is another place in which to build. I hope it becomes a place where many other people can build things of their own.</p><p class="aside">See the work: <a href="#atelier">The Atelier</a>.</p><p class="end"><a class="btn btn-ink" href="#journal">Back to The Journal</a></p></article></div>
   </section>
 </div>
 
@@ -1390,7 +1671,7 @@ button.way { font: inherit; }
         </div>
         <div class="s2">
           <h3>Coffee hours</h3>
-          <p>A patient support group with Dr Nikolaou and other patients, about the emotional side of treatment.</p>
+          <p>An informal online conversation with Dr Nikolaou and other patients about the human side of fertility care. Share if you wish, or simply listen. It isn’t a medical consultation: keep personal treatment questions for your appointments.</p>
           <button type="button" class="btn btn-ink" data-book="coffee">Join a coffee hour</button>
         </div>
       </div>
@@ -1407,7 +1688,7 @@ button.way { font: inherit; }
         <div><span class="k">Qualifications</span><span>MD, FRCOG</span></div>
         <div><span class="k">NHS</span><span>Consultant Gynaecologist, Subspecialist in Reproductive Medicine and Surgery, Chelsea and Westminster Hospital</span></div>
         <div><span class="k">Teaching</span><span>Honorary Senior Lecturer, Imperial College London. Director of Subspecialty Training in Reproductive Medicine.</span></div>
-        <div><span class="k">Research</span><span>Early ovarian ageing and reproductive ageing. Co-editor of two Cambridge University Press books.</span></div>
+        <div><span class="k">Research</span><span>Early ovarian ageing and reproductive ageing. Co-editor of two books on reproductive ageing. <a href="#early-ovarian-ageing">The origins of the work</a></span></div>
         <div><span class="k">Registration</span><span>GMC 4073752, Specialist Register in Obstetrics and Gynaecology. <a href="https://www.gmc-uk.org/registrants/4073752" target="_blank" rel="noopener">Check the register</a></span></div>
       </div>
     </div>
@@ -1465,6 +1746,14 @@ button.way { font: inherit; }
     </div>
   </section>
 
+  <section class="band gutter" aria-labelledby="h-culture">
+    <div class="inner">
+      <p class="kicker">The culture</p>
+      <h2 id="h-culture">A culture of collaboration</h2>
+      <div class="prose" style="margin-top:clamp(24px,3vw,36px);max-width:42rem"><p>The fern model is an attempt to move beyond professionals merely working alongside one another. We want a network in which small teams keep their individuality and clinical responsibility, while gaining strength from shared knowledge, education, mutual support and transparent arrangements. The aim is a culture in which one person’s success widens the possibilities open to others.</p><p>This is a developing model. Clinical cells will need clear responsibilities, the right professional and regulatory arrangements, and strong governance. We invite interested professionals to explore it before making any commitment.</p></div>
+    </div>
+  </section>
+
   <section class="band gutter" aria-labelledby="h-fern">
     <div class="inner">
       <p class="kicker">How the network grows</p>
@@ -1482,7 +1771,7 @@ button.way { font: inherit; }
       <p class="kicker">Joining</p>
       <h2 id="h-d-join">Three steps</h2>
       <div class="how">
-        <div class="act"><h3>Express interest</h3><p>Start with an informal doctors’ coffee hour with Dr Nikolaou. Ask anything.</p><button type="button" class="btn btn-seed" data-book="coffee-doctors">Join a coffee hour</button></div>
+        <div class="act"><h3>Express interest</h3><p>Start with an informal doctors’ coffee hour with Dr Nikolaou: clinical reasoning, education, professional development and the future of collaborative care. Ask anything; there’s no commitment to join.</p><button type="button" class="btn btn-seed" data-book="coffee-doctors">Join a coffee hour</button></div>
         <div><h3>Talk it through</h3><p>Your work, what you want from practice, and whether the network fits.</p></div>
         <div><h3>Open your practice</h3><p>Your page, your booking and the network's support, from the first patient.</p></div>
       </div>
