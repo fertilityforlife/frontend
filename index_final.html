@@ -168,9 +168,9 @@ a { color: inherit; }
 .js .net.in .net-map .wire { stroke-dashoffset: 0; }
 .js .net-map .spark { opacity: 0; transition: opacity .6s 1.8s; }
 .js .net.in .net-map .spark { opacity: 1; }
-.unit-card { margin-top: clamp(40px, 6vw, 56px); display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: center; max-width: 720px; padding: 18px; padding-right: 32px; border-radius: 24px; background: var(--ink); color: var(--marble); text-decoration: none; transition: transform .3s; }
+.unit-card { margin-top: clamp(40px, 6vw, 56px); display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 28px; align-items: center; max-width: 720px; padding: 18px; padding-right: 32px; border-radius: 24px; background: var(--ink); color: var(--marble); text-decoration: none; transition: transform .3s; }
 .unit-card:hover { transform: translateY(-3px); }
-.unit-card img { width: 100%; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 70% 0; border-radius: 120px 120px 12px 12px; }
+.unit-card img { width: 100%; max-width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 62% 18%; border-radius: 50%; }
 .unit-card div { display: grid; gap: 8px; }
 .unit-card .tag { font-size: 0.85rem; color: #ecc9c5; }
 .unit-card h3 { font-size: 1.9rem; line-height: 1.1; }
@@ -180,15 +180,37 @@ a { color: inherit; }
 .sub-kicker + .unit-card { margin-top: 16px; }
 
 /* writing: on the seed-pink ground, the two books stand open toward you */
-.shelf { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 64px); }
-.book { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: clamp(20px, 3vw, 32px); align-items: center; perspective: 1000px; }
+.shelf { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 6vw, 72px); }
+.book { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 44rem); gap: clamp(28px, 5vw, 64px); align-items: start; perspective: 1000px; }
 .spine { aspect-ratio: 2 / 3; max-width: 100%; border-radius: 3px 8px 8px 3px; padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between; font-family: var(--display); font-size: 1.12rem; line-height: 1.15; transform: rotateY(22deg); transform-origin: left center; box-shadow: inset 7px 0 0 rgba(0,0,0,0.16), 22px 26px 40px -14px rgba(21,33,58,0.5); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
 .book:hover .spine { transform: rotateY(4deg) translateY(-6px); }
 .spine small { font-family: var(--body); font-size: 0.72rem; opacity: 0.8; }
+.books { margin-top: clamp(36px, 5vw, 56px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 32px); align-items: stretch; }
+.pub { background: var(--paper); border-radius: 24px; padding: clamp(28px, 3.4vw, 44px); display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 28px; align-items: start; }
+.cover { width: 104px; aspect-ratio: 2 / 3; border-radius: 3px 7px 7px 3px; padding: 11px 10px; font-family: var(--display); font-size: 0.78rem; line-height: 1.15; box-shadow: inset 5px 0 0 rgba(0,0,0,.18), 0 10px 22px -10px rgba(21,33,58,.45); }
+.pub-text { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+.pub-meta { font-size: 0.86rem; color: var(--stone); letter-spacing: .01em; }
+.pub h3 { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.18; }
+.pub-text > p:not(.pub-meta) { color: var(--stone); font-size: 1rem; line-height: 1.6; }
+.pub .by { font-size: 0.86rem; }
+.pub-actions { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.pub-actions button { font: inherit; font-size: 0.92rem; font-weight: 500; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.pub-actions button::after { content: "+"; font-size: 1.1rem; line-height: 1; color: var(--pomegranate); }
+.pub-actions button:hover { color: var(--pomegranate); }
+.pub-actions a { font-size: 0.92rem; font-weight: 500; color: var(--ink); text-underline-offset: 3px; }
+.bi-head { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 8px; }
+.bi-head .cover { width: 84px; font-size: 0.66rem; padding: 9px 8px; }
+.bi-head h2 { font-size: clamp(1.45rem, 3.4vw, 1.9rem); margin-top: 6px; }
+#bi .bk-body p { color: var(--stone); line-height: 1.65; margin-top: 14px; }
+#bi .bk-body p.by { font-size: 0.9rem; }
+#bi .bi-head p.pub-meta { margin-top: 0; }
+#bi .bk-body .bi-link { display: inline-block; margin-top: 18px; font-weight: 500; color: var(--ink); text-underline-offset: 3px; }
+@media (max-width: 1000px) { .books { grid-template-columns: minmax(0, 1fr); max-width: 44rem; } }
+@media (max-width: 560px) { .pub { grid-template-columns: minmax(0, 1fr); } .pub > .cover { width: 84px; margin-bottom: 18px; } }
 .b1 { background: #15213a; color: #eef0ea; }
 .b2 { background: #5c6a45; color: #f3f2ea; }
-.book h3 { font-size: 1.4rem; line-height: 1.15; }
-.book p { font-size: 0.96rem; color: var(--stone); margin-top: 8px; }
+.book h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.15; }
+.book p { font-size: 1.02rem; line-height: 1.65; color: var(--stone); margin-top: 12px; }
 .book .by { font-size: 0.86rem; }
 .js .spine { opacity: 0; transform: rotateY(70deg); transition: transform 1.2s cubic-bezier(.2,.7,.2,1), opacity .6s; }
 .js .shelf.in .spine { opacity: 1; transform: rotateY(22deg); }
@@ -202,8 +224,8 @@ a { color: inherit; }
 .u-hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.04; margin-top: 18px; }
 .u-hero .lede { margin-top: 22px; font-size: 1.12rem; color: var(--night-muted); max-width: 32rem; }
 .u-hero .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: clamp(56px, 8vw, 104px); }
-.portrait { align-self: end; position: relative; }
-.portrait img { display: block; width: 100%; max-width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 70% 0; border-radius: 200px 200px 0 0; filter: saturate(0.85); }
+.portrait { align-self: center; position: relative; width: 100%; max-width: 380px; justify-self: center; padding-bottom: clamp(56px, 8vw, 104px); }
+.portrait img { display: block; width: 100%; max-width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 60% 4%; border-radius: 50%; filter: saturate(0.85); }
 .focus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 40px; }
 .focus div { display: grid; gap: 6px; padding-block: 22px; border-top: 1px solid var(--rule); }
 .focus h3 { font-size: 1.5rem; }
@@ -316,7 +338,7 @@ a { color: inherit; }
 .bk-top { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--rule); }
 .bk-top .who { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--stone); min-width: 0; }
 .bk-top .who img[hidden] { display: none; }
-.bk-top .who img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 70% 0; flex: none; }
+.bk-top .who img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 62% 18%; flex: none; }
 .bk-top .who span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bk-icon { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); display: grid; place-items: center; cursor: pointer; font: inherit; }
 .bk-icon:hover { border-color: var(--stone); }
@@ -400,7 +422,8 @@ footer p + p { margin-top: 10px; }
   .net-map { max-width: 440px; margin-top: 8px; }
   .net-map text { font-size: 19px; } .net-map .cap { font-size: 15px; } .net-map .core-label { font-size: 15px; }
   .net-copy .btn { width: 100%; }
-  .book { grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); }
+  .book { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .book .spine { width: 8.5rem; }
   .spine { font-size: 0.92rem; padding: 12px 11px; }
   .journey { grid-template-columns: minmax(0, 1fr); padding: 0 0 0 40px; gap: 32px; }
   .journey::before, .journey::after { top: 0; bottom: 0; left: 6px; right: auto; width: 2px; height: auto; }
@@ -409,9 +432,14 @@ footer p + p { margin-top: 10px; }
   .journey li::before { top: 12px; left: -40px; }
   .journey .num { grid-row: span 2; font-size: 3rem; margin: 0; }
   .journey h3 { align-self: end; }
-  .unit-card { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding-right: 20px; align-items: start; }
-  .unit-card h3 { font-size: 1.5rem; }
-  .portrait { max-width: 320px; width: 100%; justify-self: center; margin-inline: auto; }
+  .unit-card { grid-template-columns: 72px minmax(0, 1fr); column-gap: 16px; row-gap: 6px; padding: 20px; align-items: center; }
+  .unit-card div { display: contents; }
+  .unit-card img { grid-row: 1 / span 2; }
+  .unit-card .tag { align-self: end; }
+  .unit-card h3 { font-size: 1.45rem; align-self: start; }
+  .unit-card p, .unit-card .go { grid-column: 1 / -1; }
+  .unit-card p { margin-top: 10px; }
+  .portrait { max-width: 240px; width: 100%; justify-self: center; margin-inline: auto; padding-bottom: 48px; }
   .u-hero .actions { padding-bottom: 8px; }
   .creds div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .unit { min-height: 0; }
@@ -895,18 +923,32 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
   <section class="band pink gutter" id="writing" aria-labelledby="h-writing">
     <div class="inner">
       <div class="sec-head">
-        <p class="kicker">Books</p>
+        <p class="kicker">In print</p>
         <h2 id="h-writing">Books and publications</h2>
       </div>
-      <div class="shelf reveal">
-        <div class="book">
-          <div class="spine b1">Optimizing the Management of Fertility in Women over 40<small>Cambridge University Press, 2022</small></div>
-          <div><h3>Optimizing the Management of Fertility in Women over 40</h3><p>An international group of experts describes the evidence available at the time of publication, and their experience of caring for women aged 40 and over who are trying to conceive. The book covers demographic trends, reproductive biology, optimal patient management and support systems through patient experience architecture. It also examines nutrition and preconception counselling, assisted reproduction protocols and strategies, and egg donation using fresh and frozen oocytes.</p><p>Further chapters address pregnancy, neonatal and long-term outcomes for children, and the ethics of reproduction and fertility treatment after 40. The volume considers emerging reproductive technologies and rethinks family planning for the twenty-first century as fertility planning, including ovarian reserve assessment.</p><p class="by">Edited by Dimitrios S. Nikolaou and David B. Seifer. Cambridge University Press, 2022. <a href="https://doi.org/10.1017/9781009025270" target="_blank" rel="noopener">Cambridge University Press</a></p></div>
-        </div>
-        <div class="book">
-          <div class="spine b2">Reproductive Ageing<small>RCOG Press, 2009</small></div>
-          <div><h3>Reproductive Ageing</h3><p>This volume grew out of the 56th RCOG Study Group on Reproductive Ageing, initiated and co-convened by Dr Nikolaou. It brings together perspectives on the biology and clinical consequences of reproductive ageing, individual variation, and the implications for reproductive decisions. Read it alongside the later volume on women over 40 to see the progression from scientific enquiry to clinical care and fertility planning.</p><p class="by">Edited by Susan Bewley, William Ledger and Dimitrios Nikolaou. RCOG Press, 2009. <a href="https://doi.org/10.1017/CBO9781107784734" target="_blank" rel="noopener">Read on Cambridge Core</a></p></div>
-        </div>
+      <div class="books">
+        <article class="pub">
+          <div class="cover b1">Optimizing the Management of Fertility in Women over 40</div>
+          <div class="pub-text">
+            <p class="pub-meta">Cambridge University Press · 2022</p>
+            <h3>Optimizing the Management of Fertility in Women over 40</h3>
+            <p>An international group of experts describes the evidence available at the time of publication, and their experience of caring for women aged 40 and over who are trying to conceive.</p>
+            <p class="by">Edited by Dimitrios S. Nikolaou and David B. Seifer</p>
+            <div class="pub-actions"><button type="button" data-bookinfo="0">More about this book</button><a href="https://doi.org/10.1017/9781009025270" target="_blank" rel="noopener">View at Cambridge University Press</a></div>
+          </div>
+          <template class="pub-more"><p>The book covers demographic trends, reproductive biology, optimal patient management and support systems through patient experience architecture. It also examines nutrition and preconception counselling, assisted reproduction protocols and strategies, and egg donation using fresh and frozen oocytes.</p><p>Further chapters address pregnancy, neonatal and long-term outcomes for children, and the ethics of reproduction and fertility treatment after 40. The volume considers emerging reproductive technologies and rethinks family planning for the twenty-first century as fertility planning, including ovarian reserve assessment.</p></template>
+        </article>
+        <article class="pub">
+          <div class="cover b2">Reproductive Ageing</div>
+          <div class="pub-text">
+            <p class="pub-meta">RCOG Press · 2009</p>
+            <h3>Reproductive Ageing</h3>
+            <p>This volume grew out of the 56th RCOG Study Group on Reproductive Ageing, initiated and co-convened by Dr Nikolaou. It brings together perspectives on the biology and clinical consequences of reproductive ageing, individual variation, and the implications for reproductive decisions.</p>
+            <p class="by">Edited by Susan Bewley, William Ledger and Dimitrios Nikolaou</p>
+            <div class="pub-actions"><button type="button" data-bookinfo="1">More about this book</button><a href="https://doi.org/10.1017/CBO9781107784734" target="_blank" rel="noopener">Read on Cambridge Core</a></div>
+          </div>
+          <template class="pub-more"><p>Read it alongside the later volume on women over 40 to see the progression from scientific enquiry to clinical care and fertility planning.</p></template>
+        </article>
       </div>
     </div>
   </section>
@@ -1703,6 +1745,13 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
   <div class="bk-foot"><span>Need help? Email <span class="addr">secretary@fertilityforlife.com</span> and we'll help you find the right appointment.</span><button type="button" data-copy="secretary@fertilityforlife.com">Copy</button></div>
 </dialog>
 
+<dialog class="bk" id="bi" aria-labelledby="bi-h">
+  <div class="bk-top">
+    <div class="who"><span>About the book</span></div>
+    <button type="button" class="bk-icon bk-close" id="bi-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="bk-body" id="bi-body"></div>
+</dialog>
 <dialog class="bk" id="cj" aria-labelledby="cj-h0">
   <div class="bk-top">
     <button type="button" class="bk-icon" id="cj-back" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1842,6 +1891,30 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
     document.getElementById('c-more-label').textContent = WAYS[w][0];
     document.getElementById('c-more').placeholder = WAYS[w][1];
   }
+  /* Book details window */
+  const bi = document.getElementById('bi'), biBody = document.getElementById('bi-body');
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-bookinfo]');
+    if (!t) return;
+    const card = t.closest('.pub'), q = sel => card.querySelector(sel);
+    const cover = q('.cover').cloneNode(true), link = q('.pub-actions a').cloneNode(true);
+    link.className = 'bi-link';
+    biBody.innerHTML = '';
+    const head = document.createElement('div'); head.className = 'bi-head';
+    head.innerHTML = '<div></div><div><p class="pub-meta"></p><h2 id="bi-h" tabindex="-1"></h2></div>';
+    head.firstChild.replaceWith(cover);
+    head.querySelector('.pub-meta').textContent = q('.pub-meta').textContent;
+    head.querySelector('h2').textContent = q('h3').textContent;
+    biBody.append(head);
+    const lead = document.createElement('p'); lead.textContent = q('.pub-text > p:not(.pub-meta):not(.by)').textContent; biBody.append(lead);
+    biBody.append(q('template.pub-more').content.cloneNode(true));
+    const by = document.createElement('p'); by.className = 'by'; by.textContent = q('.by').textContent; biBody.append(by);
+    biBody.append(link);
+    bi.showModal(); biBody.scrollTop = 0; document.getElementById('bi-h').focus();
+  });
+  document.getElementById('bi-close').addEventListener('click', () => bi.close());
+  bi.addEventListener('click', e => { if (e.target === bi) bi.close(); });
+
   function openCircle(w) {
     closeMenu();
     if (cjAt === 3) cjAt = 0;
