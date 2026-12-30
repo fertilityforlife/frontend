@@ -590,6 +590,9 @@ button.way { font: inherit; }
 .fields small { font-weight: 300; color: var(--stone); }
 .fields label > input:not([type=checkbox]), .fields label > textarea { flex: 1 1 100%; font: inherit; font-size: 16px; font-weight: 300; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 14px; }
 .fields label > input:focus-visible, .fields label > textarea:focus-visible { outline: 2px solid var(--pomegranate); outline-offset: 1px; }
+.fields label > select { flex: 1 1 100%; font: inherit; font-size: 16px; font-weight: 300; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 14px; }
+.fields label > select:focus-visible { outline: 2px solid var(--pomegranate); outline-offset: 1px; }
+.fields label[hidden] { display: none; }
 .fields .chk { flex-wrap: nowrap; align-items: center; gap: 12px; font-weight: 300; min-height: 36px; }
 .fields .chk input { width: 20px; height: 20px; accent-color: var(--pomegranate); flex: none; }
 .fields .chk a { color: var(--pomegranate); }
@@ -1323,7 +1326,7 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
         <p class="h1-sub">A life of transformation</p>
         <p class="lede">Physician. Philosopher. Artist. Author. Educator. Founder of Fertility for Life.</p>
         <div class="actions">
-          <button type="button" class="btn btn-seed" data-book="talk">Talk about a collaboration</button>
+          <button type="button" class="btn btn-seed" data-enquiry="talk">Talk about a collaboration</button>
           <a class="btn btn-line" href="#nikolaou">Clinical practice</a>
         </div>
       </div>
@@ -1657,7 +1660,7 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
       <h1 id="h-d">Join the network</h1>
       <p class="lede">Fertility for Life is developing a collaborative network of small clinical teams. We intend to combine professional autonomy and responsibility with shared learning, coordination and patient-centred governance. We welcome clinicians who want to help build this model.</p>
       <div class="actions">
-        <button type="button" class="btn btn-seed" data-book="coffee-doctors">Join a doctors' coffee hour</button>
+        <button type="button" class="btn btn-seed" data-enquiry="doctors">Ask to join a doctors' coffee hour</button>
         <a class="btn btn-line" href="#doctors" data-jump="d-join">How joining works</a>
       </div>
     </div>
@@ -1724,7 +1727,7 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
       <p class="kicker">Joining</p>
       <h2 id="h-d-join">Three steps</h2>
       <div class="how">
-        <div class="act"><h3>Express interest</h3><p>Start with an informal doctors’ coffee hour with Dr Nikolaou: clinical reasoning, education, professional development and the future of collaborative care. Ask anything; there’s no commitment to join.</p><button type="button" class="btn btn-seed" data-book="coffee-doctors">Join a coffee hour</button></div>
+        <div class="act"><h3>Express interest</h3><p>Start with an informal doctors’ coffee hour with Dr Nikolaou: clinical reasoning, education, professional development and the future of collaborative care. Ask anything; there’s no commitment to join.</p><button type="button" class="btn btn-seed" data-enquiry="doctors">Ask to join a coffee hour</button></div>
         <div><h3>Talk it through</h3><p>Your work, what you want from practice, and whether the network fits.</p></div>
         <div><h3>Agree how to collaborate</h3><p>If it fits, we agree together how to work: responsibilities, governance and the practical arrangements.</p></div>
       </div>
@@ -1751,6 +1754,38 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
     <button type="button" class="bk-icon bk-close" id="bi-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="bk-body" id="bi-body"></div>
+</dialog>
+<dialog class="bk" id="eq" aria-labelledby="eq-h">
+  <div class="bk-top">
+    <div class="who"><span id="eq-who">Fertility for Life</span></div>
+    <button type="button" class="bk-icon bk-close" id="eq-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <form class="bk-body" id="eq-form" novalidate aria-live="polite">
+    <input type="hidden" id="eq-kind" value="talk">
+    <div class="bk-step" data-step="0">
+      <h2 id="eq-h" tabindex="-1">Arrange an introductory call</h2>
+      <p class="help" id="eq-help"></p>
+      <div class="fields">
+        <label for="eq-name">Name<input id="eq-name" name="name" autocomplete="name" required></label>
+        <label for="eq-email">Email<input id="eq-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="eq-topic" id="eq-topic-wrap">What is it about?<select id="eq-topic" name="topic"><option>Research</option><option>Press and media</option><option>A partnership</option><option>Something else</option></select></label>
+        <label for="eq-org" id="eq-org-wrap"><span id="eq-org-label">Organisation</span> <small>optional</small><input id="eq-org" name="organisation"></label>
+        <label for="eq-msg"><span id="eq-msg-label">Tell us briefly what you have in mind</span> <small>optional</small><textarea id="eq-msg" name="message" rows="4"></textarea></label>
+        <label class="chk" for="eq-privacy"><input type="checkbox" id="eq-privacy" required> <span>I’ve read the <a href="#privacy" data-eq-close>privacy notice</a></span></label>
+        <p class="form-err" id="eq-err" hidden>Please add your name, a valid email and tick the privacy notice.</p>
+        <button type="submit" class="btn btn-seed wide">Send</button>
+        <p class="tip" id="eq-tip">This isn’t for medical questions. Patients, please use <a href="#medicine" data-eq-close>Book an appointment</a> instead.</p>
+        <p class="dev">Prototype: this doesn’t send anything yet.</p>
+      </div>
+    </div>
+    <div class="bk-step bk-result" data-step="1" hidden>
+      <p class="label">Thank you</p>
+      <h2 tabindex="-1">We’ve received your message</h2>
+      <p class="help" id="eq-done-help">We’ll reply by email to arrange a time.</p>
+      <p class="dev">Prototype: nothing was sent.</p>
+      <div class="bk-go"><button type="button" class="btn btn-ink wide" id="eq-done">Close</button></div>
+    </div>
+  </form>
 </dialog>
 <dialog class="bk" id="cj" aria-labelledby="cj-h0">
   <div class="bk-top">
@@ -1816,7 +1851,7 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
       <nav class="foot-links" aria-label="Footer">
         <a href="#movement">Movement</a><a href="#journal">Journal</a><a href="#atelier">Atelier</a><a href="#school">School</a><a href="#medicine">Medicine</a><a href="#doctors">For doctors</a><a href="#community">Community</a><a href="#international">International</a><a href="#about">About</a><a href="#privacy">Privacy</a>
       </nav>
-      <p class="foot-talk">Press, research or partnerships? <button type="button" class="linkish" data-book="talk">Book an introductory call</button></p>
+      <p class="foot-talk">Press, research or partnerships? <button type="button" class="linkish" data-enquiry="talk">Arrange an introductory call</button></p>
     </div>
     <div>
       <p>Fertility for Life is a trading name of Destination Ithaca Ltd, registered in England and Wales, company number 06214622. Registered office: 2nd Floor, Crown House, 37 High Street, East Grinstead, West Sussex RH19 3AF.</p>
@@ -1914,6 +1949,48 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
   });
   document.getElementById('bi-close').addEventListener('click', () => bi.close());
   bi.addEventListener('click', e => { if (e.target === bi) bi.close(); });
+
+  /* Enquiry form: introductory calls and the doctors' coffee hour (kept outside Semble, which is for patients) */
+  const eq = document.getElementById('eq'), eqf = document.getElementById('eq-form');
+  const EQ = {
+    talk: { who: 'Fertility for Life', h: 'Arrange an introductory call', help: 'A short first conversation about your work or idea, and how we might work together. Tell us a little and we’ll reply by email to find a time.', org: 'Organisation', msg: 'Tell us briefly what you have in mind', topic: true, tip: true, done: 'We’ll reply by email to arrange a time.' },
+    doctors: { who: 'Fertility for Life network', h: 'Join a doctors’ coffee hour', help: 'An informal hour with Dr Nikolaou and other doctors about the network and whether it fits you. Tell us a little about yourself and we’ll send you the next date.', org: 'Your specialty and where you practise', msg: 'Anything you’d like to discuss', topic: false, tip: false, done: 'We’ll email you the date and joining link for the next coffee hour.' },
+  };
+  function eqShow(i) {
+    eqf.querySelectorAll('.bk-step').forEach(st => { st.hidden = +st.dataset.step !== i; });
+    const h = eqf.querySelector(`.bk-step[data-step="${i}"] h2`); if (h) h.focus();
+  }
+  function openEnquiry(kind) {
+    closeMenu();
+    const c = EQ[kind] || EQ.talk;
+    document.getElementById('eq-kind').value = kind;
+    document.getElementById('eq-who').textContent = c.who;
+    document.getElementById('eq-h').textContent = c.h;
+    document.getElementById('eq-help').textContent = c.help;
+    document.getElementById('eq-org-label').textContent = c.org;
+    document.getElementById('eq-msg-label').textContent = c.msg;
+    document.getElementById('eq-topic-wrap').hidden = !c.topic;
+    document.getElementById('eq-tip').hidden = !c.tip;
+    document.getElementById('eq-done-help').textContent = c.done;
+    document.getElementById('eq-err').hidden = true;
+    if (!eq.open) eq.showModal();
+    eqShow(0);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-enquiry]');
+    if (b) { e.preventDefault(); openEnquiry(b.dataset.enquiry); return; }
+    if (eq.open && e.target.closest('[data-eq-close]')) eq.close();
+  });
+  eqf.addEventListener('submit', e => {
+    e.preventDefault();
+    const ok = document.getElementById('eq-name').value.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('eq-email').value.trim()) && document.getElementById('eq-privacy').checked;
+    document.getElementById('eq-err').hidden = !!ok;
+    if (!ok) return;
+    eqf.reset(); eqShow(1);
+  });
+  document.getElementById('eq-close').addEventListener('click', () => eq.close());
+  document.getElementById('eq-done').addEventListener('click', () => eq.close());
+  eq.addEventListener('click', e => { if (e.target === eq) eq.close(); });
 
   function openCircle(w) {
     closeMenu();
@@ -2127,12 +2204,6 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
     'scan-phone': SEMBLE + 'f39b947b36f0e37e9a36f8889ef8c79cb1c9c615',
     'mini': SEMBLE + 'c6e08a99d8f33d498187746ab5cf606b8b628d46',
     'coffee': SEMBLE + 'aeb1de1078ebfaea9a0bb58147de89b0571c30f9',
-    'coffee-doctors': SEMBLE + '56fc3686a109f6f61502e05df3c4bde8cf0360ca',
-    // introductory call: one shared link for every topic
-    'talk-research': SEMBLE + 'ae0a9c9ca7b2250dc1c46703b4d19474414cdedb',
-    'talk-press': SEMBLE + 'ae0a9c9ca7b2250dc1c46703b4d19474414cdedb',
-    'talk-partner': SEMBLE + 'ae0a9c9ca7b2250dc1c46703b4d19474414cdedb',
-    'talk-other': SEMBLE + 'ae0a9c9ca7b2250dc1c46703b4d19474414cdedb',
   };
   const PAY = 'Pay in advance, using the link we send you.';
   const MOVE = 'Need to move it? Give at least 24 hours’ notice, or the fee is charged.';
@@ -2140,7 +2211,6 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
   const FORMATS = {
     video: ['Video call', 'From wherever you are. The link comes by email.'],
     phone: ['Phone call', 'The doctor calls you at the booked time.'],
-    research: ['Research'], press: ['Press and media'], partner: ['Partnership'], other: ['General enquiry'],
   };
   const TYPES = {
     initial: { name: 'First consultation', meta: [], formats: ['video', 'phone'],
@@ -2161,12 +2231,6 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
     coffee: { name: 'Coffee hours', meta: ['Patient support group', 'Group video call', 'Hosted by Dr Nikolaou'],
       what: 'A warm group conversation for patients in Dr Nikolaou’s care, about the emotional side of treatment, coping and resilience, with others on the same path.',
       prep: ['It’s a group, not a consultation, so there’s no need to share your medical details.', 'You’re welcome to bring your partner or a friend.'] },
-    talk: { name: 'Introductory call', meta: ['Video call'], who: 'Fertility for Life',
-      what: 'A short first conversation about your work or idea, and how we might work together.',
-      prep: ['This call isn’t for medical questions. Patients, please use “Book an appointment” instead.'] },
-    'coffee-doctors': { name: 'Doctors’ coffee hour', meta: ['Group video call', 'Hosted by Dr Nikolaou'], who: 'Fertility for Life network',
-      what: 'An informal hour with Dr Nikolaou and other doctors: the network, how practice could be, and whether it fits you.',
-      prep: ['Nothing to prepare. Come with questions.'] },
   };
   const Q = {
     start: { remain: 2, title: 'Have you had an appointment with Dr Nikolaou at Fertility for Life before?',
@@ -2182,11 +2246,6 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
              ['Discuss my scan results', 'A call to go through your results', 'f:scan'],
              ['Ask a quick question about my treatment', 'A free five-minute slot', 'mini'],
              ['Join a coffee hour', 'The patient support group, with Dr Nikolaou and other patients', 'r:coffee']] },
-    talk: { remain: 0, title: 'What would you like to talk about?',
-      opts: [['Research', 'Studies, data or academic collaboration', 'r:talk:research'],
-             ['Press and media', 'Interviews, articles and features', 'r:talk:press'],
-             ['A partnership', 'Organisations working alongside us', 'r:talk:partner'],
-             ['Something else', '', 'r:talk:other']] },
     mini: { remain: 0, title: 'Can your question be answered in five minutes?',
       help: 'Five-minute slots are free, for patients in treatment with Dr Nikolaou, and for simple questions only.',
       opts: [['Yes, it’s quick and simple', '', 'r:mini'],
