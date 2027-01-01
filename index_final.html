@@ -752,8 +752,18 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
 .ct-mail button { font: inherit; font-size: .9rem; border: 1px solid currentColor; background: none; border-radius: 999px; padding: 6px 14px; cursor: pointer; color: inherit; }
 .ct-note { margin-top: 14px; font-size: .9rem; opacity: .8; }
 .charter h2 { margin-top: 1.6em; }
-.charter .ways-l { margin-top: 12px; display: grid; gap: 14px; padding: 0; list-style: none; }
-.charter .ways-l b { display: block; }
+.charter .ways-l { margin: 20px 0 0; display: grid; gap: 12px; padding: 0; list-style: none; }
+.charter .ways-l li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 18px; align-items: start; padding: 20px 22px; border-radius: 20px; background: var(--paper); border: 1px solid var(--rule); }
+.charter .ways-l .n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--pomegranate); color: #fff; font-family: var(--display); font-size: 1.15rem; line-height: 1; }
+.charter .ways-l h3 { margin: 6px 0 0; font-family: var(--display); font-weight: 400; font-size: 1.4rem; line-height: 1.15; color: var(--ink); }
+.charter .ways-l p { margin: 8px 0 0; color: var(--stone); }
+@media (max-width: 640px) {
+  .charter .ways-l li { grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; row-gap: 12px; padding: 18px; align-items: center; }
+  .charter .ways-l li > div { display: contents; }
+  .charter .ways-l .n { width: 36px; height: 36px; font-size: 1.05rem; }
+  .charter .ways-l h3 { margin: 0; font-size: 1.3rem; }
+  .charter .ways-l p { grid-column: 1 / -1; margin-top: 0; }
+}
 .notice { max-width: 46rem; padding: 20px 22px; border-radius: 18px; background: rgba(163,35,59,.07); }
 .notice h3 { font-size: 1.2rem; }
 .notice p { margin-top: 8px; }
@@ -761,6 +771,18 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
 .support > div:has(> .tag) { grid-template-rows: auto auto 1fr; align-content: start; }
 #n-appts .book-panel .ask { align-content: start; gap: 14px; }
 #n-appts .book-panel .ask > div { margin-bottom: 14px; }
+.appt-grid { margin-top: clamp(28px, 4vw, 40px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.appt-card { background: var(--paper); border: 1px solid var(--rule); border-radius: 22px; padding: clamp(22px, 2.6vw, 28px); display: grid; align-content: start; gap: 6px; }
+.appt-card h3 { font-size: 1.35rem; line-height: 1.15; }
+.appt-card .fmt { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+.appt-card p { margin-top: 6px; color: var(--stone); font-size: 0.96rem; }
+.appt-card .tag { font-size: 0.74rem; margin-left: 6px; vertical-align: 3px; color: var(--pomegranate); }
+.ask-strip { margin-top: 16px; background: var(--ink); color: var(--marble); border-radius: 22px; padding: clamp(24px, 3vw, 34px) clamp(24px, 3.4vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 40px; align-items: center; }
+.ask-strip h3 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); line-height: 1.15; }
+.ask-strip p { margin-top: 8px; opacity: 0.8; max-width: 34rem; }
+.ask-strip .acts { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 1100px) { .appt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ask-strip { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .appt-grid { grid-template-columns: minmax(0, 1fr); } .ask-strip .btn { flex: 1 1 100%; } }
 .cards .card.still { cursor: default; }
 .cards .card.still:hover { transform: none; }
 @media (max-width: 860px) {
@@ -772,6 +794,7 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
   .meet h2 { font-size: 1.6rem; }
   .u-hero.meet-top .portrait { order: -1; max-width: 160px; padding-bottom: 0; margin: 0; justify-self: start; }
   .u-hero.meet-top .inner { padding-top: 40px; gap: 20px; }
+  .u-hero.meet-top .actions { padding-bottom: 48px; }
 }
 </style>
 </head>
@@ -1687,12 +1710,12 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
       <div class="notice"><h3>Registration opens soon</h3><p>We are preparing our registration arrangements and will open the Circle and expressions of interest once these are ready. In the meantime, you can read about our principles and the ways you will be able to take part.</p></div>
       <p>You do not need to be a doctor, scientist, academic or artist. You simply need to share an interest in creating something worthwhile.</p>
       <h2>Four ways to participate</h2>
-      <ul class="ways-l">
-        <li><b>Join the Circle.</b> Become part of our wider community. You may receive invitations to conversations, publications, educational activities and other initiatives according to your communication preferences. You are not expected to contribute anything unless you wish to.</li>
-        <li><b>Share a Creation.</b> You may offer something you have created: an idea, an essay, a piece of art, a scientific observation, an educational resource or a proposal. We may discuss with you whether and how it could be shared through Fertility for Life.</li>
-        <li><b>Start Something.</b> You may propose an independent or collaborative initiative consistent with our principles. Fertility for Life may help connect you with people who share your interests and could contribute to its development.</li>
-        <li><b>Become an Affiliate.</b> Individuals and organisations may express an interest in developing a closer intellectual, educational, creative or professional relationship with Fertility for Life. The nature of each affiliation will be discussed and agreed individually.</li>
-      </ul>
+      <ol class="ways-l">
+        <li><span class="n" aria-hidden="true">1</span><div><h3>Join the Circle</h3><p>Become part of our wider community. You may receive invitations to conversations, publications, educational activities and other initiatives according to your communication preferences. You are not expected to contribute anything unless you wish to.</p></div></li>
+        <li><span class="n" aria-hidden="true">2</span><div><h3>Share a Creation</h3><p>You may offer something you have created: an idea, an essay, a piece of art, a scientific observation, an educational resource or a proposal. We may discuss with you whether and how it could be shared through Fertility for Life.</p></div></li>
+        <li><span class="n" aria-hidden="true">3</span><div><h3>Start Something</h3><p>You may propose an independent or collaborative initiative consistent with our principles. Fertility for Life may help connect you with people who share your interests and could contribute to its development.</p></div></li>
+        <li><span class="n" aria-hidden="true">4</span><div><h3>Become an Affiliate</h3><p>Individuals and organisations may express an interest in developing a closer intellectual, educational, creative or professional relationship with Fertility for Life. The nature of each affiliation will be discussed and agreed individually.</p></div></li>
+      </ol>
       <p>Affiliation does not automatically imply professional accreditation, employment, partnership, clinical responsibility, endorsement or permission to represent Fertility for Life or use its name publicly.</p>
       <h2>Freedom to participate</h2>
       <p>Joining the Circle and expressing an interest in affiliation are free. There is no membership subscription, financial commitment, minimum level of participation or obligation to promote Fertility for Life.</p>
@@ -1755,23 +1778,17 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
       <p class="kicker">Appointments</p>
       <h2 id="h-appts">Choosing the right appointment</h2>
       <p class="intro" style="margin-top:14px;max-width:44rem">Different stages of your fertility journey require different kinds of consultation. We are introducing direct online booking; in the meantime, please contact our practice to enquire.</p>
-      <div class="book-panel">
-        <div class="ask">
-          <div>
-            <h3>Not sure which appointment to choose?</h3>
-            <p>Please contact our team. We will help you identify which appointment is most appropriate for your circumstances.</p>
-          </div>
-          <button type="button" class="btn btn-seed" data-enquiry="patient">Enquire about an appointment</button>
-          <a class="btn btn-line" href="#appointments">Read the full guide</a>
-        </div>
-        <ul class="types">
-          <li><h3>First Consultation</h3><span class="fmt">30 minutes</span><p>New patients: understand your circumstances, discuss reproductive goals and identify appropriate next steps.</p></li>
-          <li><h3>Second Opinion</h3><span class="fmt">30 minutes</span><p>Independent review of previous investigations, advice or treatment elsewhere.</p></li>
-          <li><h3>Follow-up Consultation</h3><span class="fmt">30 minutes</span><p>Existing patients: review investigations, progress, prognosis or a new or revised treatment plan.</p></li>
-          <li><h3>Treatment Monitoring – Scan Review</h3><span class="fmt">15 minutes · active treatment only</span><p>For a monitoring scan undertaken during an active treatment cycle under our care or an agreed monitoring arrangement, to discuss the immediate next step. Not a follow-up or general results consultation.</p></li>
-          <li><h3>Five-Minute Question <span class="tag pl">Planned</span></h3><span class="fmt">5 minutes · free, when available</span><p>A brief, non-urgent question for existing patients in treatment.</p></li>
-          <li><h3>Patient Coffee Hour <span class="tag pl">Planned</span></h3><span class="fmt">Group conversation · free, when available</span><p>A supportive group conversation about the emotional side of treatment, not an individual consultation.</p></li>
-        </ul>
+      <div class="appt-grid">
+          <div class="appt-card"><h3>First Consultation</h3><span class="fmt">30 minutes</span><p>New patients: understand your circumstances, discuss reproductive goals and identify appropriate next steps.</p></div>
+          <div class="appt-card"><h3>Second Opinion</h3><span class="fmt">30 minutes</span><p>Independent review of previous investigations, advice or treatment elsewhere.</p></div>
+          <div class="appt-card"><h3>Follow-up Consultation</h3><span class="fmt">30 minutes</span><p>Existing patients: review investigations, progress, prognosis or a new or revised treatment plan.</p></div>
+          <div class="appt-card"><h3>Treatment Monitoring – Scan Review</h3><span class="fmt">15 minutes · active treatment only</span><p>For a monitoring scan undertaken during an active treatment cycle under our care or an agreed monitoring arrangement, to discuss the immediate next step. Not a follow-up or general results consultation.</p></div>
+          <div class="appt-card"><h3>Five-Minute Question <span class="tag pl">Planned</span></h3><span class="fmt">5 minutes · free, when available</span><p>A brief, non-urgent question for existing patients in treatment.</p></div>
+          <div class="appt-card"><h3>Patient Coffee Hour <span class="tag pl">Planned</span></h3><span class="fmt">Group conversation · free, when available</span><p>A supportive group conversation about the emotional side of treatment, not an individual consultation.</p></div>
+      </div>
+      <div class="ask-strip">
+        <div><h3>Not sure which appointment to choose?</h3><p>Please contact our team. We will help you identify which appointment is most appropriate for your circumstances.</p></div>
+        <div class="acts"><button type="button" class="btn btn-seed" data-enquiry="patient">Enquire about an appointment</button><a class="btn btn-line" href="#appointments">Read the full guide</a></div>
       </div>
       <h3 class="before-h">Before and after your appointment</h3>
       <ul class="before">
@@ -1934,7 +1951,6 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
       <p class="ct-label">Dr Nikolaou’s Private Secretary</p>
       <div class="ct-mail"><span>Telephone <b>020 3303 0436</b></span><a class="ct-call" href="tel:+442033030436">Call</a></div>
       <div class="ct-mail"><span>Email <b id="ct-addr">secretary@fertilityforlife.com</b></span><button type="button" data-copy="secretary@fertilityforlife.com">Copy</button></div>
-      <div class="bk-go"><a class="btn btn-seed wide" id="ct-mailto" href="mailto:secretary@fertilityforlife.com">Email us</a></div>
     </div>
     <p class="ct-note" id="ct-note"></p>
   </div></div>
@@ -2157,8 +2173,8 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
   const FORMS_LIVE = false;
   const ct = document.getElementById('ct'), cr = document.getElementById('cr');
   const CT = {
-    patient: { who: 'Dr Dimitrios Nikolaou, London', h: 'Enquire about an appointment', help: 'We are introducing direct online booking. In the meantime, please contact our practice to enquire about an appointment and the available consultation options. Not sure which appointment you need? Tell us briefly what you are looking for and we will help you choose.', note: 'If you have an urgent concern during treatment, please follow the urgent-contact instructions provided by your treating team.', subj: 'Appointment enquiry' },
-    talk: { who: 'Fertility for Life', h: 'Coming soon', help: 'We are preparing a way to get in touch about research, press, partnerships and collaboration, and will open it once our arrangements are ready.', note: 'Patients looking for an appointment, please see Medicine.', off: true },
+    patient: { who: 'Dr Dimitrios Nikolaou, London', h: 'Enquire about an appointment', help: 'We are introducing direct online booking. In the meantime, please contact our practice to enquire about an appointment and the available consultation options. Not sure which appointment you need? Tell us briefly what you are looking for and we will help you choose.', note: 'If you have an urgent concern during treatment, please follow the urgent-contact instructions provided by your treating team.' },
+    talk: { who: 'Fertility for Life', h: 'Coming soon', help: 'We are preparing a way to get in touch about research, press, partnerships and collaboration, and will open it once our arrangements are ready.', note: 'Patients looking for an appointment, please see <a class="linkish" href="#medicine" data-ct-close>Medicine</a>.', off: true },
     doctors: { who: 'Fertility for Life network', h: 'Coming soon', help: 'We are preparing a way for clinicians to express interest in the network. Informal doctors’ coffee hours are planned, and we will announce them once they are arranged.', note: 'There is no commitment to join.', off: true },
     training: { who: 'The School', h: 'Coming soon', help: 'Courses, fellowships and teaching are being prepared. We will open expressions of interest once they are ready.', note: 'No course or fellowship is open yet.', off: true },
   };
@@ -2168,15 +2184,14 @@ dl.topics dt a { color: inherit; text-decoration-color: var(--pomegranate); text
     document.getElementById('ct-who').textContent = c.who;
     document.getElementById('ct-h').textContent = c.h;
     document.getElementById('ct-help').textContent = c.help;
-    document.getElementById('ct-note').textContent = c.note;
+    document.getElementById('ct-note').innerHTML = c.note;
     document.getElementById('ct-contact').hidden = !!c.off;
     if (c.off) { if (!ct.open) ct.showModal(); document.getElementById('ct-h').focus(); return; }
-    document.getElementById('ct-mailto').href = 'mailto:secretary@fertilityforlife.com?subject=' + encodeURIComponent(c.subj);
     if (!ct.open) ct.showModal();
     document.getElementById('ct-h').focus();
   }
   document.getElementById('ct-close').addEventListener('click', () => ct.close());
-  ct.addEventListener('click', e => { if (e.target === ct) ct.close(); });
+  ct.addEventListener('click', e => { if (e.target === ct || e.target.closest('[data-ct-close]')) ct.close(); });
   document.getElementById('cr-close').addEventListener('click', () => cr.close());
   cr.addEventListener('click', e => { if (e.target === cr || e.target.closest('[data-cr-close]')) cr.close(); });
   if (!FORMS_LIVE) document.addEventListener('click', e => {
