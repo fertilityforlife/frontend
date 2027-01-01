@@ -1,0 +1,10 @@
+# Added 1 Jan 2027 at launch.
+RewriteEngine On
+
+# Hide repo files (.git, .github, .gitignore, .htaccess) but allow .well-known (used for SSL certificates)
+RewriteRule "(^|/)\.(?!well-known/)" - [F]
+
+# One address: send http:// and www. to https://fertilityforlife.com, keeping the page asked for
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://fertilityforlife.com%{REQUEST_URI} [L,R=301]
